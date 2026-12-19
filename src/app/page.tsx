@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getProducts, rs } from "@/lib/db";
+import { getProducts, getApprovedReviews, getSetting, rs } from "@/lib/db";
 import { ProductCard, TrustBar, SectionHeading, FaqList } from "@/components/ui";
-import { SITE, waLink } from "@/lib/site";
+import { SITE, waLink, GOOGLE_REVIEWS_FALLBACK } from "@/lib/site";
+import ReviewsSection from "@/components/reviews";
 import { ShieldCheck, PackageCheck, Store, Check } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -187,7 +188,7 @@ export default function Home() {
 
       {/* GUARANTEE / WHOLESALE (reviews slot — no fake reviews) */}
       <section className="max-w-7xl mx-auto px-4 mt-20">
-        <SectionHeading eyebrow="Bharosa" title="Pehle Check Karein, Phir Pay Karein" urdu="پسند نہ آئے تو پیسے واپس" sub="Hum reviews ka dawa nahi karte — hum guarantee dete hain." />
+        <SectionHeading eyebrow="Bharosa" title="Pehle Check Karein, Phir Pay Karein" urdu="پسند نہ آئے تو پیسے واپس" sub="Parcel check karein, pasand na aaye to paisay wapas — aur neeche asal gahakon ke reviews bhi parhein." />
         <div className="grid md:grid-cols-3 gap-4 mt-9">
           {[
             [PackageCheck, "Check Before You Pay", "Parcel haath mein lein, jar dekhein, phir paisay dein. Cash on Delivery har order par."],
@@ -214,6 +215,10 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* REVIEWS + GOOGLE REVIEWS */}
+      <ReviewsSection reviews={getApprovedReviews()} products={products.map((x) => ({ slug: x.slug, name: x.name }))}
+        googleUrl={getSetting("googleReviewsUrl", "") || GOOGLE_REVIEWS_FALLBACK} />
 
       {/* FAQ */}
       <section className="max-w-3xl mx-auto px-4 mt-20">

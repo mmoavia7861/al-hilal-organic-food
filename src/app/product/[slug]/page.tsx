@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProduct, getProducts, rs } from "@/lib/db";
+import { getProduct, getProducts, getApprovedReviews, getSetting, rs } from "@/lib/db";
 import BuyBox from "@/components/buybox";
 import Gallery from "@/components/gallery";
 import { ProductCard, SectionHeading, FaqList } from "@/components/ui";
+import ReviewsSection from "@/components/reviews";
+import { GOOGLE_REVIEWS_FALLBACK } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -106,6 +108,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </p>
         </div>
       </section>
+
+      {/* REVIEWS + GOOGLE REVIEWS */}
+      <div className="-mx-4"><ReviewsSection reviews={getApprovedReviews(p.slug)}
+        products={getProducts().map((x) => ({ slug: x.slug, name: x.name }))}
+        fixedProduct={{ slug: p.slug, name: p.name }}
+        googleUrl={getSetting("googleReviewsUrl", "") || GOOGLE_REVIEWS_FALLBACK} /></div>
 
       {/* Related */}
       <section className="mt-20">

@@ -11,7 +11,8 @@ db.exec(`CREATE TABLE IF NOT EXISTS Product(id INTEGER PRIMARY KEY AUTOINCREMENT
 CREATE TABLE IF NOT EXISTS "Order"(id TEXT PRIMARY KEY,customerName TEXT,phone TEXT,address TEXT,city TEXT,note TEXT,total INTEGER,status TEXT DEFAULT 'Pending',createdAt TEXT DEFAULT CURRENT_TIMESTAMP);
 CREATE TABLE IF NOT EXISTS OrderItem(id INTEGER PRIMARY KEY AUTOINCREMENT,orderId TEXT,productName TEXT,variantLabel TEXT,unitPrice INTEGER,qty INTEGER);
 CREATE TABLE IF NOT EXISTS Setting(key TEXT PRIMARY KEY,value TEXT);
-CREATE TABLE IF NOT EXISTS Admin(id INTEGER PRIMARY KEY AUTOINCREMENT,passwordHash TEXT,createdAt TEXT DEFAULT CURRENT_TIMESTAMP);`);
+CREATE TABLE IF NOT EXISTS Admin(id INTEGER PRIMARY KEY AUTOINCREMENT,passwordHash TEXT,createdAt TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS Review(id INTEGER PRIMARY KEY AUTOINCREMENT,name TEXT,city TEXT,productSlug TEXT,productName TEXT,rating INTEGER,text TEXT,status TEXT DEFAULT 'Pending',createdAt TEXT DEFAULT CURRENT_TIMESTAMP);`);
 const SEED: Omit<Product,"id"|"active">[] = [
  {slug:"chhoti-makhi-shahad",name:"Chhoti Makhi Shahad",urduName:"چھوٹی مکھی کا شہد",category:"Honey",shortDesc:"Chhoti makhi ka khalis shahad — Purity, Honesty, Quality.",description:"Hamara Chhoti Makhi Shahad chhattay se seedha jar tak aata hai. Koi milawat nahi, koi shortcut nahi — bas khalis shahad, jaisa label par likha hai: we never compromise on quality or quantity. Money-back guarantee ke saath, taake aap be-fikar ho kar try karein.",image:"/images/hero-honey-ghee.jpg",gallery:["/images/honey-jars.jpg","/images/honeycomb.jpg","/images/honeycomb-bowl.jpg"],variants:[{label:"½ kg",price:2000},{label:"1 kg",price:4000}],sort:1},
  {slug:"desi-ghee",name:"Pure Natural Desi Ghee",urduName:"خالص دیسی گھی",category:"Desi Ghee",shortDesc:"Khalis makhan wala, danedar desi ghee.",description:"Pure Natural Desi Ghee — khalis makhan wala aur danedar, bilkul ghar jaisa. Roti, paratha, daal ya mithaas, har khane mein asli desi zaiqa. Wholesale aur retail dono available hain.",image:"/images/ghee-label.jpg",gallery:["/images/ghee-jar.jpg","/images/ghee-pots.jpg","/images/hero-honey-ghee.jpg"],variants:[{label:"½ kg",price:1500},{label:"1 kg",price:3000}],sort:2},
@@ -51,3 +52,19 @@ export const adminExists=()=> ((db.prepare("SELECT COUNT(*) c FROM Admin").get()
 export const getAdminHash=()=> (db.prepare("SELECT passwordHash FROM Admin LIMIT 1").get() as any)?.passwordHash as string|undefined;
 export const createAdmin=(hash:string)=>db.prepare("INSERT INTO Admin(passwordHash) VALUES(?)").run(hash);
 export const rs=(n:number)=>"Rs "+n.toLocaleString("en-PK");
+
+export type Review = { id:number; name:string; city:string; productSlug:string; productName:string; rating:number; text:string; status:string; createdAt:string };
+const plain=(rows:any[]):Review[]=>rows.map(r=>({...r}));
+export const getApprovedReviews=(productSlug?:string):Review[]=> plain(productSlug
+ ? db.prepare("SELECT * FROM Review WHERE status='Approved' AND productSlug=? ORDER BY createdAt DESC").all(productSlug)
+ : db.prepare("SELECT * FROM Review WHERE status='Approved' ORDER BY createdAt DESC").all());
+export const getAllReviews=():Review[]=> plain(db.prepare("SELECT * FROM Review ORDER BY createdAt DESC").all());
+export function createReview(r:{name:string;city:string;productSlug:string;rating:number;text:string}){
+ const p=r.productSlug?getProduct(r.productSlug):null;
+ if(r.productSlug&&!p) throw new Error("Product not available");
+ const info=db.prepare("INSERT INTO Review(name,city,productSlug,productName,rating,text,status) VALUES(?,?,?,?,?,?,'Pending')")
+  .run(r.name,r.city,r.productSlug||"",p?p.name:"AL HILAL ORGANIC FOOD",r.rating,r.text);
+ return Number(info.lastInsertRowid);
+}
+export const setReviewStatus=(id:number,status:string)=>db.prepare("UPDATE Review SET status=? WHERE id=?").run(status,id);
+export const deleteReview=(id:number)=>db.prepare("DELETE FROM Review WHERE id=?").run(id);

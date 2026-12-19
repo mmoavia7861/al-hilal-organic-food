@@ -7,3 +7,4 @@ model Order { id String @id; customerName String; phone String; address String; 
 model OrderItem { id Int @id @default(autoincrement()); orderId String; order Order @relation(fields:[orderId],references:[id]); productName String; variantLabel String; unitPrice Int; qty Int }
 model Setting { key String @id; value String }
 model Admin { id Int @id @default(autoincrement()); passwordHash String; createdAt DateTime @default(now()) }
+model Review { id Int @id @default(autoincrement()); name String; city String; productSlug String; productName String; rating Int; text String; status String @default("Pending"); createdAt DateTime @default(now()) }
