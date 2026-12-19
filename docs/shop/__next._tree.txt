@@ -1,4 +1,4 @@
-:HL["/al-hilal-organic-food/_next/static/chunks/3km_u3ude4gk_.css","style"]
+:HL["/al-hilal-organic-food/_next/static/chunks/1fn1vxa2nnbmb.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"shop","h":96,"c":"$Q2"}]]
-0:{"b":"ySq8e9GHaxP7tyhHKqWra","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"_5_cFeFfezPsVvPBSB2Uf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
