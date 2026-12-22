@@ -276,3 +276,36 @@ html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both,ah
   html.js-anim .ah-hero-img img{animation:none!important}
   .ah-heading h2::after{transform:scaleX(1)}
 }
+
+/* ============ Dark / light theme (pf_theme, html.dark) ============
+   Brand stays deep green + gold; surfaces/text adapt via variables and
+   overrides of the light utility colours used across the site. */
+:root{--pf-bg:#fff9ef;--pf-surface:#ffffff;--pf-surface-2:#f7f3e2;--pf-cream:#f3ecd7;--pf-text:#3d2812;--pf-heading:#14532d;--pf-muted:#52796f;--pf-border:#ddd6b8;--pf-gold:#a87b12;--pf-green:#14532d}
+html.dark{--pf-bg:#0b1f14;--pf-surface:#12291b;--pf-surface-2:#173322;--pf-cream:#1a3a26;--pf-text:#f0e6cf;--pf-heading:#ffe9bd;--pf-muted:#a9c4ae;--pf-border:#2c4a36;--pf-gold:#e8b34b;--pf-green:#1b4332;color-scheme:dark}
+body{background:var(--pf-bg);color:var(--pf-text);transition:background-color .35s ease,color .35s ease}
+@keyframes ah-wa-panel-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ah-wa-panel{animation:ah-wa-panel-in .35s var(--ah-spring) both;transform-origin:bottom right}
+.ah-wa-wrap{transition:bottom .5s var(--ah-ease)}
+@media (max-width:1023px){html.has-sticky-bar .ah-wa-wrap{bottom:6.25rem}}
+@media (prefers-reduced-motion:reduce){.ah-wa-panel{animation:none!important}body{transition:none}}
+/* Dark overrides for light surfaces / text / borders used site-wide + admin */
+html.dark .bg-white{background-color:var(--pf-surface)!important}
+html.dark [class*="bg-[#fffdf8]"]{background-color:rgba(14,36,23,.96)!important}
+html.dark [class*="bg-[#f3ecd7]"],html.dark [class*="bg-[#ece5c8]"],html.dark [class*="bg-[#f7f3e2]"]{background-color:var(--pf-cream)!important}
+html.dark [class*="bg-amber-50"],html.dark [class*="bg-amber-100"]{background-color:#2a2110!important;color:#ffe9bd!important}
+html.dark [class*="bg-green-50"]{background-color:#123524!important;color:#bbf7d0!important}
+html.dark [class*="bg-red-50"]{background-color:#331414!important;color:#fecaca!important}
+html.dark [class*="text-[#14532d]"],html.dark [class*="text-[#1b4332]"],html.dark [class*="text-[#2d5a3d]"]{color:var(--pf-heading)!important}
+html.dark [class*="text-[#52796f]"]{color:var(--pf-muted)!important}
+html.dark [class*="text-[#8a6d1d]"]{color:#e8c97a!important}
+html.dark [class*="text-[#a87b12]"]{color:var(--pf-gold)!important}
+html.dark [class*="border-[#ddd6b8]"],html.dark [class*="border-[#c9bd8f]"],html.dark [class*="border-[#efe9d2]"],html.dark [class*="border-[#f0e2c8]"],html.dark [class*="border-amber-200"],html.dark [class*="border-green-200"],html.dark [class*="border-red-200"]{border-color:var(--pf-border)!important}
+html.dark .ah-header{box-shadow:0 1px 0 var(--pf-border)}
+html.dark .ah-header.ah-scrolled{box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+html.dark input,html.dark textarea,html.dark select{background-color:var(--pf-surface-2);color:var(--pf-text)}
+html.dark input::placeholder,html.dark textarea::placeholder{color:var(--pf-muted)}
+html.dark .ah-trust-cell:hover,html.dark .ah-price-row:hover{background:var(--pf-surface-2)}
+html.dark details.ah-faq summary:hover{background:var(--pf-surface-2)}
+html.dark .ah-card:hover{box-shadow:0 24px 40px -18px rgba(0,0,0,.75);border-color:#3d5c46}
+html.dark ::selection{background:#7a5c10;color:#fff}
+html.dark .ah-hex::before{opacity:.18}

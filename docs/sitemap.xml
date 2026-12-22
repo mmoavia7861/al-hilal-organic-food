@@ -7,6 +7,9 @@
 <loc>http://localhost:3100/shop</loc>
 </url>
 <url>
+<loc>http://localhost:3100/blog</loc>
+</url>
+<url>
 <loc>http://localhost:3100/honey-price-in-pakistan</loc>
 </url>
 <url>
@@ -38,5 +41,17 @@
 </url>
 <url>
 <loc>http://localhost:3100/product/shilajit</loc>
+</url>
+<url>
+<loc>http://localhost:3100/blog/khalis-shahad-ke-fayde-aur-istemaal</loc>
+<lastmod>2026-12-20T13:59:52.042Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3100/blog/desi-ghee-rozana-khane-mein</loc>
+<lastmod>2026-12-17T13:59:52.062Z</lastmod>
+</url>
+<url>
+<loc>http://localhost:3100/blog/panjeeri-sardiyon-mein</loc>
+<lastmod>2026-12-14T13:59:52.078Z</lastmod>
 </url>
 </urlset>

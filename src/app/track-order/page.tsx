@@ -14,6 +14,8 @@ export default function Track(){const [res,setRes]=useState<any>(null);const [er
  {res&&<div className="bg-white border border-[#ddd6b8] rounded-3xl p-6 mt-6">
   <p className="flex justify-between"><b className="text-[#14532d]">{res.id}</b><span className="bg-amber-100 text-amber-900 font-bold px-3 py-1 rounded-full text-sm">{res.status}</span></p>
   {res.items.map((i:any,idx:number)=><p key={idx} className="flex justify-between text-sm py-1"><span>{i.productName} ({i.variantLabel}) × {i.qty}</span><span>{rs(i.unitPrice*i.qty)}</span></p>)}
+  {res.discount>0&&<p className="flex justify-between text-sm py-1 text-green-800"><span>Promo discount{res.promoCode?` (${res.promoCode})`:""}</span><span>− {rs(res.discount)}</span></p>}
+  <p className="flex justify-between text-sm py-1"><span>Delivery</span><span>{res.deliveryCharge>0?rs(res.deliveryCharge):"FREE"}</span></p>
   <p className="flex justify-between font-bold pt-2 border-t border-[#f0e2c8]"><span>Total (COD)</span><span>{rs(res.total)}</span></p>
   <p className="text-sm text-[#52796f] mt-2">{res.customerName} · {res.city} · {res.createdAt}</p></div>}
  </div>;}

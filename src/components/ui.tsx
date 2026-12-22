@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   ShoppingCart, Search, Menu, X, Phone, MessageCircle, ShieldCheck, Truck,
-  Banknote, PackageCheck, ChevronDown, MapPin, Send,
+  Banknote, PackageCheck, ChevronDown, MapPin, Send, Heart, Sun, Moon,
 } from "lucide-react";
 import { useCart } from "./cart";
 import { SITE, waLink } from "@/lib/site";
@@ -16,12 +16,16 @@ const NAV = [
   ["Home", "/"],
   ["Shop", "/shop"],
   ["Honey Price", "/honey-price-in-pakistan"],
+  ["Blog", "/blog"],
   ["About Us", "/about"],
   ["Contact", "/contact"],
 ] as const;
 
 export function Header() {
-  const { count } = useCart();
+  const { count, wishlist } = useCart();
+  const [dark, setDark] = useState(false);
+  useEffect(() => { setDark(document.documentElement.classList.contains("dark")); }, []);
+  const toggleTheme = () => { const next = !document.documentElement.classList.contains("dark"); document.documentElement.classList.toggle("dark", next); try { localStorage.setItem("pf_theme", next ? "dark" : "light"); } catch {} setDark(next); };
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -73,6 +77,11 @@ export function Header() {
           <a href={`tel:${SITE.phone}`} className="hidden xl:flex items-center gap-2 text-sm font-bold text-[#14532d] ml-4">
             <Phone size={17} className="text-[#a87b12]" /> {SITE.phone}
           </a>
+          <button onClick={toggleTheme} aria-label={dark ? "Light mode" : "Dark mode"} aria-pressed={dark} title={dark ? "Light mode" : "Dark mode"} className="ah-iconbtn p-2 text-[#1b4332] hover:text-[#a87b12]">{dark ? <Sun size={21} /> : <Moon size={21} />}</button>
+          <Link href="/wishlist" aria-label="Wishlist" className="ah-iconbtn relative p-2 text-[#1b4332] hover:text-[#a87b12]">
+            <Heart size={21} />
+            {wishlist.length > 0 && (<span className="ah-badge absolute -top-0.5 -right-0.5 bg-[#b91c1c] text-white text-[11px] w-5 h-5 rounded-full grid place-items-center font-bold">{wishlist.length}</span>)}
+          </Link>
           <Link href="/search" aria-label="Search" className="ah-iconbtn p-2 text-[#1b4332] hover:text-[#a87b12]"><Search size={21} /></Link>
           <Link href="/cart" aria-label="Cart" className="ah-iconbtn relative p-2 text-[#1b4332] hover:text-[#a87b12]">
             <ShoppingCart size={22} />
@@ -83,7 +92,7 @@ export function Header() {
         </div>
         {open && (
           <nav className="ah-mobile-menu lg:hidden border-t border-[#ddd6b8] px-4 py-2 grid bg-[#fffdf8]">
-            {[...NAV, ["Track Order", "/track-order"] as const].map(([t, h]) => (
+            {[...NAV, ["Wishlist", "/wishlist"] as const, ["Track Order", "/track-order"] as const].map(([t, h]) => (
               <Link key={h} href={h} onClick={() => setOpen(false)} className="py-2.5 font-medium text-[#1b4332] border-b border-[#efe9d2] last:border-0">{t}</Link>
             ))}
           </nav>
@@ -145,6 +154,7 @@ export function Footer() {
               <li><Link href="/" className="ah-foot-link hover:text-white">Home</Link></li>
               <li><Link href="/shop" className="ah-foot-link hover:text-white">Shop All Products</Link></li>
               <li><Link href="/honey-price-in-pakistan" className="ah-foot-link hover:text-white">Honey Price in Pakistan</Link></li>
+              <li><Link href="/blog" className="ah-foot-link hover:text-white">Blog</Link></li>
               <li><Link href="/about" className="ah-foot-link hover:text-white">About Us</Link></li>
               <li><Link href="/contact" className="ah-foot-link hover:text-white">Contact</Link></li>
             </ul>
@@ -154,6 +164,7 @@ export function Footer() {
             <ul className="grid gap-2 text-sm">
               <li><Link href="/track-order" className="ah-foot-link hover:text-white">Track Your Order</Link></li>
               <li><Link href="/cart" className="ah-foot-link hover:text-white">Your Cart</Link></li>
+              <li><Link href="/wishlist" className="ah-foot-link hover:text-white">Wishlist</Link></li>
               <li><Link href="/policies#refund" className="ah-foot-link hover:text-white">Refund Policy</Link></li>
               <li><Link href="/policies#shipping" className="ah-foot-link hover:text-white">Shipping Policy</Link></li>
               <li><Link href="/policies#privacy" className="ah-foot-link hover:text-white">Privacy Policy</Link></li>
@@ -226,17 +237,22 @@ export function FaqList({ faqs }: { faqs: [string, string][] }) {
 }
 
 export function ProductCard({ p }: { p: any }) {
-  const { add } = useCart();
+  const { add, inWishlist, toggleWishlist } = useCart();
+  const wished = inWishlist(p.slug);
   const [vi, setVi] = useState(0);
   const [added, setAdded] = useState(false);
   const v = p.variants[vi] || p.variants[0];
   return (
-    <article data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
+    <article data-tilt-card className="reveal ah-card ah-tilt relative bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
       <Link href={`/product/${p.slug}`} className="relative block aspect-square bg-[#f3ecd7] overflow-hidden">
         <Image src={p.image} alt={p.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="ah-card-img object-cover" />
         <span className="ah-card-badge absolute top-3 left-3 bg-[#14532d] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
         <span className="ah-card-badge absolute top-3 right-3 bg-[#a87b12] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
       </Link>
+      <button onClick={() => toggleWishlist(p)} aria-label={wished ? `${p.name} wishlist se hatayein` : `${p.name} wishlist mein dalain`} aria-pressed={wished}
+        className={`ah-iconbtn absolute top-11 right-3 z-10 w-9 h-9 rounded-full grid place-items-center shadow ${wished ? "bg-[#b91c1c] text-white" : "bg-white/95 text-[#b91c1c]"}`}>
+        <Heart size={18} fill={wished ? "currentColor" : "none"} />
+      </button>
       <div className="p-4 flex flex-col flex-1">
         <p className="text-[15px] text-[#8a6d1d] leading-snug text-right" dir="rtl" lang="ur">{p.urduName}</p>
         <Link href={`/product/${p.slug}`}>
@@ -254,6 +270,7 @@ export function ProductCard({ p }: { p: any }) {
         <p className="mt-3 text-xl font-extrabold text-[#14532d]">
           <span key={v.price} className="ah-price-pop">{rs(v.price)}</span> <span className="text-xs font-medium text-[#52796f]">/ {v.label} · COD</span>
         </p>
+        {typeof p.stock === "number" && p.stock <= 10 && (<p className="text-xs font-bold mt-1 text-[#b45309]">{p.stock > 0 ? `Sirf ${p.stock} baaki hain` : "Stock khatam — WhatsApp par poochein"}</p>)}
         <button
           onClick={() => {
             add({ slug: p.slug, name: p.name, image: p.image, variantLabel: v.label, price: v.price, qty: 1 });
@@ -426,11 +443,43 @@ export function Reveal() {
   return null;
 }
 
-export function WhatsAppFloat() {
+export function WhatsAppFloat({ waNumber }: { waNumber?: string }) {
+  const [open, setOpen] = useState(false);
+  const num = (waNumber || SITE.wa).replace(/[^0-9]/g, "") || SITE.wa;
+  const link = (msg: string) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+  const options: [string, string][] = [
+    ["Order karna hai", "Assalam o Alaikum! Mujhe PashaFood.pk se order karna hai."],
+    ["Price poochna hai", "Assalam o Alaikum! Mujhe PashaFood.pk ki products ki price maloom karni hai."],
+    ["Delivery ki maloomat", "Assalam o Alaikum! Mujhe delivery ki maloomat chahiye — kitne din mein aur charges kya hain?"],
+    ["Wholesale rates", "Assalam o Alaikum! Mujhe PashaFood.pk ke wholesale rates chahiye."],
+    ["Review dena hai", "Assalam o Alaikum! Main PashaFood.pk ko apna review dena chahta hun."],
+  ];
   return (
-    <a href={waLink("Assalam o Alaikum! Mujhe PashaFood.pk se order karna hai.")} target="_blank" aria-label="WhatsApp order"
-      className="ah-wa-float fixed bottom-5 right-5 z-40 bg-[#25d366] text-white w-14 h-14 rounded-full grid place-items-center shadow-xl">
-      <MessageCircle size={28} />
-    </a>
+    <div className="ah-wa-wrap fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+      {open && (
+        <div role="dialog" aria-label="WhatsApp support" className="ah-wa-panel w-[min(320px,calc(100vw-2.5rem))] bg-white border border-[#ddd6b8] rounded-3xl shadow-2xl overflow-hidden">
+          <div className="bg-[#14532d] text-white px-5 py-4 flex items-start gap-3">
+            <span className="w-10 h-10 rounded-full bg-[#25d366] grid place-items-center shrink-0"><MessageCircle size={22} /></span>
+            <div className="min-w-0">
+              <p className="font-bold leading-tight">PashaFood.pk</p>
+              <p className="text-[13px] text-[#c9e7d4] leading-snug mt-0.5">WhatsApp par message karein, jald jawab milega</p>
+            </div>
+            <button onClick={() => setOpen(false)} aria-label="Band karein" className="ml-auto p-1 -mr-1 hover:text-[#ffe9bd]"><X size={20} /></button>
+          </div>
+          <div className="p-3 grid gap-1.5">
+            {options.map(([label, msg]) => (
+              <a key={label} href={link(msg)} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}
+                className="flex items-center gap-2.5 px-3.5 py-3 rounded-2xl font-semibold text-[15px] text-[#1b4332] bg-[#f7f3e2] hover:bg-[#ece5c8] transition-colors">
+                <MessageCircle size={17} className="text-[#1faa55] shrink-0" /> {label}
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+      <button onClick={() => setOpen(!open)} aria-label={open ? "WhatsApp support band karein" : "WhatsApp support kholein"} aria-expanded={open}
+        className="ah-wa-float bg-[#25d366] text-white w-14 h-14 rounded-full grid place-items-center shadow-xl">
+        {open ? <X size={28} /> : <MessageCircle size={28} />}
+      </button>
+    </div>
   );
 }
