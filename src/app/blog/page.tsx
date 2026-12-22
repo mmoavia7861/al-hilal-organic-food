@@ -29,8 +29,8 @@ export default function Blog() {
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-9">
               {posts.map((post) => (
                 <article key={post.slug} data-tilt-card className="reveal ah-card ah-tilt relative bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
-                  <Link href={`/blog/${post.slug}`} className="relative block aspect-[16/10] bg-[#f3ecd7] overflow-hidden">
-                    <Image src={post.image || "/images/logo.jpg"} alt={post.title} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="ah-card-img object-cover" />
+                  <Link href={`/blog/${post.slug}`} className="pf-imgbox relative block aspect-[4/3] overflow-hidden">
+                    <Image src={post.image || "/images/logo.jpg"} alt={post.title} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 33vw" className="ah-card-img object-contain" />
                   </Link>
                   <div className="p-5 flex flex-col flex-1">
                     <p className="text-xs font-semibold text-[#52796f]">{fmt(post.publishAt || post.createdAt)} · PashaFood.pk Team</p>

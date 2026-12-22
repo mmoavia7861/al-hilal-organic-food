@@ -30,8 +30,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <p className="text-sm font-semibold text-[#52796f]">{fmt(post.publishAt || post.createdAt)} · PashaFood.pk Team</p>
         <h1 className="font-serif text-4xl sm:text-5xl font-bold text-[#14532d] leading-tight mt-2">{post.title}</h1>
         {!!post.excerpt && <p className="text-lg text-[#2d5a3d] mt-3 leading-relaxed">{post.excerpt}</p>}
-        <div className="relative aspect-[16/9] rounded-[2rem] overflow-hidden mt-7 bg-[#f3ecd7]">
-          <Image src={post.image || "/images/logo.jpg"} alt={post.title} fill sizes="(max-width:768px) 100vw, 768px" className="object-cover" priority />
+        <div className="pf-imgbox relative aspect-[4/5] max-w-[600px] mx-auto w-full rounded-[2rem] overflow-hidden mt-7">
+          <Image src={post.image || "/images/logo.jpg"} alt={post.title} fill sizes="(max-width:768px) 100vw, 768px" className="object-contain" priority />
         </div>
         <div className="mt-8 grid gap-5 text-[17px] leading-relaxed text-[#2d5a3d]">
           {post.body.split(/\n\s*\n/).map((para, i) => <p key={i}>{para.trim()}</p>)}

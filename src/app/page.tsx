@@ -79,8 +79,8 @@ export default function Home() {
                 <text fill="#ffe9bd" fontSize="12.5" fontWeight="700" letterSpacing="2.5"><textPath href="#ah-circ">PURE • NATURAL • PREMIUM • PASHAFOOD.PK •</textPath></text></svg>
               <span className="ah-rot-core">✦</span>
             </div>
-            <div className="ah-hero-img relative aspect-[4/3] lg:aspect-[5/4] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
-              <Image src="/images/pure-honey.jpg" alt="PashaFood Pure Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+            <div className="ah-hero-img pf-imgbox relative aspect-[4/5] max-h-[620px] w-full rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
+              <Image src="/images/pure-honey.jpg" alt="PashaFood Pure Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" />
             </div>
             <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
               <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Pure Honey</p>
@@ -104,8 +104,8 @@ export default function Home() {
         <div data-drift-x className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
           {CATEGORIES.map((c) => (
             <Link key={c.title} href={c.href} data-tilt-card className="reveal ah-card ah-tilt group bg-white rounded-3xl border border-[#ddd6b8] overflow-hidden">
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Image src={c.img} alt={c.title} fill sizes="(max-width:1024px) 50vw, 25vw" className="ah-card-img object-cover" />
+              <div className="pf-imgbox relative aspect-[4/5] overflow-hidden">
+                <Image src={c.img} alt={c.title} fill sizes="(max-width:1024px) 50vw, 25vw" className="ah-card-img object-contain" />
               </div>
               <div className="p-4 text-center">
                 <h3 className="font-serif font-bold text-lg text-[#14532d]">{c.title}</h3>
@@ -137,8 +137,8 @@ export default function Home() {
       {/* DESI GHEE BANNER */}
       <section className="max-w-7xl mx-auto px-4 mt-20">
         <div className="grid lg:grid-cols-2 rounded-[2rem] overflow-hidden border border-[#ddd6b8] bg-white shadow-sm">
-          <div data-scrub-scale className="ah-mask relative min-h-[280px] lg:min-h-[420px] overflow-hidden">
-            <Image src="/images/desi-ghee.jpg" alt="Danedar khalis desi ghee" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" data-parallax="12" />
+          <div data-scrub-scale className="ah-mask pf-imgbox relative aspect-[4/5] lg:aspect-auto lg:min-h-[520px] overflow-hidden">
+            <Image src="/images/desi-ghee.jpg" alt="Danedar khalis desi ghee" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" />
             <span className="ah-bob absolute top-4 left-4 bg-[#a87b12] text-white text-xs font-bold px-3 py-1.5 rounded-full">Khalis Makhan Wala</span>
           </div>
           <div className="p-7 sm:p-10 flex flex-col justify-center reveal">
@@ -181,7 +181,7 @@ export default function Home() {
             </ul>
             <Link href="/about" className="ah-btn inline-block mt-7 bg-[#e8b34b] hover:bg-[#d9a53a] text-[#14532d] font-bold px-7 py-3.5 rounded-full">Hamari Kahani</Link>
           </div>
-          <div data-scrub-scale className="reveal"><div className="ah-mask relative aspect-[4/3] rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl"><Image src="/images/logo.jpg" alt="PashaFood logo — EST 2024" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" /></div></div>
+          <div data-scrub-scale className="reveal"><div className="ah-mask pf-logobox relative aspect-square max-w-[520px] mx-auto w-full rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl"><Image src="/images/logo.jpg" alt="PashaFood logo — EST 2024" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" /></div></div>
         </div>
       </section>
 
@@ -208,7 +208,7 @@ export default function Home() {
             ["/images/panjeeri.jpg", "Har Size Available", "500g try karein ya 1 kg family pack lein."],
           ].map(([img, t, s]) => (
             <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ddd6b8] overflow-hidden">
-              <div className="ah-mask relative aspect-[4/3] overflow-hidden"><Image src={img} alt={t} fill sizes="(max-width:768px) 100vw,33vw" className="ah-card-img object-cover" /></div>
+              <div className="ah-mask pf-imgbox relative aspect-[4/5] overflow-hidden"><Image src={img} alt={t} fill sizes="(max-width:768px) 100vw,33vw" className="ah-card-img object-contain" /></div>
               <div className="p-5"><h3 className="font-serif font-bold text-lg text-[#14532d]">{t}</h3><p className="text-sm text-[#52796f] mt-1">{s}</p></div>
             </article>
           ))}

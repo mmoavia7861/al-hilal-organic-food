@@ -26,7 +26,7 @@ export function ImageField({label,value,onChange}:{label:string;value:string;onC
   <input className={inp} value={value?.startsWith("data:")?"":(value||"")} placeholder="/images/... or https://... (or upload below)"
    onChange={e=>onChange(e.target.value)}/></label>
   <div className="flex items-center gap-3">
-   {value?<img src={value} alt="Preview" className="w-16 h-16 rounded-xl object-cover border border-[#ddd6b8]"/>:<span className="text-xs text-[#52796f]">No image</span>}
+   {value?<img src={value} alt="Preview" className="w-16 h-16 rounded-xl object-contain border border-[#ddd6b8]"/>:<span className="text-xs text-[#52796f]">No image</span>}
    <label className="text-sm font-semibold bg-[#f3ecd7] border border-[#c9bd8f] rounded-full px-4 py-2 cursor-pointer">Upload image
     <input type="file" accept="image/*" className="hidden" onChange={onFile}/></label>
    {value?.startsWith("data:")&&<span className="text-xs text-[#52796f]">Uploaded image saved with the form</span>}

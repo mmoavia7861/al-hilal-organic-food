@@ -19,8 +19,8 @@ export default function Gallery({ images, name, category }: { images: string[]; 
   const src = images[active] || images[0];
   return (
     <div ref={boxRef} onPointerDown={() => setPaused(true)}>
-      <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#ddd6b8] bg-[#f3ecd7] shadow-sm">
-        <Image key={src} src={src} alt={name} fill priority={active === 0} sizes="(max-width:1024px) 100vw, 50vw" className="ah-gallery-img object-cover" />
+      <div className="pf-imgbox relative aspect-[4/5] rounded-3xl overflow-hidden border border-[#ddd6b8] shadow-sm">
+        <Image key={src} src={src} alt={name} fill priority={active === 0} sizes="(max-width:1024px) 100vw, 50vw" className="ah-gallery-img object-contain" />
         <span className="ah-bob absolute top-4 left-4 bg-[#14532d] text-[#ffe9bd] text-xs font-bold px-3 py-1.5 rounded-full">Free Delivery</span>
         <span className="ah-bob-2 absolute top-4 right-4 bg-[#a87b12] text-white text-xs font-bold px-3 py-1.5 rounded-full">{category}</span>
       </div>
@@ -28,8 +28,8 @@ export default function Gallery({ images, name, category }: { images: string[]; 
         <div className="grid grid-cols-4 gap-3 mt-3">
           {images.map((g, i) => (
             <button key={g + i} onClick={() => { setActive(i); setPaused(true); }} aria-label={`${name} photo ${i + 1}`} aria-pressed={i === active}
-              className={`ah-thumb relative aspect-square rounded-2xl overflow-hidden border-2 ${i === active ? "border-[#a87b12]" : "border-transparent opacity-75 hover:opacity-100"}`}>
-              <Image src={g} alt={`${name} photo ${i + 1}`} fill sizes="25vw" className="object-cover" />
+              className={`ah-thumb pf-imgbox relative aspect-[4/5] rounded-2xl overflow-hidden border-2 ${i === active ? "border-[#a87b12]" : "border-transparent opacity-75 hover:opacity-100"}`}>
+              <Image src={g} alt={`${name} photo ${i + 1}`} fill sizes="25vw" className="object-contain" />
             </button>
           ))}
         </div>

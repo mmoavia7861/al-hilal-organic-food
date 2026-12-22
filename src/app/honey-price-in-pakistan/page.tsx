@@ -67,7 +67,7 @@ export default function PricePage() {
                       <td className="p-4">
                         <Link href={`/product/${p.slug}`} className="flex items-center gap-3">
                           <span className="ah-row-thumb relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-[#ddd6b8]">
-                            <Image src={p.image} alt={p.name} fill sizes="56px" className="object-cover" />
+                            <Image src={p.image} alt={p.name} fill sizes="56px" className="object-contain" />
                           </span>
                           <span>
                             <b className="text-[#14532d] block leading-snug">{p.name}</b>

@@ -63,7 +63,7 @@ export function Header() {
             {open ? <X /> : <Menu />}
           </button>
           <Link href="/" className="flex items-center gap-2.5 mr-auto">
-            <span className="ah-logo-mark relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#c9bd8f] shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="44px" className="object-cover" /></span>
+            <span className="ah-logo-mark relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#c9bd8f] shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="44px" className="object-contain" /></span>
             <span className="leading-tight">
               <span className="block font-serif font-bold text-[#14532d] tracking-wide text-lg">PashaFood<span className="text-[#a87b12]">.pk</span></span>
               <span className="block text-[10px] tracking-[.32em] text-[#8a6d1d] font-semibold">PURE · NATURAL · PREMIUM</span>
@@ -137,7 +137,7 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="reveal">
             <div className="flex items-center gap-2.5">
-              <span className="relative w-10 h-10 rounded-full overflow-hidden shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="40px" className="object-cover" /></span>
+              <span className="relative w-10 h-10 rounded-full overflow-hidden shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="40px" className="object-contain" /></span>
               <span className="font-serif text-lg font-bold text-white leading-tight">PashaFood.pk<br /><span className="text-[10px] tracking-[.3em] text-[#e8b34b]">PURE · NATURAL · PREMIUM</span></span>
             </div>
             <p className="mt-3 text-sm">{SITE.tagline}</p>
@@ -244,8 +244,8 @@ export function ProductCard({ p }: { p: any }) {
   const v = p.variants[vi] || p.variants[0];
   return (
     <article data-tilt-card className="reveal ah-card ah-tilt relative bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
-      <Link href={`/product/${p.slug}`} className="relative block aspect-square bg-[#f3ecd7] overflow-hidden">
-        <Image src={p.image} alt={p.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="ah-card-img object-cover" />
+      <Link href={`/product/${p.slug}`} className="pf-imgbox relative block aspect-[4/5] overflow-hidden">
+        <Image src={p.image} alt={p.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="ah-card-img object-contain" />
         <span className="ah-card-badge absolute top-3 left-3 bg-[#14532d] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
         <span className="ah-card-badge absolute top-3 right-3 bg-[#a87b12] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
       </Link>

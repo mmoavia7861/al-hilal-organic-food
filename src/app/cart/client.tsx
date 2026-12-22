@@ -11,7 +11,7 @@ export default function CartClient({settings}:{settings:any}){const {items,setQt
  const wa=`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
  return <div className="max-w-4xl mx-auto px-4 pt-10"><h1 className="font-serif text-4xl font-bold text-[#14532d]">Aap ki Cart</h1>
  <div className="grid gap-3 mt-6">{items.map((i,idx)=><div key={idx} className="bg-white border border-[#ddd6b8] rounded-3xl p-4 flex gap-4 items-center">
-  <div className="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0"><Image src={i.image} alt={i.name} fill sizes="80px" className="object-cover"/></div>
+  <div className="pf-imgbox relative w-20 h-20 rounded-2xl overflow-hidden shrink-0"><Image src={i.image} alt={i.name} fill sizes="80px" className="object-contain"/></div>
   <div className="flex-1"><b className="text-[#14532d]">{i.name}</b><p className="text-sm text-[#52796f]">{i.variantLabel} · {rs(i.price)}</p>
   <div className="flex items-center gap-2 mt-2"><button aria-label="Kam" className="ah-pill w-8 h-8 rounded-full border border-[#c9bd8f]" onClick={()=>setQty(idx,i.qty-1)}>−</button><b>{i.qty}</b>
   <button aria-label="Zyada" className="ah-pill w-8 h-8 rounded-full border border-[#c9bd8f]" onClick={()=>setQty(idx,i.qty+1)}>+</button></div></div>
