@@ -9,17 +9,17 @@ import { ShieldCheck, PackageCheck, Store, Check } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 const CATEGORIES = [
-  { img: "/images/honey-jars.jpg", title: "Honey", urdu: "شہد", sub: "Chhoti Makhi + Dry Fruits", href: "/shop?cat=Honey" },
-  { img: "/images/ghee-jar.jpg", title: "Desi Ghee", urdu: "دیسی گھی", sub: "Khalis makhan wala", href: "/shop?cat=Desi%20Ghee" },
-  { img: "/images/panjiri.jpg", title: "Shahi Panjiri", urdu: "پنجیری", sub: "23 ajza wali", href: "/shop?cat=Panjiri" },
-  { img: "/images/shilajit.jpg", title: "Shilajit", urdu: "شلاجیت", sub: "10 gram pack", href: "/shop?cat=Shilajit" },
+  { img: "/images/pure-honey.jpg", title: "Honey", urdu: "شہد", sub: "Pure Honey + Honey Nuts", href: "/shop?cat=Honey" },
+  { img: "/images/desi-ghee.jpg", title: "Desi Ghee", urdu: "دیسی گھی", sub: "Ghee + White Makhan", href: "/shop?cat=Desi%20Ghee" },
+  { img: "/images/panjeeri.jpg", title: "Panjeeri", urdu: "پنجیری", sub: "Nuts, seeds, desi ghee, dates", href: "/shop?cat=Panjiri" },
+  { img: "/images/shilajit.jpg", title: "Shilajit", urdu: "شلاجیت", sub: "20g pack", href: "/shop?cat=Shilajit" },
 ];
 
 const FAQS: [string, string][] = [
   ["Kya delivery waqai free hai?", "Ji haan — poore Pakistan mein har order par delivery bilkul free hai, koi minimum order nahi. Jo price website par hai, wahi aap dein ge."],
   ["Payment kaisay hogi?", "Cash on Delivery (COD) — paisay tab dein jab parcel aap ke haath mein aa jaye. Pehle order check karein, phir pay karein."],
   ["Agar purity par shak ho to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0315-6029187 par rabta karein, hum paisay wapas kar dein ge."],
-  ["Chhoti makhi ka shahad kyun mehenga hai?", "Chhoti makhi chhota chhatta banati hai aur shahad kam deti hai, is liye ye shahad kam miqdar mein milta hai aur qeemat zyada hoti hai. Hamari price: 1 kg Rs 4,000, ½ kg Rs 2,000."],
+  ["Pure Honey ki price kya hai?", "PashaFood Pure Honey 500g Rs 2,000 aur 1 kg Rs 4,000 hai, free delivery ke saath."],
   ["Wholesale order kaisay karein?", "Dukanon ke liye wholesale rates available hain. WhatsApp 0315-6029187 par message karein, hum rates bhej dein ge."],
   ["Order track kaisay karun?", "Order ke baad aap ko order number milta hai. Website ke Track Order page par order number aur apna phone number likh kar status dekh sakte hain."],
 ];
@@ -30,7 +30,7 @@ export default function Home() {
   return (
     <div>
       {/* HERO — split layout like reference */}
-      <section data-ambient className="ah-hex ah-live relative overflow-hidden bg-[#fbf0d8]/70 border-b border-[#ecdcc0]">
+      <section data-ambient className="ah-hex ah-live relative overflow-hidden bg-[#f3ecd7]/70 border-b border-[#ddd6b8]">
         <span className="ah-drip" style={{ left: "6%", top: "12%" }} aria-hidden />
         <span className="ah-drip" style={{ left: "47%", top: "4%", animationDelay: "1.8s" }} aria-hidden />
         <span className="ah-drip" style={{ right: "5%", top: "18%", animationDelay: "3.4s" }} aria-hidden />
@@ -44,30 +44,30 @@ export default function Home() {
         ))}
         <div className="max-w-7xl mx-auto px-4 pt-10 pb-12 lg:pt-16 lg:pb-16 grid lg:grid-cols-2 gap-10 items-center">
           <div>
-            <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-flex items-center gap-2 bg-white border border-[#ecdcc0] rounded-full px-4 py-1.5 text-[13px] font-bold text-[#8a4b08]">
-              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#b97a1e]" /> Paradise City, Jhang se — Wholesale + Retail
+            <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-flex items-center gap-2 bg-white border border-[#ddd6b8] rounded-full px-4 py-1.5 text-[13px] font-bold text-[#14532d]">
+              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#a87b12]" /> Paradise City, Jhang se — Wholesale + Retail
             </p>
-            <h1 aria-label="Khalis Shahad and Desi Ghee, Purity – Honesty – Quality" className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#4a2c14] leading-[1.12] mt-5">
+            <h1 aria-label="Khalis Shahad and Desi Ghee, Pure – Natural – Premium" className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#14532d] leading-[1.12] mt-5">
               <span aria-hidden>
                 {["Khalis","Shahad","&","Desi","Ghee,"].map((w,i)=>(
                   <span key={w+i} className="ah-word" style={{ "--d": `${0.1+i*0.11}s` } as any}>{w}{" "}</span>))}
-                <span className="text-[#b97a1e]">{["Purity","–","Honesty","–","Quality"].map((w,i)=>(
+                <span className="text-[#a87b12]">{["Pure","–","Natural","–","Premium"].map((w,i)=>(
                   <span key={w+i} className="ah-word" style={{ "--d": `${0.68+i*0.11}s` } as any}>{w}{i<4?" ":""}</span>))}</span>
               </span>
             </h1>
-            <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a5a1d] mt-3" dir="rtl" lang="ur">چھوٹی مکھی کا شہد اور خالص دیسی گھی</p>
-            <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-lg text-[#6b4a26] mt-3 leading-relaxed">
-              Chhoti makhi ka khalis shahad, khalis makhan wala desi ghee, shahi panjiri aur shilajit — seedha hamaray paas se aap ke ghar tak.
+            <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-3" dir="rtl" lang="ur">خالص شہد اور خالص دیسی گھی</p>
+            <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-lg text-[#2d5a3d] mt-3 leading-relaxed">
+              Khalis shahad, danedar desi ghee, panjeeri, white makhan aur shilajit — seedha hamaray paas se aap ke ghar tak.
               Free delivery aur Cash on Delivery poore Pakistan mein.
             </p>
             <div style={{ "--d": "1.05s" } as any} className="ah-hero-item flex flex-wrap gap-3 mt-7">
-              <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#b97a1e] hover:bg-[#9c6413] text-white font-bold px-8 py-4 rounded-full shadow-md">Shop Karein</Link>
-              <Link href="/honey-price-in-pakistan" className="ah-btn bg-white border-2 border-[#4a2c14] text-[#4a2c14] font-bold px-8 py-4 rounded-full hover:bg-[#fff6e6]">Price List Dekhein</Link>
+              <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold px-8 py-4 rounded-full shadow-md">Shop Karein</Link>
+              <Link href="/honey-price-in-pakistan" className="ah-btn bg-white border-2 border-[#14532d] text-[#14532d] font-bold px-8 py-4 rounded-full hover:bg-[#f7f3e2]">Price List Dekhein</Link>
             </div>
-            <div style={{ "--d": "1.2s" } as any} className="ah-hero-item flex flex-wrap gap-x-5 gap-y-2 mt-6 text-sm font-semibold text-[#5b3a1a]">
-              <span className="ah-hero-chip items-center gap-1.5"><ShieldCheck size={17} className="text-[#b97a1e]" /> Money-Back Guarantee</span>
-              <span className="ah-hero-chip items-center gap-1.5"><PackageCheck size={17} className="text-[#b97a1e]" /> Pehle Check, Phir Pay</span>
-              <span className="ah-hero-chip items-center gap-1.5"><Store size={17} className="text-[#b97a1e]" /> Wholesale + Retail</span>
+            <div style={{ "--d": "1.2s" } as any} className="ah-hero-item flex flex-wrap gap-x-5 gap-y-2 mt-6 text-sm font-semibold text-[#1b4332]">
+              <span className="ah-hero-chip items-center gap-1.5"><ShieldCheck size={17} className="text-[#a87b12]" /> Money-Back Guarantee</span>
+              <span className="ah-hero-chip items-center gap-1.5"><PackageCheck size={17} className="text-[#a87b12]" /> Pehle Check, Phir Pay</span>
+              <span className="ah-hero-chip items-center gap-1.5"><Store size={17} className="text-[#a87b12]" /> Wholesale + Retail</span>
             </div>
           </div>
           <div className="ah-tilt-wrap relative">
@@ -75,18 +75,18 @@ export default function Home() {
            <div className="ah-hero-sway relative">
             <div className="ah-rot-badge -top-8 -left-3 sm:-left-8" aria-hidden>
               <svg viewBox="0 0 120 120"><defs><path id="ah-circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-                <circle cx="60" cy="60" r="58" fill="#4a2c14"/><circle cx="60" cy="60" r="34" fill="none" stroke="#e8b34b" strokeDasharray="3 5"/>
-                <text fill="#ffe9bd" fontSize="12.5" fontWeight="700" letterSpacing="2.5"><textPath href="#ah-circ">PURITY • HONESTY • QUALITY • AL HILAL •</textPath></text></svg>
+                <circle cx="60" cy="60" r="58" fill="#14532d"/><circle cx="60" cy="60" r="34" fill="none" stroke="#e8b34b" strokeDasharray="3 5"/>
+                <text fill="#ffe9bd" fontSize="12.5" fontWeight="700" letterSpacing="2.5"><textPath href="#ah-circ">PURE • NATURAL • PREMIUM • PASHAFOOD.PK •</textPath></text></svg>
               <span className="ah-rot-core">✦</span>
             </div>
             <div className="ah-hero-img relative aspect-[4/3] lg:aspect-[5/4] rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
-              <Image src="/images/hero-honey-ghee.jpg" alt="AL HILAL khalis shahad aur desi ghee ke jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
+              <Image src="/images/pure-honey.jpg" alt="PashaFood Pure Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
             </div>
-            <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ecdcc0] px-5 py-3.5">
-              <p className="text-xs font-bold tracking-wide text-[#7a5c38] uppercase">Chhoti Makhi Shahad</p>
-              <p className="font-extrabold text-[#8a4b08] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#7a5c38]">½ kg se shuru · Free Delivery</span></p>
+            <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
+              <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Pure Honey</p>
+              <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">500g se shuru · Free Delivery</span></p>
             </div>
-            <div className="ah-bob-2 absolute -top-4 right-4 sm:right-8 bg-[#4a2c14] text-[#ffe9bd] rounded-2xl shadow-lg px-4 py-2.5 text-sm font-bold">
+            <div className="ah-bob-2 absolute -top-4 right-4 sm:right-8 bg-[#14532d] text-[#ffe9bd] rounded-2xl shadow-lg px-4 py-2.5 text-sm font-bold">
               Cash on Delivery
             </div>
            </div>
@@ -103,14 +103,14 @@ export default function Home() {
         <SectionHeading eyebrow="Shop by Category" title="Kya chahiye aap ko?" urdu="ہماری خالص مصنوعات" sub="Har product khalis, har order par free delivery + COD." />
         <div data-drift-x className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8">
           {CATEGORIES.map((c) => (
-            <Link key={c.title} href={c.href} data-tilt-card className="reveal ah-card ah-tilt group bg-white rounded-3xl border border-[#ecdcc0] overflow-hidden">
+            <Link key={c.title} href={c.href} data-tilt-card className="reveal ah-card ah-tilt group bg-white rounded-3xl border border-[#ddd6b8] overflow-hidden">
               <div className="relative aspect-[4/3] overflow-hidden">
                 <Image src={c.img} alt={c.title} fill sizes="(max-width:1024px) 50vw, 25vw" className="ah-card-img object-cover" />
               </div>
               <div className="p-4 text-center">
-                <h3 className="font-serif font-bold text-lg text-[#4a2c14]">{c.title}</h3>
-                <p className="text-[#8a5a1d]" dir="rtl" lang="ur">{c.urdu}</p>
-                <p className="text-[13px] text-[#7a5c38] mt-0.5">{c.sub} <span className="ah-cat-arrow inline-block font-bold text-[#b97a1e]">→</span></p>
+                <h3 className="font-serif font-bold text-lg text-[#14532d]">{c.title}</h3>
+                <p className="text-[#8a6d1d]" dir="rtl" lang="ur">{c.urdu}</p>
+                <p className="text-[13px] text-[#52796f] mt-0.5">{c.sub} <span className="ah-cat-arrow inline-block font-bold text-[#a87b12]">→</span></p>
               </div>
             </Link>
           ))}
@@ -122,12 +122,12 @@ export default function Home() {
         <SectionHeading eyebrow="Best Sellers" title="Hamari Products" urdu="خالص اور قدرتی" sub="Size chunein, cart mein daalein — paisay parcel milne par dein." />
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mt-9">
           {products.map((p) => <ProductCard key={p.slug} p={p} />)}
-          <article data-tilt-card className="reveal ah-card ah-tilt bg-[#4a2c14] text-[#f7ead2] rounded-2xl overflow-hidden flex flex-col justify-center p-6 sm:p-8">
+          <article data-tilt-card className="reveal ah-card ah-tilt bg-[#14532d] text-[#f7ead2] rounded-2xl overflow-hidden flex flex-col justify-center p-6 sm:p-8">
             <p className="tracking-[.25em] text-[#e8b34b] font-bold text-xs uppercase">Wholesale</p>
             <h3 className="font-serif text-2xl font-bold text-white mt-2">Dukan ke liye rates chahiye?</h3>
-            <p className="text-sm mt-2 leading-relaxed text-[#e9d9ba]">Shahad, ghee, panjiri aur shilajit par wholesale rates available hain. WhatsApp par message karein.</p>
+            <p className="text-sm mt-2 leading-relaxed text-[#e9d9ba]">Shahad, ghee, panjeeri, makhan aur shilajit par wholesale rates available hain. WhatsApp par message karein.</p>
             <a href={waLink("Assalam o Alaikum! Mujhe wholesale rates chahiye.")} target="_blank"
-              className="ah-btn mt-5 inline-block text-center bg-[#e8b34b] hover:bg-[#d9a53a] text-[#4a2c14] font-bold px-6 py-3 rounded-full">
+              className="ah-btn mt-5 inline-block text-center bg-[#e8b34b] hover:bg-[#d9a53a] text-[#14532d] font-bold px-6 py-3 rounded-full">
               WhatsApp: {SITE.phone}
             </a>
           </article>
@@ -136,53 +136,52 @@ export default function Home() {
 
       {/* DESI GHEE BANNER */}
       <section className="max-w-7xl mx-auto px-4 mt-20">
-        <div className="grid lg:grid-cols-2 rounded-[2rem] overflow-hidden border border-[#ecdcc0] bg-white shadow-sm">
+        <div className="grid lg:grid-cols-2 rounded-[2rem] overflow-hidden border border-[#ddd6b8] bg-white shadow-sm">
           <div data-scrub-scale className="ah-mask relative min-h-[280px] lg:min-h-[420px] overflow-hidden">
-            <Image src="/images/ghee-pots.jpg" alt="Danedar khalis desi ghee" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" data-parallax="12" />
-            <span className="ah-bob absolute top-4 left-4 bg-[#b97a1e] text-white text-xs font-bold px-3 py-1.5 rounded-full">Khalis Makhan Wala</span>
+            <Image src="/images/desi-ghee.jpg" alt="Danedar khalis desi ghee" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" data-parallax="12" />
+            <span className="ah-bob absolute top-4 left-4 bg-[#a87b12] text-white text-xs font-bold px-3 py-1.5 rounded-full">Khalis Makhan Wala</span>
           </div>
           <div className="p-7 sm:p-10 flex flex-col justify-center reveal">
-            <p className="tracking-[.3em] text-[#b97a1e] font-bold text-xs uppercase">Pure Natural Desi Ghee</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4a2c14] mt-2">Danedar Desi Ghee, Ghar Jaisa Zaiqa</h2>
-            <p className="text-xl text-[#8a5a1d] mt-1" dir="rtl" lang="ur">خالص دیسی گھی</p>
-            <p className="text-[#6b4a26] mt-3 leading-relaxed">
+            <p className="tracking-[.3em] text-[#a87b12] font-bold text-xs uppercase">Pure Natural Desi Ghee</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#14532d] mt-2">Danedar Desi Ghee, Ghar Jaisa Zaiqa</h2>
+            <p className="text-xl text-[#8a6d1d] mt-1" dir="rtl" lang="ur">خالص دیسی گھی</p>
+            <p className="text-[#2d5a3d] mt-3 leading-relaxed">
               Roti, paratha, daal ya mithaas — asli desi ghee ki khushboo hi alag hai. Banaspati se bilkul mukhtalif, khalis makhan se tayyar.
             </p>
-            <ul className="mt-4 grid gap-2 text-[15px] text-[#5b3a1a] font-medium">
-              {["½ kg " + rs(1500) + " · 1 kg " + rs(3000), "Free delivery, Cash on Delivery", "Money-back guarantee"].map((t) => (
-                <li key={t} className="flex gap-2"><Check className="text-[#b97a1e] shrink-0" size={19} /> {t}</li>
+            <ul className="mt-4 grid gap-2 text-[15px] text-[#1b4332] font-medium">
+              {["500g " + rs(1500) + " · 1 kg " + rs(3000), "Free delivery, Cash on Delivery", "Money-back guarantee"].map((t) => (
+                <li key={t} className="flex gap-2"><Check className="text-[#a87b12] shrink-0" size={19} /> {t}</li>
               ))}
             </ul>
             <div className="flex flex-wrap gap-3 mt-6">
-              <Link href="/product/desi-ghee" className="ah-btn bg-[#b97a1e] hover:bg-[#9c6413] text-white font-bold px-7 py-3.5 rounded-full">Desi Ghee Order Karein</Link>
-              {ghee && <span className="self-center font-extrabold text-[#8a4b08]">{rs(ghee.variants[0].price)} <span className="text-xs font-medium text-[#7a5c38]">se shuru</span></span>}
+              <Link href="/product/desi-ghee" className="ah-btn bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold px-7 py-3.5 rounded-full">Desi Ghee Order Karein</Link>
+              {ghee && <span className="self-center font-extrabold text-[#14532d]">{rs(ghee.variants[0].price)} <span className="text-xs font-medium text-[#52796f]">se shuru</span></span>}
             </div>
           </div>
         </div>
       </section>
 
       {/* WHY CHOOSE US / PURITY */}
-      <section className="bg-[#4a2c14] mt-20">
+      <section className="bg-[#14532d] mt-20">
         <div className="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10 items-center">
           <div className="reveal">
-            <p className="tracking-[.3em] text-[#e8b34b] font-bold text-xs uppercase">Why Al Hilal</p>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Chhattay se Jar tak, Koi Milawat Nahi</h2>
+            <p className="tracking-[.3em] text-[#e8b34b] font-bold text-xs uppercase">Why PashaFood.pk</p>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-white mt-2">Pure, Natural, Premium — Koi Milawat Nahi</h2>
             <p className="mt-4 leading-relaxed text-[#e9d9ba]">
-              Ye hamari apni video hai — darakht par laga chhatta, jahan se khalis shahad nikalta hai. Koi factory nahi, koi shortcut nahi.
-              Label par jo likha hai, jar mein wahi hai: <i>we never compromise on quality or quantity.</i>
+              EST 2024 se PashaFood.pk ka aik hi usool hai: jo label par likha hai, jar mein wahi hai. Koi milawat nahi, koi shortcut nahi — bas pure, natural aur premium products.
             </p>
             <ul className="mt-5 grid gap-3 text-[#f7ead2] font-medium">
               {[
-                "Purity – Honesty – Quality, har jar par",
+                "Pure – Natural – Premium, har jar par",
                 "Money-back guarantee — purity par shak ho to paisay wapas",
                 "Paradise City, Jhang se seedha aap ke ghar, free delivery",
               ].map((t) => (
                 <li key={t} className="flex gap-2.5"><Check className="text-[#e8b34b] shrink-0 mt-0.5" size={20} /> {t}</li>
               ))}
             </ul>
-            <Link href="/about" className="ah-btn inline-block mt-7 bg-[#e8b34b] hover:bg-[#d9a53a] text-[#4a2c14] font-bold px-7 py-3.5 rounded-full">Hamari Kahani</Link>
+            <Link href="/about" className="ah-btn inline-block mt-7 bg-[#e8b34b] hover:bg-[#d9a53a] text-[#14532d] font-bold px-7 py-3.5 rounded-full">Hamari Kahani</Link>
           </div>
-          <div data-scrub-scale className="reveal"><video className="w-full aspect-[4/3] object-cover rounded-3xl border-4 border-white/15 shadow-2xl" src="/videos/hive-1.mp4" poster="/images/hive-poster.jpg" controls muted playsInline preload="none" /></div>
+          <div data-scrub-scale className="reveal"><div className="ah-mask relative aspect-[4/3] rounded-3xl overflow-hidden border-4 border-white/15 shadow-2xl"><Image src="/images/logo.jpg" alt="PashaFood logo — EST 2024" fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" /></div></div>
         </div>
       </section>
 
@@ -195,22 +194,22 @@ export default function Home() {
             [ShieldCheck, "Money-Back Guarantee", "Purity par zara bhi shak ho to WhatsApp karein — paisay wapas, koi behes nahi."],
             [Store, "Wholesale + Retail", "Ghar ke liye aik jar ho ya dukan ke liye poora stock — dono ke rates available hain."],
           ].map(([Icon, t, s]: any) => (
-            <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ecdcc0] p-7 text-center">
-              <span className="ah-trust-icon mx-auto w-14 h-14 rounded-full bg-[#fbf0d8] grid place-items-center"><Icon className="text-[#b97a1e]" size={27} /></span>
-              <h3 className="font-serif font-bold text-xl text-[#4a2c14] mt-4">{t}</h3>
-              <p className="text-sm text-[#7a5c38] mt-2 leading-relaxed">{s}</p>
+            <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ddd6b8] p-7 text-center">
+              <span className="ah-trust-icon mx-auto w-14 h-14 rounded-full bg-[#f3ecd7] grid place-items-center"><Icon className="text-[#a87b12]" size={27} /></span>
+              <h3 className="font-serif font-bold text-xl text-[#14532d] mt-4">{t}</h3>
+              <p className="text-sm text-[#52796f] mt-2 leading-relaxed">{s}</p>
             </article>
           ))}
         </div>
         <div className="grid md:grid-cols-3 gap-4 mt-4">
           {[
-            ["/images/honeycomb-bowl.jpg", "Asli Chhatta", "Chhoti makhi ke chhattay, jaisay darakht se utray."],
-            ["/images/packing.jpg", "Apni Packing", "Jar bharna aur pack karna, sab hamaray apne haath se."],
-            ["/images/stock-jars.jpg", "Har Size Available", "½ kg try karein ya 1 kg family pack lein."],
+            ["/images/premium-honey-nuts.jpg", "Premium Honey Nuts", "Badam aur mixed nuts, khalis shahad mein."],
+            ["/images/white-makhan-butter.jpg", "White Makhan Butter", "Traditional Bilona method, soft aur creamy."],
+            ["/images/panjeeri.jpg", "Har Size Available", "500g try karein ya 1 kg family pack lein."],
           ].map(([img, t, s]) => (
-            <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ecdcc0] overflow-hidden">
+            <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ddd6b8] overflow-hidden">
               <div className="ah-mask relative aspect-[4/3] overflow-hidden"><Image src={img} alt={t} fill sizes="(max-width:768px) 100vw,33vw" className="ah-card-img object-cover" /></div>
-              <div className="p-5"><h3 className="font-serif font-bold text-lg text-[#4a2c14]">{t}</h3><p className="text-sm text-[#7a5c38] mt-1">{s}</p></div>
+              <div className="p-5"><h3 className="font-serif font-bold text-lg text-[#14532d]">{t}</h3><p className="text-sm text-[#52796f] mt-1">{s}</p></div>
             </article>
           ))}
         </div>
@@ -228,13 +227,13 @@ export default function Home() {
 
       {/* FINAL CTA */}
       <section className="max-w-7xl mx-auto px-4 mt-20">
-        <div data-ambient className="ah-hex ah-live relative overflow-hidden bg-[#fbf0d8] border border-[#ecdcc0] rounded-[2rem] px-6 py-12 text-center reveal">
+        <div data-ambient className="ah-hex ah-live relative overflow-hidden bg-[#f3ecd7] border border-[#ddd6b8] rounded-[2rem] px-6 py-12 text-center reveal">
           <span className="ah-drip" style={{ left: "12%", top: "8%" }} aria-hidden />
           <span className="ah-drip" style={{ right: "14%", top: "2%", animationDelay: "2.6s" }} aria-hidden />
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4a2c14]">Free Delivery · Cash on Delivery</h2>
-          <p className="text-[#6b4a26] mt-3 max-w-xl mx-auto">Order karein, parcel check karein, phir pay karein. Delivery poore Pakistan mein bilkul free.</p>
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#14532d]">Free Delivery · Cash on Delivery</h2>
+          <p className="text-[#2d5a3d] mt-3 max-w-xl mx-auto">Order karein, parcel check karein, phir pay karein. Delivery poore Pakistan mein bilkul free.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-7">
-            <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#b97a1e] hover:bg-[#9c6413] text-white font-bold px-8 py-4 rounded-full">Abhi Shop Karein</Link>
+            <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold px-8 py-4 rounded-full">Abhi Shop Karein</Link>
             <a href={waLink("Assalam o Alaikum! Mujhe order karna hai.")} target="_blank" className="ah-btn bg-[#1faa55] hover:bg-[#178a44] text-white font-bold px-8 py-4 rounded-full">WhatsApp: {SITE.phone}</a>
           </div>
         </div>

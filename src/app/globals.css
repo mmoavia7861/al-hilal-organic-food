@@ -4,9 +4,9 @@ html{scroll-behavior:smooth}
 body{background:#fff9ef;color:#3d2812;font-family:var(--font-sans)}
 ::selection{background:#f0d9a8}
 input,textarea,select{outline:none}
-input:focus,textarea:focus,select:focus{border-color:#b97a1e!important;box-shadow:0 0 0 3px #f3e2bd}
+input:focus,textarea:focus,select:focus{border-color:#a87b12!important;box-shadow:0 0 0 3px #f3e2bd}
 
-/* ============ AL HILAL motion system (v3) ============
+/* ============ PashaFood motion system (v3) ============
    CSS-first: hero + micro-interactions run instantly with zero JS cost.
    GSAP (idle-loaded) only enhances scroll reveals / parallax / counters.
    Transform + opacity only => no CLS, no layout thrash. */
@@ -63,8 +63,12 @@ html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both}
    Fallback class (added if GSAP fails/times out) forces everything visible. */
 html.js-anim .reveal{opacity:0;transform:translateY(46px) scale(.965)}
 html.js-anim .reveal.ah-css-in{opacity:1;transform:none;transition:opacity .85s var(--ah-ease),transform .85s var(--ah-ease)}
+/* Fail-safe: once anything marks a reveal as "in", it can never stay blank,
+   even if a GSAP tween is interrupted (inline GSAP styles still win mid-tween). */
+html.js-anim .reveal.ah-in{opacity:1}
 html.anim-fallback .reveal{opacity:1!important;transform:none!important}
 html.js-anim .ah-mask{clip-path:inset(0 0 100% 0)}
+html.js-anim .ah-mask.ah-in{clip-path:inset(0 0 0% 0);transition:clip-path 1.05s var(--ah-ease)}
 html.anim-fallback .ah-mask{clip-path:none!important}
 
 /* Buttons: lift + shine sweep + press */
@@ -95,7 +99,7 @@ html.anim-fallback .ah-mask{clip-path:none!important}
 
 /* Trust bar cells + icon wiggle on hover */
 .ah-trust-cell{transition:background-color .3s}
-.ah-trust-cell:hover{background:#fff6e6}
+.ah-trust-cell:hover{background:#f7f3e2}
 .ah-trust-cell .ah-trust-icon{transition:transform .4s var(--ah-spring)}
 .ah-trust-cell:hover .ah-trust-icon{transform:scale(1.12) rotate(-6deg)}
 
@@ -139,7 +143,7 @@ details.ah-faq[open] .ah-faq-body p{animation:ah-rise-sm .45s var(--ah-ease) bot
 
 /* Price table rows + hover */
 .ah-price-row{transition:background-color .25s}
-.ah-price-row:hover{background:#fff6e6}
+.ah-price-row:hover{background:#f7f3e2}
 .ah-price-row .ah-row-thumb{transition:transform .4s var(--ah-spring)}
 .ah-price-row:hover .ah-row-thumb{transform:scale(1.08) rotate(-2deg)}
 
@@ -202,7 +206,7 @@ html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both,ah
 /* Rotating circular badge */
 .ah-rot-badge{position:absolute;z-index:5;width:104px;height:104px;pointer-events:none}
 .ah-rot-badge svg{width:100%;height:100%;animation:ah-spin-slow 17s linear infinite}
-.ah-rot-badge .ah-rot-core{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#b97a1e}
+.ah-rot-badge .ah-rot-core{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#a87b12}
 @media (max-width:640px){.ah-rot-badge{width:80px;height:80px}}
 
 /* Bigger floating chips */
@@ -253,7 +257,7 @@ html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both,ah
 
 /* Gallery dots */
 .ah-dot{width:8px;height:8px;border-radius:99px;background:#e3c88f;transition:all .4s var(--ah-spring)}
-.ah-dot.ah-dot-on{width:26px;background:#b97a1e}
+.ah-dot.ah-dot-on{width:26px;background:#a87b12}
 
 /* Logo: slow rotating dashed ring */
 .ah-logo-mark{position:relative}

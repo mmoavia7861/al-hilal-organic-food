@@ -10,7 +10,7 @@ function Stars({ value, size = 18 }: { value: number; size?: number }) {
   return (
     <span className="inline-flex gap-0.5" aria-label={`${value} out of 5 stars`}>
       {[1, 2, 3, 4, 5].map((i) => (
-        <Star key={i} size={size} className={i <= Math.round(value) ? "fill-[#e8a81c] text-[#e8a81c]" : "text-[#d9c39a]"} />
+        <Star key={i} size={size} className={i <= Math.round(value) ? "fill-[#e8a81c] text-[#e8a81c]" : "text-[#c9bd8f]"} />
       ))}
     </span>
   );
@@ -46,7 +46,7 @@ export default function ReviewsSection({ reviews, products, googleUrl, fixedProd
       rating,
       text: String(f.get("text") || "").trim(),
     };
-    const productName = fixedProduct?.name || products.find((p) => p.slug === data.productSlug)?.name || "AL HILAL ORGANIC FOOD";
+    const productName = fixedProduct?.name || products.find((p) => p.slug === data.productSlug)?.name || "PashaFood.pk";
     const waMsg = `Assalam o Alaikum! Mera review:\nNaam: ${data.name}\nShehar: ${data.city}\nProduct: ${productName}\nRating: ${"★".repeat(rating)} (${rating}/5)\nReview: ${data.text}`;
     setBusy(true); setMsg("");
     try {
@@ -69,35 +69,35 @@ export default function ReviewsSection({ reviews, products, googleUrl, fixedProd
     setBusy(false);
   }
 
-  const inp = "w-full border border-[#d9c39a] rounded-2xl px-4 py-3 bg-white text-[#4a2c14] placeholder:text-[#b39a6d] focus:outline-none focus:ring-2 focus:ring-[#e8b34b]";
+  const inp = "w-full border border-[#c9bd8f] rounded-2xl px-4 py-3 bg-white text-[#14532d] placeholder:text-[#b39a6d] focus:outline-none focus:ring-2 focus:ring-[#e8b34b]";
 
   return (
     <section className="max-w-7xl mx-auto px-4 mt-20" id="reviews">
       <div className="text-center reveal">
-        <p className="tracking-[.25em] text-[#b97a1e] font-bold text-xs uppercase">Customer Reviews</p>
-        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4a2c14] mt-2">Gahak Kya Kehte Hain</h2>
-        <p className="text-2xl text-[#8a5a1d] mt-2" dir="rtl" lang="ur">آپ کی رائے، ہماری پہچان</p>
+        <p className="tracking-[.25em] text-[#a87b12] font-bold text-xs uppercase">Customer Reviews</p>
+        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#14532d] mt-2">Gahak Kya Kehte Hain</h2>
+        <p className="text-2xl text-[#8a6d1d] mt-2" dir="rtl" lang="ur">آپ کی رائے، ہماری پہچان</p>
         {reviews.length > 0 ? (
-          <p className="mt-3 flex items-center justify-center gap-2 text-[#6b4a26]">
+          <p className="mt-3 flex items-center justify-center gap-2 text-[#2d5a3d]">
             <Stars value={avg} size={20} /> <b>{avg.toFixed(1)}/5</b> · {reviews.length} approved review{reviews.length === 1 ? "" : "s"}
           </p>
         ) : (
-          <p className="mt-3 text-[#6b4a26] max-w-xl mx-auto">Abhi pehle reviews ka intezar hai — pehla review aap likhein. Hum jhootay reviews nahi lagate; jo review aayega, wahi nazar aayega.</p>
+          <p className="mt-3 text-[#2d5a3d] max-w-xl mx-auto">Abhi pehle reviews ka intezar hai — pehla review aap likhein. Hum jhootay reviews nahi lagate; jo review aayega, wahi nazar aayega.</p>
         )}
       </div>
 
       {/* Google Reviews card */}
-      <div className="reveal ah-card mt-9 bg-white border border-[#ecdcc0] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-        <span className="w-16 h-16 shrink-0 rounded-full bg-[#fbf0d8] grid place-items-center"><GoogleG size={34} /></span>
+      <div className="reveal ah-card mt-9 bg-white border border-[#ddd6b8] rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+        <span className="w-16 h-16 shrink-0 rounded-full bg-[#f3ecd7] grid place-items-center"><GoogleG size={34} /></span>
         <div className="flex-1">
-          <h3 className="font-serif font-bold text-xl text-[#4a2c14]">Google Reviews</h3>
-          <p className="text-sm text-[#7a5c38] mt-1 leading-relaxed">Google par hamaray reviews parhein — aur agar aap ne hamari product istemaal ki hai to Google par apna review bhi dein. Aap ki raaye doosray gahakon ki madad karegi.</p>
+          <h3 className="font-serif font-bold text-xl text-[#14532d]">Google Reviews</h3>
+          <p className="text-sm text-[#52796f] mt-1 leading-relaxed">Google par hamaray reviews parhein — aur agar aap ne hamari product istemaal ki hai to Google par apna review bhi dein. Aap ki raaye doosray gahakon ki madad karegi.</p>
         </div>
         <div className="flex flex-col gap-2 w-full sm:w-auto">
-          <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="ah-btn inline-flex items-center justify-center gap-2 bg-[#4a2c14] hover:bg-[#5b3a1a] text-white font-bold px-6 py-3.5 rounded-full">
+          <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="ah-btn inline-flex items-center justify-center gap-2 bg-[#14532d] hover:bg-[#1b4332] text-white font-bold px-6 py-3.5 rounded-full">
             <GoogleG size={20} /> Google par Reviews Parhein
           </a>
-          <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="ah-btn inline-flex items-center justify-center gap-2 bg-white border-2 border-[#d9c39a] hover:bg-[#fff6e6] text-[#4a2c14] font-bold px-6 py-3 rounded-full">
+          <a href={googleUrl} target="_blank" rel="noopener noreferrer" className="ah-btn inline-flex items-center justify-center gap-2 bg-white border-2 border-[#c9bd8f] hover:bg-[#f7f3e2] text-[#14532d] font-bold px-6 py-3 rounded-full">
             <Star size={18} className="fill-[#e8a81c] text-[#e8a81c]" /> Review Us on Google
           </a>
         </div>
@@ -106,20 +106,20 @@ export default function ReviewsSection({ reviews, products, googleUrl, fixedProd
       {reviews.length > 0 && (
         <div className="grid md:grid-cols-3 gap-4 mt-4">
           {reviews.slice(0, 9).map((r) => (
-            <article key={r.id} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ecdcc0] p-6">
+            <article key={r.id} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ddd6b8] p-6">
               <Stars value={r.rating} />
-              <p className="text-[#5b3a1a] mt-3 leading-relaxed text-[15px]">“{r.text}”</p>
-              <p className="mt-4 font-bold text-[#4a2c14] flex items-center gap-1.5">{r.name} <BadgeCheck size={16} className="text-[#1faa55]" /></p>
-              <p className="text-xs text-[#7a5c38] mt-0.5">{r.city} · {r.productName}</p>
+              <p className="text-[#1b4332] mt-3 leading-relaxed text-[15px]">“{r.text}”</p>
+              <p className="mt-4 font-bold text-[#14532d] flex items-center gap-1.5">{r.name} <BadgeCheck size={16} className="text-[#1faa55]" /></p>
+              <p className="text-xs text-[#52796f] mt-0.5">{r.city} · {r.productName}</p>
             </article>
           ))}
         </div>
       )}
 
       {/* Write a review */}
-      <div className="reveal ah-card mt-4 bg-[#fbf0d8] border border-[#ecdcc0] rounded-3xl p-6 sm:p-8">
-        <h3 className="font-serif font-bold text-2xl text-[#4a2c14]">Review Likhein <span className="text-base font-sans font-semibold text-[#8a5a1d]">/ Write a Review</span></h3>
-        <p className="text-sm text-[#7a5c38] mt-1">Product istemaal kiya hai? Apna asal tajurba likhein. Review pehle check hoga, phir website par nazar aayega.</p>
+      <div className="reveal ah-card mt-4 bg-[#f3ecd7] border border-[#ddd6b8] rounded-3xl p-6 sm:p-8">
+        <h3 className="font-serif font-bold text-2xl text-[#14532d]">Review Likhein <span className="text-base font-sans font-semibold text-[#8a6d1d]">/ Write a Review</span></h3>
+        <p className="text-sm text-[#52796f] mt-1">Product istemaal kiya hai? Apna asal tajurba likhein. Review pehle check hoga, phir website par nazar aayega.</p>
         <form onSubmit={submit} className="grid sm:grid-cols-2 gap-4 mt-5">
           <input name="name" required minLength={2} maxLength={60} placeholder="Aap ka naam *" className={inp} />
           <input name="city" required minLength={2} maxLength={60} placeholder="Shehar (City) *" className={inp} />
@@ -129,19 +129,19 @@ export default function ReviewsSection({ reviews, products, googleUrl, fixedProd
               {products.map((p) => <option key={p.slug} value={p.slug}>{p.name}</option>)}
             </select>
           )}
-          <div className="flex items-center gap-2 bg-white border border-[#d9c39a] rounded-2xl px-4 py-2">
-            <span className="text-sm font-semibold text-[#5b3a1a] mr-1">Rating:</span>
+          <div className="flex items-center gap-2 bg-white border border-[#c9bd8f] rounded-2xl px-4 py-2">
+            <span className="text-sm font-semibold text-[#1b4332] mr-1">Rating:</span>
             {[1, 2, 3, 4, 5].map((i) => (
               <button type="button" key={i} aria-label={`${i} star`} onClick={() => setRating(i)}
                 onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(0)} className="p-0.5 transition-transform hover:scale-125">
-                <Star size={26} className={i <= (hover || rating) ? "fill-[#e8a81c] text-[#e8a81c]" : "text-[#d9c39a]"} />
+                <Star size={26} className={i <= (hover || rating) ? "fill-[#e8a81c] text-[#e8a81c]" : "text-[#c9bd8f]"} />
               </button>
             ))}
-            <b className="text-[#4a2c14]">{rating}/5</b>
+            <b className="text-[#14532d]">{rating}/5</b>
           </div>
           <textarea name="text" required minLength={5} maxLength={800} rows={3} placeholder="Apna review likhein… *" className={`${inp} sm:col-span-2`} />
           <div className="sm:col-span-2 flex flex-col sm:flex-row items-center gap-3">
-            <button disabled={busy} className="ah-btn w-full sm:w-auto bg-[#b97a1e] hover:bg-[#9c6413] disabled:opacity-60 text-white font-bold px-8 py-3.5 rounded-full">
+            <button disabled={busy} className="ah-btn w-full sm:w-auto bg-[#a87b12] hover:bg-[#8a6508] disabled:opacity-60 text-white font-bold px-8 py-3.5 rounded-full">
               {busy ? "Bhej raha hai…" : "Review Bhejein"}
             </button>
             <a href={waLink("Assalam o Alaikum! Main apna review dena chahta hun.")} target="_blank" rel="noopener noreferrer"
@@ -149,7 +149,7 @@ export default function ReviewsSection({ reviews, products, googleUrl, fixedProd
               <MessageCircle size={18} /> WhatsApp par Review Dein
             </a>
           </div>
-          {msg && <p className="sm:col-span-2 font-semibold text-[#5b3a1a] bg-white border border-[#ecdcc0] rounded-2xl px-4 py-3">{msg}</p>}
+          {msg && <p className="sm:col-span-2 font-semibold text-[#1b4332] bg-white border border-[#ddd6b8] rounded-2xl px-4 py-3">{msg}</p>}
         </form>
       </div>
     </section>

@@ -38,8 +38,8 @@ export function Header() {
     `WhatsApp Order: ${SITE.phone}`,
   ];
   return (
-    <header className={`ah-header sticky top-0 z-40 shadow-[0_1px_0_#ecdcc0] ${scrolled ? "ah-scrolled" : ""}`}>
-      <div className="bg-[#3a2110] text-[#ffe9bd] overflow-hidden py-2 text-xs sm:text-[13px] font-medium">
+    <header className={`ah-header sticky top-0 z-40 shadow-[0_1px_0_#ddd6b8] ${scrolled ? "ah-scrolled" : ""}`}>
+      <div className="bg-[#10281c] text-[#ffe9bd] overflow-hidden py-2 text-xs sm:text-[13px] font-medium">
         <div className="ah-marquee">
           {[0, 1].map((half) => (
             <span key={half} className="flex shrink-0" aria-hidden={half === 1}>
@@ -55,36 +55,36 @@ export function Header() {
       </div>
       <div className="bg-[#fffdf8]/95 backdrop-blur">
         <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 py-3">
-          <button className="lg:hidden p-2 -ml-2 text-[#4a2c14]" aria-label="Menu" onClick={() => setOpen(!open)}>
+          <button className="lg:hidden p-2 -ml-2 text-[#14532d]" aria-label="Menu" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
           <Link href="/" className="flex items-center gap-2.5 mr-auto">
-            <span className="ah-logo-mark w-11 h-11 rounded-full bg-[#b97a1e] text-white grid place-items-center font-serif font-bold ring-2 ring-[#f0d9a8]">AH</span>
+            <span className="ah-logo-mark relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#c9bd8f] shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="44px" className="object-cover" /></span>
             <span className="leading-tight">
-              <span className="block font-serif font-bold text-[#4a2c14] tracking-wide text-lg">AL HILAL</span>
-              <span className="block text-[10px] tracking-[.32em] text-[#8a5a1d] font-semibold">ORGANIC FOOD</span>
+              <span className="block font-serif font-bold text-[#14532d] tracking-wide text-lg">PashaFood<span className="text-[#a87b12]">.pk</span></span>
+              <span className="block text-[10px] tracking-[.32em] text-[#8a6d1d] font-semibold">PURE · NATURAL · PREMIUM</span>
             </span>
           </Link>
-          <nav className="hidden lg:flex gap-7 text-[15px] font-medium text-[#5b3a1a]">
+          <nav className="hidden lg:flex gap-7 text-[15px] font-medium text-[#1b4332]">
             {NAV.map(([t, h]) => (
-              <Link key={h} href={h} className="ah-navlink hover:text-[#b97a1e] py-1 transition-colors">{t}</Link>
+              <Link key={h} href={h} className="ah-navlink hover:text-[#a87b12] py-1 transition-colors">{t}</Link>
             ))}
           </nav>
-          <a href={`tel:${SITE.phone}`} className="hidden xl:flex items-center gap-2 text-sm font-bold text-[#4a2c14] ml-4">
-            <Phone size={17} className="text-[#b97a1e]" /> {SITE.phone}
+          <a href={`tel:${SITE.phone}`} className="hidden xl:flex items-center gap-2 text-sm font-bold text-[#14532d] ml-4">
+            <Phone size={17} className="text-[#a87b12]" /> {SITE.phone}
           </a>
-          <Link href="/search" aria-label="Search" className="ah-iconbtn p-2 text-[#5b3a1a] hover:text-[#b97a1e]"><Search size={21} /></Link>
-          <Link href="/cart" aria-label="Cart" className="ah-iconbtn relative p-2 text-[#5b3a1a] hover:text-[#b97a1e]">
+          <Link href="/search" aria-label="Search" className="ah-iconbtn p-2 text-[#1b4332] hover:text-[#a87b12]"><Search size={21} /></Link>
+          <Link href="/cart" aria-label="Cart" className="ah-iconbtn relative p-2 text-[#1b4332] hover:text-[#a87b12]">
             <ShoppingCart size={22} />
             {count > 0 && (
-              <span key={count} className="ah-badge absolute -top-0.5 -right-0.5 bg-[#b97a1e] text-white text-[11px] w-5 h-5 rounded-full grid place-items-center font-bold">{count}</span>
+              <span key={count} className="ah-badge absolute -top-0.5 -right-0.5 bg-[#a87b12] text-white text-[11px] w-5 h-5 rounded-full grid place-items-center font-bold">{count}</span>
             )}
           </Link>
         </div>
         {open && (
-          <nav className="ah-mobile-menu lg:hidden border-t border-[#ecdcc0] px-4 py-2 grid bg-[#fffdf8]">
+          <nav className="ah-mobile-menu lg:hidden border-t border-[#ddd6b8] px-4 py-2 grid bg-[#fffdf8]">
             {[...NAV, ["Track Order", "/track-order"] as const].map(([t, h]) => (
-              <Link key={h} href={h} onClick={() => setOpen(false)} className="py-2.5 font-medium text-[#5b3a1a] border-b border-[#f5ead2] last:border-0">{t}</Link>
+              <Link key={h} href={h} onClick={() => setOpen(false)} className="py-2.5 font-medium text-[#1b4332] border-b border-[#efe9d2] last:border-0">{t}</Link>
             ))}
           </nav>
         )}
@@ -96,22 +96,22 @@ export function Header() {
 export function NewsletterBand() {
   const [phone, setPhone] = useState("");
   return (
-    <section className="reveal bg-[#f5e7cc] border-y border-[#ecdcc0] mt-20">
+    <section className="reveal bg-[#ece5c8] border-y border-[#ddd6b8] mt-20">
       <div className="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4a2c14]">Price aur offers ki khabar sab se pehle</h2>
-          <p className="text-[#7a5c38] mt-1 text-sm sm:text-base">Apna WhatsApp number bhejein — nayi price list aur wholesale rates seedha aap tak. Spam bilkul nahi.</p>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">Price aur offers ki khabar sab se pehle</h2>
+          <p className="text-[#52796f] mt-1 text-sm sm:text-base">Apna WhatsApp number bhejein — nayi price list aur wholesale rates seedha aap tak. Spam bilkul nahi.</p>
         </div>
         <form
           className="flex gap-2"
           onSubmit={(e) => {
             e.preventDefault();
-            window.open(waLink(`Assalam o Alaikum! Mujhe AL HILAL ki price list aur offers chahiye. Mera number: ${phone || "(yehi number)"}`), "_blank");
+            window.open(waLink(`Assalam o Alaikum! Mujhe PashaFood ki price list aur offers chahiye. Mera number: ${phone || "(yehi number)"}`), "_blank");
           }}
         >
           <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="Apna WhatsApp number likhein" aria-label="WhatsApp number"
-            className="flex-1 min-w-0 bg-white border border-[#d9c39a] rounded-full px-5 py-3.5 text-[#4a2c14]" />
-          <button className="ah-btn bg-[#4a2c14] hover:bg-[#5b3a1a] text-white font-bold px-6 py-3.5 rounded-full flex items-center gap-2 shrink-0">
+            className="flex-1 min-w-0 bg-white border border-[#c9bd8f] rounded-full px-5 py-3.5 text-[#14532d]" />
+          <button className="ah-btn bg-[#14532d] hover:bg-[#1b4332] text-white font-bold px-6 py-3.5 rounded-full flex items-center gap-2 shrink-0">
             <Send size={17} /> Bhejein
           </button>
         </form>
@@ -124,15 +124,15 @@ export function Footer() {
   return (
     <>
       <NewsletterBand />
-      <footer className="bg-[#3a2110] text-[#f3e3c3]">
+      <footer className="bg-[#10281c] text-[#f3e3c3]">
         <div className="max-w-7xl mx-auto px-4 py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="reveal">
             <div className="flex items-center gap-2.5">
-              <span className="w-10 h-10 rounded-full bg-[#b97a1e] text-white grid place-items-center font-serif font-bold">AH</span>
-              <span className="font-serif text-lg font-bold text-white leading-tight">AL HILAL<br /><span className="text-[10px] tracking-[.3em] text-[#e8b34b]">ORGANIC FOOD</span></span>
+              <span className="relative w-10 h-10 rounded-full overflow-hidden shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="40px" className="object-cover" /></span>
+              <span className="font-serif text-lg font-bold text-white leading-tight">PashaFood.pk<br /><span className="text-[10px] tracking-[.3em] text-[#e8b34b]">PURE · NATURAL · PREMIUM</span></span>
             </div>
             <p className="mt-3 text-sm">{SITE.tagline}</p>
-            <p className="mt-2 text-sm text-[#d9c39a]">We never compromise on quality or quantity. Khalis shahad, desi ghee, panjiri aur shilajit — Paradise City, Jhang se poore Pakistan tak.</p>
+            <p className="mt-2 text-sm text-[#c9bd8f]">Pure, natural aur premium. Khalis shahad, desi ghee, panjeeri, makhan aur shilajit — Paradise City, Jhang se poore Pakistan tak.</p>
             <p className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
               <a href={SITE.instagram} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">Instagram</a>
               <a href={SITE.tiktok} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">TikTok</a>
@@ -165,11 +165,11 @@ export function Footer() {
             <p className="text-sm flex gap-2"><MapPin size={16} className="shrink-0 mt-0.5 text-[#e8b34b]" /> {SITE.address}</p>
             <p className="text-sm mt-3 flex gap-2"><Phone size={16} className="shrink-0 mt-0.5 text-[#e8b34b]" /> <a href={`tel:${SITE.phone}`} className="ah-foot-link hover:text-white font-semibold">{SITE.phone}</a></p>
             <p className="text-sm mt-3 flex gap-2"><MessageCircle size={16} className="shrink-0 mt-0.5 text-[#e8b34b]" /> WhatsApp par order karein, jawab jald milega.</p>
-            <p className="text-sm mt-3 text-[#d9c39a]">Wholesale + Retail dono available. Free delivery · Cash on Delivery.</p>
+            <p className="text-sm mt-3 text-[#c9bd8f]">Wholesale + Retail dono available. Free delivery · Cash on Delivery.</p>
           </div>
         </div>
-        <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#d9c39a]">
-          © {new Date().getFullYear()} AL HILAL ORGANIC FOOD · Paradise City, Jhang, Punjab, Pakistan · {SITE.phone}
+        <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#c9bd8f]">
+          © {new Date().getFullYear()} PashaFood.pk · Paradise City, Jhang, Punjab, Pakistan · {SITE.phone}
         </div>
       </footer>
     </>
@@ -184,11 +184,11 @@ export function TrustBar() {
     [PackageCheck, "Wholesale + Retail", "Dukan aur ghar, dono ke liye"],
   ] as const;
   return (
-    <div data-ambient className="ah-live reveal grid grid-cols-2 lg:grid-cols-4 bg-white border border-[#ecdcc0] rounded-2xl overflow-hidden">
+    <div data-ambient className="ah-live reveal grid grid-cols-2 lg:grid-cols-4 bg-white border border-[#ddd6b8] rounded-2xl overflow-hidden">
       {items.map(([Icon, t, s], i) => (
-        <div key={t} className={`ah-trust-cell p-4 sm:p-5 flex gap-3 items-center ${i % 2 === 1 ? "border-l border-[#f5ead2]" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-[#f5ead2]" : ""} ${i > 0 ? "lg:border-l lg:border-[#f5ead2]" : ""}`}>
-          <span className="ah-trust-icon w-11 h-11 rounded-full bg-[#fbf0d8] grid place-items-center shrink-0"><Icon className="text-[#b97a1e]" size={22} /></span>
-          <span><b className="block text-sm text-[#4a2c14]">{t}</b><span className="text-xs text-[#7a5c38]">{s}</span></span>
+        <div key={t} className={`ah-trust-cell p-4 sm:p-5 flex gap-3 items-center ${i % 2 === 1 ? "border-l border-[#efe9d2]" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-[#efe9d2]" : ""} ${i > 0 ? "lg:border-l lg:border-[#efe9d2]" : ""}`}>
+          <span className="ah-trust-icon w-11 h-11 rounded-full bg-[#f3ecd7] grid place-items-center shrink-0"><Icon className="text-[#a87b12]" size={22} /></span>
+          <span><b className="block text-sm text-[#14532d]">{t}</b><span className="text-xs text-[#52796f]">{s}</span></span>
         </div>
       ))}
     </div>
@@ -198,12 +198,12 @@ export function TrustBar() {
 export function SectionHeading({ eyebrow, title, urdu, sub }: { eyebrow?: string; title: string; urdu?: string; sub?: string }) {
   return (
     <div className="ah-heading text-center max-w-2xl mx-auto reveal">
-      {eyebrow && <p className="ah-eyebrow tracking-[.3em] text-[#b97a1e] font-bold text-xs uppercase">{eyebrow}</p>}
-      <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#4a2c14] mt-2">{title}</h2>
-      {urdu && <p className="text-lg text-[#8a5a1d] mt-1" dir="rtl" lang="ur">{urdu}</p>}
-      {sub && <p className="text-[#7a5c38] mt-2">{sub}</p>}
+      {eyebrow && <p className="ah-eyebrow tracking-[.3em] text-[#a87b12] font-bold text-xs uppercase">{eyebrow}</p>}
+      <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#14532d] mt-2">{title}</h2>
+      {urdu && <p className="text-lg text-[#8a6d1d] mt-1" dir="rtl" lang="ur">{urdu}</p>}
+      {sub && <p className="text-[#52796f] mt-2">{sub}</p>}
       <div className="flex items-center justify-center gap-2 mt-4" aria-hidden>
-        <span className="ah-ornament-line h-px w-10 bg-[#d9c39a] origin-right" /><span className="ah-ornament-star text-[#b97a1e] text-sm">✦</span><span className="ah-ornament-line h-px w-10 bg-[#d9c39a] origin-left" />
+        <span className="ah-ornament-line h-px w-10 bg-[#c9bd8f] origin-right" /><span className="ah-ornament-star text-[#a87b12] text-sm">✦</span><span className="ah-ornament-line h-px w-10 bg-[#c9bd8f] origin-left" />
       </div>
     </div>
   );
@@ -213,12 +213,12 @@ export function FaqList({ faqs }: { faqs: [string, string][] }) {
   return (
     <div className="grid gap-3">
       {faqs.map(([q, a]) => (
-        <details key={q} className="ah-faq reveal bg-white border border-[#ecdcc0] rounded-2xl overflow-hidden">
-          <summary className="flex items-center justify-between gap-3 px-5 py-4 font-semibold text-[#4a2c14] cursor-pointer hover:bg-[#fff6e6]">
+        <details key={q} className="ah-faq reveal bg-white border border-[#ddd6b8] rounded-2xl overflow-hidden">
+          <summary className="flex items-center justify-between gap-3 px-5 py-4 font-semibold text-[#14532d] cursor-pointer hover:bg-[#f7f3e2]">
             {q}
-            <ChevronDown className="ah-chev shrink-0 text-[#b97a1e]" size={20} />
+            <ChevronDown className="ah-chev shrink-0 text-[#a87b12]" size={20} />
           </summary>
-          <div className="ah-faq-body"><div><p className="px-5 pb-5 text-sm sm:text-[15px] leading-relaxed text-[#6b4a26]">{a}</p></div></div>
+          <div className="ah-faq-body"><div><p className="px-5 pb-5 text-sm sm:text-[15px] leading-relaxed text-[#2d5a3d]">{a}</p></div></div>
         </details>
       ))}
     </div>
@@ -231,28 +231,28 @@ export function ProductCard({ p }: { p: any }) {
   const [added, setAdded] = useState(false);
   const v = p.variants[vi] || p.variants[0];
   return (
-    <article data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-2xl border border-[#ecdcc0] overflow-hidden shadow-sm flex flex-col">
-      <Link href={`/product/${p.slug}`} className="relative block aspect-square bg-[#fbf0d8] overflow-hidden">
+    <article data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
+      <Link href={`/product/${p.slug}`} className="relative block aspect-square bg-[#f3ecd7] overflow-hidden">
         <Image src={p.image} alt={p.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="ah-card-img object-cover" />
-        <span className="ah-card-badge absolute top-3 left-3 bg-[#4a2c14] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
-        <span className="ah-card-badge absolute top-3 right-3 bg-[#b97a1e] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
+        <span className="ah-card-badge absolute top-3 left-3 bg-[#14532d] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
+        <span className="ah-card-badge absolute top-3 right-3 bg-[#a87b12] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
       </Link>
       <div className="p-4 flex flex-col flex-1">
-        <p className="text-[15px] text-[#8a5a1d] leading-snug text-right" dir="rtl" lang="ur">{p.urduName}</p>
+        <p className="text-[15px] text-[#8a6d1d] leading-snug text-right" dir="rtl" lang="ur">{p.urduName}</p>
         <Link href={`/product/${p.slug}`}>
-          <h3 className="font-serif font-bold text-[#4a2c14] text-lg leading-snug mt-0.5 hover:text-[#b97a1e]">{p.name}</h3>
+          <h3 className="font-serif font-bold text-[#14532d] text-lg leading-snug mt-0.5 hover:text-[#a87b12]">{p.name}</h3>
         </Link>
-        <p className="text-[13px] text-[#7a5c38] mt-1 line-clamp-2">{p.shortDesc}</p>
+        <p className="text-[13px] text-[#52796f] mt-1 line-clamp-2">{p.shortDesc}</p>
         <div className="flex flex-wrap gap-1.5 mt-3" role="group" aria-label="Size">
           {p.variants.map((x: any, i: number) => (
             <button key={x.label} onClick={() => setVi(i)} aria-pressed={i === vi}
-              className={`ah-pill px-3 py-1.5 rounded-full border text-[13px] font-semibold ${i === vi ? "bg-[#4a2c14] text-white border-[#4a2c14]" : "border-[#d9c39a] text-[#5b3a1a] hover:border-[#b97a1e]"}`}>
+              className={`ah-pill px-3 py-1.5 rounded-full border text-[13px] font-semibold ${i === vi ? "bg-[#14532d] text-white border-[#14532d]" : "border-[#c9bd8f] text-[#1b4332] hover:border-[#a87b12]"}`}>
               {x.label}
             </button>
           ))}
         </div>
-        <p className="mt-3 text-xl font-extrabold text-[#8a4b08]">
-          <span key={v.price} className="ah-price-pop">{rs(v.price)}</span> <span className="text-xs font-medium text-[#7a5c38]">/ {v.label} · COD</span>
+        <p className="mt-3 text-xl font-extrabold text-[#14532d]">
+          <span key={v.price} className="ah-price-pop">{rs(v.price)}</span> <span className="text-xs font-medium text-[#52796f]">/ {v.label} · COD</span>
         </p>
         <button
           onClick={() => {
@@ -260,7 +260,7 @@ export function ProductCard({ p }: { p: any }) {
             setAdded(true);
             setTimeout(() => setAdded(false), 1800);
           }}
-          className={`ah-btn mt-3 w-full font-bold rounded-full py-3 flex items-center justify-center gap-2 ${added ? "ah-added " : ""}${added ? "bg-[#1faa55] text-white" : "bg-[#b97a1e] hover:bg-[#9c6413] text-white"}`}
+          className={`ah-btn mt-3 w-full font-bold rounded-full py-3 flex items-center justify-center gap-2 ${added ? "ah-added " : ""}${added ? "bg-[#1faa55] text-white" : "bg-[#a87b12] hover:bg-[#8a6508] text-white"}`}
         >
           <ShoppingCart size={18} /> {added ? "Cart mein add ho gaya ✓" : "Add to Cart"}
         </button>
@@ -284,6 +284,37 @@ export function Reveal() {
       entries.forEach((e) => e.target.classList.toggle("ah-live", e.isIntersecting));
     }, { threshold: 0.04 });
     document.querySelectorAll("[data-ambient], .ah-card, .ah-hex").forEach((el) => io.observe(el));
+    // FAIL-SAFE reveal sweep (independent of GSAP): animation is decoration,
+    // content must never stay blank. ScrollTrigger's onEnter can be missed on
+    // fast scroll / anchor jump / late GSAP load, leaving sections invisible.
+    // Any .reveal that reaches the viewport but GSAP has not claimed within
+    // 450ms is shown via the CSS transition; anything already scrolled past
+    // is shown instantly so scrolling back up never finds a blank section.
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>(".reveal, .ah-mask"));
+    const pending = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
+    const showEl = (el: HTMLElement) => { pending.delete(el); el.classList.add("ah-in", "ah-css-in"); };
+    let sweepRaf = 0;
+    const sweep = () => {
+      sweepRaf = 0;
+      const limit = window.innerHeight * 0.94;
+      let allShown = true;
+      revealEls.forEach((el) => {
+        if (el.classList.contains("ah-in")) return;
+        allShown = false;
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0) { showEl(el); return; } // already scrolled past: must be visible
+        if (r.top < limit && !pending.has(el)) {
+          pending.set(el, setTimeout(() => { if (!el.classList.contains("ah-in")) showEl(el); }, 450));
+        }
+      });
+      if (allShown) clearInterval(safetyTimer);
+    };
+    const queueSweep = () => { if (!sweepRaf) sweepRaf = requestAnimationFrame(sweep); };
+    const safetyTimer = setInterval(queueSweep, 800);
+    window.addEventListener("scroll", queueSweep, { passive: true });
+    window.addEventListener("resize", queueSweep);
+    window.addEventListener("hashchange", queueSweep);
+    queueSweep();
     // 3D tilt + cursor shine (desktop fine-pointer only; touch keeps ambient motion)
     const tiltCleanups: (() => void)[] = [];
     if (window.matchMedia("(pointer: fine)").matches) {
@@ -323,19 +354,26 @@ export function Reveal() {
         (window as any).__ahGsap = true;
         ctx = gsap.context(() => {
           // Staggered batch reveals: siblings entering together cascade.
+          // onEnterBack too: jumping straight to the footer then scrolling up
+          // must reveal sections, not leave them blank.
+          const batchIn = (els: Element[]) => {
+            els = els.filter((el) => !el.classList.contains("ah-css-in"));
+            if (!els.length) return;
+            gsap.fromTo(els,
+              { y: 58, opacity: 0, scale: 0.94, rotation: (i:number)=> (i%2? 1.4 : -1.4) },
+              { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 1.05, ease: "expo.out", stagger: 0.13, overwrite: true,
+                onStart: () => els.forEach((el) => el.classList.add("ah-in")),
+                clearProps: "transform" });
+          };
           ScrollTrigger.batch(".reveal", {
             start: "top 92%",
             once: true,
-            onEnter: (els: Element[]) => {
-              els = els.filter((el) => !el.classList.contains("ah-css-in"));
-              if (!els.length) return;
-              gsap.fromTo(els,
-                { y: 58, opacity: 0, scale: 0.94, rotation: (i:number)=> (i%2? 1.4 : -1.4) },
-                { y: 0, opacity: 1, scale: 1, rotation: 0, duration: 1.05, ease: "expo.out", stagger: 0.13, overwrite: true,
-                  onStart: () => els.forEach((el) => el.classList.add("ah-in")),
-                  clearProps: "transform" });
-            },
+            onEnter: batchIn,
+            onEnterBack: batchIn,
           });
+          // Late images/fonts shift section positions: recalculate triggers.
+          window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+          setTimeout(() => ScrollTrigger.refresh(), 800);
           // Elements already in view on load (batch may miss top ones): reveal now.
           document.querySelectorAll<HTMLElement>(".reveal").forEach((el) => {
             const r = el.getBoundingClientRect();
@@ -382,7 +420,7 @@ export function Reveal() {
     };
     const timer = setTimeout(start, 1000);
     window.addEventListener("scroll", start, { passive: true, once: true });
-    return () => { cancelled = true; io.disconnect(); tiltCleanups.forEach((f) => f()); clearTimeout(timer); window.removeEventListener("scroll", start); ctx?.revert(); };
+    return () => { cancelled = true; io.disconnect(); tiltCleanups.forEach((f) => f()); clearTimeout(timer); clearInterval(safetyTimer); pending.forEach((t) => clearTimeout(t)); cancelAnimationFrame(sweepRaf); window.removeEventListener("scroll", start); window.removeEventListener("scroll", queueSweep); window.removeEventListener("resize", queueSweep); window.removeEventListener("hashchange", queueSweep); ctx?.revert(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
   return null;
@@ -390,7 +428,7 @@ export function Reveal() {
 
 export function WhatsAppFloat() {
   return (
-    <a href={waLink("Assalam o Alaikum! Mujhe AL HILAL ORGANIC FOOD se order karna hai.")} target="_blank" aria-label="WhatsApp order"
+    <a href={waLink("Assalam o Alaikum! Mujhe PashaFood.pk se order karna hai.")} target="_blank" aria-label="WhatsApp order"
       className="ah-wa-float fixed bottom-5 right-5 z-40 bg-[#25d366] text-white w-14 h-14 rounded-full grid place-items-center shadow-xl">
       <MessageCircle size={28} />
     </a>

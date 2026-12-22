@@ -43,7 +43,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     name: p.name,
     description: p.shortDesc,
     image: p.image,
-    brand: { "@type": "Brand", name: "AL HILAL ORGANIC FOOD" },
+    brand: { "@type": "Brand", name: "PashaFood.pk" },
     offers: p.variants.map((v) => ({
       "@type": "Offer", priceCurrency: "PKR", price: v.price,
       availability: "https://schema.org/InStock", name: v.label,
@@ -56,9 +56,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <div className="max-w-7xl mx-auto px-4 pt-6">
-      <p className="text-sm text-[#7a5c38]">
+      <p className="text-sm text-[#52796f]">
         <Link href="/" className="hover:underline">Home</Link> / <Link href="/shop" className="hover:underline">Shop</Link> /{" "}
-        <Link href={`/shop?cat=${encodeURIComponent(p.category)}`} className="hover:underline">{p.category}</Link> / <span className="text-[#4a2c14] font-medium">{p.name}</span>
+        <Link href={`/shop?cat=${encodeURIComponent(p.category)}`} className="hover:underline">{p.category}</Link> / <span className="text-[#14532d] font-medium">{p.name}</span>
       </p>
 
       <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 mt-5">
@@ -67,12 +67,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
         {/* Details right */}
         <div>
-          <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-block bg-[#fbf0d8] border border-[#ecdcc0] text-[#8a4b08] text-xs font-bold tracking-wide uppercase px-3 py-1.5 rounded-full">
+          <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-block bg-[#f3ecd7] border border-[#ddd6b8] text-[#14532d] text-xs font-bold tracking-wide uppercase px-3 py-1.5 rounded-full">
             {p.category} · Free Delivery · COD
           </p>
-          <p style={{ "--d": ".14s" } as any} className="ah-hero-item text-2xl text-[#8a5a1d] mt-4" dir="rtl" lang="ur">{p.urduName}</p>
-          <h1 style={{ "--d": ".22s" } as any} className="ah-hero-item font-serif text-4xl sm:text-[2.6rem] font-bold text-[#4a2c14] leading-tight mt-1">{p.name}</h1>
-          <p style={{ "--d": ".32s" } as any} className="ah-hero-item text-[#6b4a26] mt-3 leading-relaxed">{p.shortDesc} Purity – Honesty – Quality. We never compromise on quality or quantity.</p>
+          <p style={{ "--d": ".14s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-4" dir="rtl" lang="ur">{p.urduName}</p>
+          <h1 style={{ "--d": ".22s" } as any} className="ah-hero-item font-serif text-4xl sm:text-[2.6rem] font-bold text-[#14532d] leading-tight mt-1">{p.name}</h1>
+          <p style={{ "--d": ".32s" } as any} className="ah-hero-item text-[#2d5a3d] mt-3 leading-relaxed">{p.shortDesc} Pure – Natural – Premium. We never compromise on quality or quantity.</p>
           <div style={{ "--d": ".42s" } as any} className="ah-hero-item mt-6"><BuyBox p={p} /></div>
         </div>
       </div>
@@ -80,10 +80,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       {/* Description / usage / delivery accordions */}
       <section className="grid lg:grid-cols-2 gap-10 mt-16 reveal">
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4a2c14]">{p.name} — Tafseel</h2>
-          <p className="text-[#6b4a26] mt-3 leading-relaxed">{p.description}</p>
-          <p className="text-[#6b4a26] mt-3 leading-relaxed">
-            AL HILAL ORGANIC FOOD, Paradise City, Jhang se. Har jar par money-back guarantee, har order par free delivery aur Cash on Delivery.
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">{p.name} — Tafseel</h2>
+          <p className="text-[#2d5a3d] mt-3 leading-relaxed">{p.description}</p>
+          <p className="text-[#2d5a3d] mt-3 leading-relaxed">
+            PashaFood.pk, Paradise City, Jhang se. Har jar par money-back guarantee, har order par free delivery aur Cash on Delivery.
             Sawal ho to WhatsApp karein: <b>0315-6029187</b>.
           </p>
           <div className="mt-6">
@@ -100,11 +100,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
         <div>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#4a2c14]">Aksar Poochay Janay Walay Sawal</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">Aksar Poochay Janay Walay Sawal</h2>
           <div className="mt-4"><FaqList faqs={faqs} /></div>
-          <p className="mt-5 bg-[#fbf0d8] border border-[#ecdcc0] rounded-2xl px-5 py-4 text-[15px] text-[#5b3a1a]">
+          <p className="mt-5 bg-[#f3ecd7] border border-[#ddd6b8] rounded-2xl px-5 py-4 text-[15px] text-[#1b4332]">
             <b>Honey Price in Pakistan</b> — hamari sab products ki price list aik jagah.{" "}
-            <Link href="/honey-price-in-pakistan" className="ah-foot-link font-bold text-[#b97a1e] underline">Price List Dekhein →</Link>
+            <Link href="/honey-price-in-pakistan" className="ah-foot-link font-bold text-[#a87b12] underline">Price List Dekhein →</Link>
           </p>
         </div>
       </section>

@@ -19,16 +19,16 @@ export default function Gallery({ images, name, category }: { images: string[]; 
   const src = images[active] || images[0];
   return (
     <div ref={boxRef} onPointerDown={() => setPaused(true)}>
-      <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#ecdcc0] bg-[#fbf0d8] shadow-sm">
+      <div className="relative aspect-square rounded-3xl overflow-hidden border border-[#ddd6b8] bg-[#f3ecd7] shadow-sm">
         <Image key={src} src={src} alt={name} fill priority={active === 0} sizes="(max-width:1024px) 100vw, 50vw" className="ah-gallery-img object-cover" />
-        <span className="ah-bob absolute top-4 left-4 bg-[#4a2c14] text-[#ffe9bd] text-xs font-bold px-3 py-1.5 rounded-full">Free Delivery</span>
-        <span className="ah-bob-2 absolute top-4 right-4 bg-[#b97a1e] text-white text-xs font-bold px-3 py-1.5 rounded-full">{category}</span>
+        <span className="ah-bob absolute top-4 left-4 bg-[#14532d] text-[#ffe9bd] text-xs font-bold px-3 py-1.5 rounded-full">Free Delivery</span>
+        <span className="ah-bob-2 absolute top-4 right-4 bg-[#a87b12] text-white text-xs font-bold px-3 py-1.5 rounded-full">{category}</span>
       </div>
       {images.length > 1 && (
         <div className="grid grid-cols-4 gap-3 mt-3">
           {images.map((g, i) => (
             <button key={g + i} onClick={() => { setActive(i); setPaused(true); }} aria-label={`${name} photo ${i + 1}`} aria-pressed={i === active}
-              className={`ah-thumb relative aspect-square rounded-2xl overflow-hidden border-2 ${i === active ? "border-[#b97a1e]" : "border-transparent opacity-75 hover:opacity-100"}`}>
+              className={`ah-thumb relative aspect-square rounded-2xl overflow-hidden border-2 ${i === active ? "border-[#a87b12]" : "border-transparent opacity-75 hover:opacity-100"}`}>
               <Image src={g} alt={`${name} photo ${i + 1}`} fill sizes="25vw" className="object-cover" />
             </button>
           ))}
@@ -39,10 +39,10 @@ export default function Gallery({ images, name, category }: { images: string[]; 
           {images.map((g, i) => <span key={g + i} className={`ah-dot ${i === active ? "ah-dot-on" : ""}`} />)}
         </div>
       )}
-      <div className="reveal grid grid-cols-3 gap-2 mt-4 text-center text-xs sm:text-[13px] font-semibold text-[#5b3a1a]">
-        <p className="bg-white border border-[#ecdcc0] rounded-xl px-2 py-2.5">Pehle order check karein<br /><span className="font-normal text-[#7a5c38]" lang="ur" dir="rtl">پہلے اپنا آرڈر چیک کریں</span></p>
-        <p className="bg-white border border-[#ecdcc0] rounded-xl px-2 py-2.5">Pasand na aaye to<br />paisay wapas</p>
-        <p className="bg-white border border-[#ecdcc0] rounded-xl px-2 py-2.5">Purity – Honesty<br />Quality</p>
+      <div className="reveal grid grid-cols-3 gap-2 mt-4 text-center text-xs sm:text-[13px] font-semibold text-[#1b4332]">
+        <p className="bg-white border border-[#ddd6b8] rounded-xl px-2 py-2.5">Pehle order check karein<br /><span className="font-normal text-[#52796f]" lang="ur" dir="rtl">پہلے اپنا آرڈر چیک کریں</span></p>
+        <p className="bg-white border border-[#ddd6b8] rounded-xl px-2 py-2.5">Pasand na aaye to<br />paisay wapas</p>
+        <p className="bg-white border border-[#ddd6b8] rounded-xl px-2 py-2.5">Pure – Natural<br />Quality</p>
       </div>
     </div>
   );
