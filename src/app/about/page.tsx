@@ -7,5 +7,5 @@ export default function About(){return <div className="max-w-5xl mx-auto px-4 pt
  <div className="ah-mask pf-logobox reveal relative aspect-square rounded-3xl overflow-hidden"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="50vw" className="object-contain"/></div>
  <div className="ah-mask pf-imgbox reveal relative aspect-[4/5] rounded-3xl overflow-hidden"><Image src="/images/pure-honey.jpg" alt="PashaFood Small Bee Honey" fill sizes="50vw" className="object-contain"/></div>
 </div>
-<p className="reveal text-[#2d5a3d] mt-8 leading-relaxed">Hum khalis shahad, desi ghee, premium honey nuts, panjeeri, white makhan butter aur shilajit poore Pakistan mein bhejte hain — wholesale bhi, retail bhi. Har parcel par free delivery, payment Cash on Delivery, aur purity par money-back guarantee.</p>
+<p className="reveal text-[#2d5a3d] mt-8 leading-relaxed">Hum khalis shahad, desi ghee, nuts honey, shahi panjiri, alsi balls, fresh butter aur shilajit poore Pakistan mein bhejte hain — wholesale bhi, retail bhi. Har parcel par free delivery, payment Cash on Delivery, aur purity par money-back guarantee.</p>
 <div className="mt-8"><TrustBar/></div></div>;}

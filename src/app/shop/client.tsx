@@ -20,7 +20,7 @@ export default function ShopClient({ products, initialCat }: { products: any[]; 
       <div className="flex flex-col md:flex-row gap-3 mt-10 items-stretch md:items-center">
         <label className="flex-1 flex items-center gap-2 bg-white border border-[#c9bd8f] rounded-full px-4 py-1">
           <Search size={18} className="text-[#a87b12] shrink-0" />
-          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Product dhoondein — shahad, ghee, panjeeri…" aria-label="Search products"
+          <input value={q} onChange={e => setQ(e.target.value)} placeholder="Product dhoondein — shahad, ghee, panjiri…" aria-label="Search products"
             className="flex-1 min-w-0 py-2.5 bg-transparent" />
         </label>
         <label className="flex items-center gap-2 font-semibold text-sm text-[#14532d]">Sort

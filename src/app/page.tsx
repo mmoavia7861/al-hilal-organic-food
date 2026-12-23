@@ -57,7 +57,7 @@ export default function Home() {
             </h1>
             <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-3" dir="rtl" lang="ur">خالص شہد اور خالص دیسی گھی</p>
             <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-lg text-[#2d5a3d] mt-3 leading-relaxed">
-              Khalis shahad, danedar desi ghee, panjeeri, white makhan aur shilajit — seedha hamaray paas se aap ke ghar tak.
+              Khalis shahad, danedar desi ghee, shahi panjiri, alsi balls, fresh butter aur shilajit — seedha hamaray paas se aap ke ghar tak.
               Free delivery aur Cash on Delivery poore Pakistan mein.
             </p>
             <div style={{ "--d": "1.05s" } as any} className="ah-hero-item flex flex-wrap gap-3 mt-7">

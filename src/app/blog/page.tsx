@@ -3,7 +3,7 @@ import { getPublishedPosts } from "@/lib/db";
 import { SectionHeading } from "@/components/ui";
 export const dynamic = "force-dynamic";
 export const metadata = { title: "Blog — Shahad, Desi Ghee Aur Shahi Panjiri Rehnumai",
-  description: "PashaFood.pk blog: khalis shahad, desi ghee aur panjeeri ke istemal, pehchan aur rozana khane ki asaan rehnumai." };
+  description: "PashaFood.pk blog: khalis shahad, desi ghee aur shahi panjiri ke istemal, pehchan aur rozana khane ki asaan rehnumai." };
 const fmt = (iso: string | null) => iso ? new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "long", year: "numeric" }) : "";
 export default function Blog() {
   const posts = getPublishedPosts();
@@ -16,7 +16,7 @@ export default function Blog() {
           <p style={{ "--d": ".05s" } as any} className="ah-hero-item tracking-[.3em] text-[#a87b12] font-bold text-xs uppercase">PashaFood.pk Blog</p>
           <h1 style={{ "--d": ".16s" } as any} className="ah-hero-item font-serif text-4xl sm:text-5xl font-bold text-[#14532d] mt-2">Khalis Khane Ki Rehnumai</h1>
           <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-[#2d5a3d] mt-3 max-w-2xl mx-auto">
-            Shahad, desi ghee aur panjeeri — pehchan, istemal aur rozana khane ki asaan, sachhi baatein. Koi jhooti dawa-darman ki baat nahi.
+            Shahad, desi ghee aur shahi panjiri — pehchan, istemal aur rozana khane ki asaan, sachhi baatein. Koi jhooti dawa-darman ki baat nahi.
           </p>
         </div>
       </section>

@@ -22,7 +22,7 @@ export default async function Shop({ searchParams }: { searchParams: Promise<{ c
           <h1 style={{ "--d": ".16s" } as any} className="ah-hero-item font-serif text-4xl sm:text-5xl font-bold text-[#14532d] mt-2">Shop All Products</h1>
           <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-xl text-[#8a6d1d] mt-2" dir="rtl" lang="ur">ہماری تمام خالص مصنوعات</p>
           <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-[#2d5a3d] mt-3 max-w-2xl mx-auto">
-            Khalis shahad, danedar desi ghee, premium honey nuts, panjeeri, white makhan aur shilajit.
+            Khalis shahad, danedar desi ghee, nuts honey, shahi panjiri, alsi balls, fresh butter aur shilajit.
             Har product par free delivery aur Cash on Delivery — pehle check, phir pay.
           </p>
         </div>
