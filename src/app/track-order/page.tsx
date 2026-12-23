@@ -1,19 +1,28 @@
 "use client"; import {useEffect,useState} from "react"; import {rs} from "@/components/ui";
-import {findLocalOrder} from "@/lib/local-order";
-import {PackageSearch,CheckCircle2,Circle,XCircle,MapPin} from "lucide-react";
+import {findLocalOrder,lastLocalOrder} from "@/lib/local-order";
+import {PackageSearch,CheckCircle2,Circle,XCircle,MapPin,MessageCircle} from "lucide-react";
 const STEPS=["Pending","Confirmed","Dispatched","Delivered"];
 const STEP_NOTE:any={Pending:"Order received — we will confirm it soon by call/WhatsApp.",Confirmed:"Order confirmed — your parcel is being packed.",Dispatched:"Parcel dispatched — it is on its way to you.",Delivered:"Parcel delivered. Thank you for ordering from PashaFood.pk!"};
 function maskAddress(a?:string){if(!a)return "";const parts=a.split(",").map(x=>x.trim()).filter(Boolean);
  if(parts.length>1)return parts[parts.length-1]+" · •••";return a.length>10?a.slice(0,6)+"•••":a;}
-export default function Track(){const [res,setRes]=useState<any>(null);const [err,setErr]=useState("");const [busy,setBusy]=useState(false);const [prefill,setPrefill]=useState("");
- useEffect(()=>{try{const q=new URLSearchParams(window.location.search).get("id");if(q)setPrefill(q.toUpperCase());}catch{}},[]);
- async function submit(e:any){e.preventDefault();setErr("");setRes(null);setBusy(true);const f=new FormData(e.target);
-  const id=String(f.get("id")||"").trim().toUpperCase(),phone=String(f.get("phone")||"");
+export default function Track(){const [res,setRes]=useState<any>(null);const [err,setErr]=useState("");const [busy,setBusy]=useState(false);const [prefill,setPrefill]=useState("");const [prefillPhone,setPrefillPhone]=useState("");const [triedId,setTriedId]=useState("");
+ useEffect(()=>{try{const q=new URLSearchParams(window.location.search).get("id");
+  const last=lastLocalOrder();
+  const id=(q||last?.id||"").toUpperCase();const phone=last?.phone||"";
+  if(id)setPrefill(id);if(phone)setPrefillPhone(phone);
+  // Same device as the order: show the status straight away.
+  if(id&&phone)lookup(id,phone);}catch{}},[]);
+ async function submit(e:any){e.preventDefault();const f=new FormData(e.target);
+  lookup(String(f.get("id")||""),String(f.get("phone")||""));}
+ async function lookup(rawId:string,phone:string){setErr("");setRes(null);setBusy(true);
+  const id=String(rawId||"").trim().toUpperCase().replace(/\s+/g,"");setTriedId(id);
   const local=findLocalOrder(id,phone);
   if(local){setBusy(false);setRes({id:local.id,status:local.status,customerName:local.customerName,city:local.city,address:local.address,
    createdAt:local.date,total:local.total,discount:local.discount,promoCode:local.promoCode,
    deliveryCharge:local.delivery,payment:local.payment,
    items:(local.itemsList||[]).map((i:any)=>({productName:i.name,variantLabel:i.variantLabel,qty:i.qty,unitPrice:i.price}))});return;}
+  if(window.location.hostname.endsWith("github.io")){setBusy(false);
+   setErr("Order not found on this device. Please check your Tracking ID and phone number — use the same phone number as your order (03XX, +92 or without 0, all work). If you ordered on another phone or browser, message us on WhatsApp with your Tracking ID and we will confirm your order status.");return;}
   try{
    const r=await fetch("/api/track",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id,phone})});
    const d=await r.json().catch(()=>({}));setBusy(false);
@@ -26,8 +35,9 @@ export default function Track(){const [res,setRes]=useState<any>(null);const [er
  <p className="text-[#52796f] mt-2">Enter your <b>Tracking ID</b> (shown after ordering, e.g. PF-XXXXXX) and the same phone number you used for the order.</p>
  <form onSubmit={submit} className="bg-white border border-[#ddd6b8] rounded-3xl p-6 mt-6 grid gap-4">
   <label className="grid gap-1 font-semibold text-[#14532d]">Tracking ID<input name="id" required defaultValue={prefill} key={prefill} autoCapitalize="characters" className={inp} placeholder="PF-XXXXXX"/></label>
-  <label className="grid gap-1 font-semibold text-[#14532d]">Phone Number<input name="phone" required inputMode="tel" className="w-full border border-[#c9bd8f] rounded-2xl px-4 py-3 bg-white" placeholder="03XX-XXXXXXX"/></label>
-  {err&&<p className="bg-red-50 border border-red-200 text-red-800 font-semibold rounded-2xl px-4 py-3" role="alert">{err}</p>}
+  <label className="grid gap-1 font-semibold text-[#14532d]">Phone Number<input name="phone" required inputMode="tel" defaultValue={prefillPhone} key={prefillPhone} className="w-full border border-[#c9bd8f] rounded-2xl px-4 py-3 bg-white" placeholder="03XX-XXXXXXX"/></label>
+  {err&&<div className="bg-red-50 border border-red-200 text-red-800 font-semibold rounded-2xl px-4 py-3" role="alert"><p>{err}</p>
+   <a target="_blank" href={`https://wa.me/923174262273?text=${encodeURIComponent("Assalam o Alaikum! Please confirm my order status. Tracking ID: "+(triedId||""))}`} className="ah-btn inline-flex items-center gap-2 mt-3 bg-[#1faa55] hover:bg-[#178a44] text-white font-bold px-5 py-2.5 rounded-full"><MessageCircle size={18}/> Ask on WhatsApp</a></div>}
   <button disabled={busy} className="ah-btn bg-[#a87b12] hover:bg-[#8a6508] disabled:opacity-60 text-white font-bold py-3.5 rounded-full">{busy?"Checking…":"Track Order"}</button></form>
  {res&&<div className="bg-white border border-[#ddd6b8] rounded-3xl p-6 mt-6">
   <p className="flex flex-wrap gap-2 justify-between items-center"><span><span className="block text-xs font-bold tracking-[.2em] text-[#8a6d1d]">TRACKING ID</span><b className="font-mono text-2xl text-[#14532d]">{res.id}</b></span><span className={`font-bold px-3 py-1 rounded-full text-sm ${cancelled?"bg-red-100 text-red-900":"bg-amber-100 text-amber-900"}`}>{res.status}</span></p>

@@ -12,12 +12,16 @@ export type LocalOrder = {
   delivery: number; total: number; payment: string;
   status: string; date: string; source: string;
 };
+// Compare by last 10 digits so 0317-4262273, +92 317 4262273 and
+// 3174262273 (no leading 0) all match the same order.
 export const normalizePhone = (p: string) => {
   let d = String(p || "").replace(/[^0-9]/g, "");
-  if (d.startsWith("0092")) d = "0" + d.slice(4);
-  else if (d.startsWith("92") && d.length === 12) d = "0" + d.slice(2);
-  return d;
+  if (d.startsWith("0092")) d = d.slice(4);
+  else if (d.startsWith("92") && d.length === 12) d = d.slice(2);
+  return d.slice(-10);
 };
+export const ORDERS_BACKUP_KEY = "pashafood_orders_v1";
+export const LAST_ORDER_KEY = "pf_last_order";
 export const newOrderId = () =>
   "PF-" + Date.now().toString(36).toUpperCase().slice(-6) + Math.floor(Math.random() * 90 + 10);
 
@@ -57,6 +61,14 @@ export function saveLocalOrder(o: {
     if (person) { person.name = o.name; person.city = o.city; person.address = o.address; }
     else db.people.unshift({ id: Date.now(), name: o.name, phone: o.phone, city: o.city, address: o.address, blocked: false });
     localStorage.setItem(ADMIN_KEY, JSON.stringify(db));
+    // Backup copy for tracking even if the admin store is reset/reseeded.
+    try {
+      const bak = JSON.parse(localStorage.getItem(ORDERS_BACKUP_KEY) || "[]");
+      const list = Array.isArray(bak) ? bak : [];
+      if (!list.some((x: any) => String(x.id) === order.id)) list.unshift(order);
+      localStorage.setItem(ORDERS_BACKUP_KEY, JSON.stringify(list.slice(0, 50)));
+      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify({ id: order.id, phone: o.phone }));
+    } catch { /* ignore */ }
   } catch { /* storage full/blocked: WhatsApp/server order still proceeds */ }
   return order;
 }
@@ -67,8 +79,24 @@ export function findLocalOrder(id: string, phone: string): LocalOrder | null {
     let wantId = String(id || "").trim().toUpperCase().replace(/\s+/g, "");
     if (wantId && !wantId.startsWith("PF-")) wantId = "PF-" + wantId.replace(/^PF/, "");
     const wantPhone = normalizePhone(phone);
-    return db.orders.find((o: any) =>
-      String(o.id).toUpperCase() === wantId &&
-      normalizePhone(o.phone) === wantPhone) || null;
+    const match = (o: any) =>
+      String(o.id).toUpperCase().replace(/\s+/g, "") === wantId &&
+      normalizePhone(o.phone) === wantPhone && wantPhone.length === 10;
+    // Admin store first (status may have been updated there), then backup.
+    const inAdmin = db.orders.find(match);
+    if (inAdmin) return inAdmin;
+    try {
+      const bak = JSON.parse(localStorage.getItem(ORDERS_BACKUP_KEY) || "[]");
+      if (Array.isArray(bak)) return bak.find(match) || null;
+    } catch { /* ignore */ }
+    return null;
+  } catch { return null; }
+}
+
+// Last order placed on this device (for Track Order prefill).
+export function lastLocalOrder(): { id: string; phone: string } | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || "null");
+    return v && v.id ? v : null;
   } catch { return null; }
 }
