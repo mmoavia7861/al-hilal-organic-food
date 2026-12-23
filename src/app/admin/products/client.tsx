@@ -19,10 +19,10 @@ function ProductForm({p,isNew,onSave,onDelete}:any){const [f,setF]=useState(JSON
   {!isNew&&!f.active&&<span className="text-xs px-2.5 py-1 rounded-full bg-red-50 text-red-800">Hidden</span>}</h3>
  <div className="grid sm:grid-cols-3 gap-3">
   <label className="text-xs font-semibold">Name<input className={inp} value={f.name} onChange={e=>{set("name",e.target.value);if(isNew&&!f.slugTouched)set("slug",slugify(e.target.value));}} required/></label>
-  <label className="text-xs font-semibold">Slug (URL)<input className={inp} value={f.slug} onChange={e=>setF((prev:any)=>({...prev,slug:e.target.value,slugTouched:true}))} placeholder="pure-honey" required/></label>
+  <label className="text-xs font-semibold">Slug (URL)<input className={inp} value={f.slug} onChange={e=>setF((prev:any)=>({...prev,slug:e.target.value,slugTouched:true}))} placeholder="small-bee-honey" required/></label>
   <label className="text-xs font-semibold">Urdu Name<input className={inp} value={f.urduName} onChange={e=>set("urduName",e.target.value)}/></label>
   <label className="text-xs font-semibold">Category<input className={inp} value={f.category} onChange={e=>set("category",e.target.value)} list="pf-cats"/>
-   <datalist id="pf-cats"><option value="Honey"/><option value="Desi Ghee"/><option value="Panjeeri"/><option value="Shilajit"/></datalist></label>
+   <datalist id="pf-cats"><option value="Honey"/><option value="Desi Ghee"/><option value="Panjiri"/><option value="Shilajit"/></datalist></label>
   <label className="text-xs font-semibold">Stock Quantity<input type="number" min={0} className={inp} value={f.stock} onChange={e=>set("stock",Number(e.target.value))}/></label>
   <label className="text-xs font-semibold">Short Description<input className={inp} value={f.shortDesc} onChange={e=>set("shortDesc",e.target.value)}/></label>
  </div>

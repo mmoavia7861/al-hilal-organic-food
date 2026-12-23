@@ -9,17 +9,17 @@ import { ShieldCheck, PackageCheck, Store, Check } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 const CATEGORIES = [
-  { img: "/images/pure-honey.jpg", title: "Honey", urdu: "شہد", sub: "Pure Honey + Honey Nuts", href: "/shop?cat=Honey" },
-  { img: "/images/desi-ghee.jpg", title: "Desi Ghee", urdu: "دیسی گھی", sub: "Ghee + White Makhan", href: "/shop?cat=Desi%20Ghee" },
-  { img: "/images/panjeeri.jpg", title: "Panjeeri", urdu: "پنجیری", sub: "Nuts, seeds, desi ghee, dates", href: "/shop?cat=Panjiri" },
-  { img: "/images/shilajit.jpg", title: "Shilajit", urdu: "شلاجیت", sub: "20g pack", href: "/shop?cat=Shilajit" },
+  { img: "/images/pure-honey.jpg", title: "Honey", urdu: "شہد", sub: "Small Bee + Big Bee + Nuts Honey", href: "/shop?cat=Honey" },
+  { img: "/images/desi-ghee.jpg", title: "Desi Ghee", urdu: "دیسی گھی", sub: "Pure Desi Ghee + Fresh Butter", href: "/shop?cat=Desi%20Ghee" },
+  { img: "/images/panjeeri.jpg", title: "Shahi Panjiri", urdu: "شاہی پنجیری", sub: "Shahi Panjiri + Alsi Balls", href: "/shop?cat=Panjiri" },
+  { img: "/images/shilajit.jpg", title: "Pure Shilajit", urdu: "شلاجیت", sub: "Rs 1,000 / Piece", href: "/shop?cat=Shilajit" },
 ];
 
 const FAQS: [string, string][] = [
   ["Kya delivery waqai free hai?", "Ji haan — poore Pakistan mein har order par delivery bilkul free hai, koi minimum order nahi. Jo price website par hai, wahi aap dein ge."],
   ["Payment kaisay hogi?", "Cash on Delivery (COD) — paisay tab dein jab parcel aap ke haath mein aa jaye. Pehle order check karein, phir pay karein."],
   ["Agar purity par shak ho to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0317-4262273 par rabta karein, hum paisay wapas kar dein ge."],
-  ["Pure Honey ki price kya hai?", "PashaFood Pure Honey 500g Rs 2,000 aur 1 kg Rs 4,000 hai, free delivery ke saath."],
+  ["Small Bee Honey ki price kya hai?", "PashaFood Small Bee Honey (Export Quality) 500g Rs 2,000 aur 1 kg Rs 4,000 hai. Big Bee Honey 500g Rs 1,300 / 1 kg Rs 2,600 hai, free delivery ke saath."],
   ["Wholesale order kaisay karein?", "Dukanon ke liye wholesale rates available hain. WhatsApp 0317-4262273 par message karein, hum rates bhej dein ge."],
   ["Order track kaisay karun?", "Order ke baad aap ko order number milta hai. Website ke Track Order page par order number aur apna phone number likh kar status dekh sakte hain."],
 ];
@@ -80,10 +80,10 @@ export default function Home() {
               <span className="ah-rot-core">✦</span>
             </div>
             <div className="ah-hero-img pf-imgbox relative aspect-[4/5] max-h-[620px] w-full rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
-              <Image src="/images/pure-honey.jpg" alt="PashaFood Pure Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" />
+              <Image src="/images/pure-honey.jpg" alt="PashaFood Small Bee Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" />
             </div>
             <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
-              <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Pure Honey</p>
+              <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Small Bee Honey (Export Quality)</p>
               <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">500g se shuru · Free Delivery</span></p>
             </div>
             <div className="ah-bob-2 absolute -top-4 right-4 sm:right-8 bg-[#14532d] text-[#ffe9bd] rounded-2xl shadow-lg px-4 py-2.5 text-sm font-bold">
@@ -125,7 +125,7 @@ export default function Home() {
           <article data-tilt-card className="reveal ah-card ah-tilt bg-[#14532d] text-[#f7ead2] rounded-2xl overflow-hidden flex flex-col justify-center p-6 sm:p-8">
             <p className="tracking-[.25em] text-[#e8b34b] font-bold text-xs uppercase">Wholesale</p>
             <h3 className="font-serif text-2xl font-bold text-white mt-2">Dukan ke liye rates chahiye?</h3>
-            <p className="text-sm mt-2 leading-relaxed text-[#e9d9ba]">Shahad, ghee, panjeeri, makhan aur shilajit par wholesale rates available hain. WhatsApp par message karein.</p>
+            <p className="text-sm mt-2 leading-relaxed text-[#e9d9ba]">Shahad, ghee, shahi panjiri, makhan, alsi balls aur shilajit par wholesale rates available hain. WhatsApp par message karein.</p>
             <a href={waLink("Assalam o Alaikum! Mujhe wholesale rates chahiye.")} target="_blank"
               className="ah-btn mt-5 inline-block text-center bg-[#e8b34b] hover:bg-[#d9a53a] text-[#14532d] font-bold px-6 py-3 rounded-full">
               WhatsApp: {SITE.phone}
@@ -203,8 +203,8 @@ export default function Home() {
         </div>
         <div className="grid md:grid-cols-3 gap-4 mt-4">
           {[
-            ["/images/premium-honey-nuts.jpg", "Premium Honey Nuts", "Badam aur mixed nuts, khalis shahad mein."],
-            ["/images/white-makhan-butter.jpg", "White Makhan Butter", "Traditional Bilona method, soft aur creamy."],
+            ["/images/premium-honey-nuts.jpg", "Nuts Honey", "Badam aur mixed nuts, chhoti makhi ke shahad mein."],
+            ["/images/white-makhan-butter.jpg", "Fresh Butter", "Traditional Bilona method, soft aur creamy."],
             ["/images/panjeeri.jpg", "Har Size Available", "500g try karein ya 1 kg family pack lein."],
           ].map(([img, t, s]) => (
             <article key={t} data-tilt-card className="reveal ah-card ah-tilt bg-white rounded-3xl border border-[#ddd6b8] overflow-hidden">

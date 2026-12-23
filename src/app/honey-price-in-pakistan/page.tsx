@@ -7,14 +7,14 @@ import { SITE, waLink } from "@/lib/site";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Honey Price in Pakistan 2026 — Shahad ki Qeemat",
-  description: "Pakistan mein khalis shahad ki qeemat: Pure Honey Rs 4,000/kg, Premium Honey Nuts Rs 3,000/kg, Desi Ghee Rs 3,000/kg. PashaFood.pk price list, free delivery + COD.",
+  description: "Pakistan mein khalis shahad ki qeemat: Small Bee Honey Rs 4,000/kg, Big Bee Honey Rs 2,600/kg, Nuts Honey Rs 4,200/kg, Pure Desi Ghee Rs 3,000/kg. PashaFood.pk price list, free delivery + COD.",
 };
 
 export default function PricePage() {
   const products = getProducts();
   const faqs: [string, string][] = [
-    ["Pakistan mein khalis shahad ki qeemat kya hai?", "PashaFood.pk par Pure Honey 1 kg Rs 4,000 aur 500g Rs 2,000 hai, free delivery ke saath."],
-    ["Desi ghee ki qeemat kya hai?", "Hamara Desi Ghee 1 kg Rs 3,000 aur 500g Rs 1,500 hai. White Makhan Butter bhi 500g Rs 1,500 / 1 kg Rs 3,000 hai."],
+    ["Pakistan mein khalis shahad ki qeemat kya hai?", "PashaFood.pk par Small Bee Honey (Export Quality) 1 kg Rs 4,000 / 500g Rs 2,000 aur Big Bee Honey 1 kg Rs 2,600 / 500g Rs 1,300 hai, free delivery ke saath."],
+    ["Desi ghee ki qeemat kya hai?", "Hamara Pure Desi Ghee 1 kg Rs 3,000 aur 500g Rs 1,500 hai. Fresh Butter 500g Rs 1,000 / 1 kg Rs 2,000 hai."],
     ["Khalis shahad kaisay pehchanein?", "Asli shahad garha hota hai aur khushboo phoolon jaisi hoti hai, lekin ghar ke test purity sabit nahi karte. Sab se bara saboot bharosa hai — is liye hum pehle check, phir pay aur money-back guarantee dete hain."],
     ["Delivery charges kitne hain?", "Delivery bilkul free hai, poore Pakistan mein, koi minimum order nahi. Payment Cash on Delivery hai — paisay parcel milne par dein."],
     ["Shahad jam jaye to kya ye nakli hai?", "Nahi. Khalis shahad thanday mausam mein jam (crystallise) sakta hai, ye qudrati hai. Band jar garam pani mein rakhein, dobara patla ho jaye ga. Note: shahad 1 saal se kam umar bachon ko na dein."],
@@ -36,7 +36,7 @@ export default function PricePage() {
           <h1 style={{ "--d": ".16s" } as any} className="ah-hero-item font-serif text-4xl sm:text-5xl font-bold text-[#14532d] mt-2">Honey Price in Pakistan (December 2026)</h1>
           <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-2" dir="rtl" lang="ur">پاکستان میں خالص شہد کی قیمت</p>
           <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-[#2d5a3d] mt-4 leading-relaxed max-w-2xl mx-auto">
-            Pure Honey, Premium Honey Nuts, Desi Ghee, Panjeeri, White Makhan Butter aur Shilajit ki taza qeematein —
+            Small Bee Honey, Big Bee Honey, Pure Desi Ghee, Pure Shilajit, Fresh Butter, Nuts Honey, Alsi Balls aur Shahi Panjiri ki retail qeematein —
             500g aur 1 kg dono sizes mein. Har price par <b>free home delivery</b> aur <b>Cash on Delivery</b> shamil hai.
           </p>
         </div>
@@ -47,7 +47,7 @@ export default function PricePage() {
 
         {/* Price table */}
         <section className="mt-14">
-          <SectionHeading title="Pure Honey & Desi Ghee Price List" urdu="قیمتوں کی فہرست" sub="December 2026 · Prices PashaFood.pk ki apni hain" />
+          <SectionHeading title="Retail Price List — Shahad, Ghee Aur Mazeed" urdu="قیمتوں کی فہرست" sub="December 2026 · Prices PashaFood.pk ki apni hain" />
           <div className="reveal overflow-x-auto mt-8 bg-white border border-[#ddd6b8] rounded-3xl shadow-sm">
             <table className="w-full text-left min-w-[560px]">
               <thead className="bg-[#14532d] text-white">
@@ -96,7 +96,7 @@ export default function PricePage() {
 
         {/* Explainers */}
         <section className="mt-16 reveal">
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">Pure Honey ki Qeemat Zyada Kyun Hai?</h2>
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">Small Bee Honey ki Qeemat Zyada Kyun Hai?</h2>
           <p className="text-[#2d5a3d] mt-3 leading-relaxed">
             Khalis, raw shahad kam miqdar mein milta hai aur is ki purity barqarar rakhna mehnat talab hai, is liye qeemat zyada hoti hai.
             Hum sirf <b>khalis shahad</b> bechte hain — jo label par likha hai, jar mein wahi hai.

@@ -2,7 +2,7 @@ import Link from "next/link"; import Image from "next/image";
 import { getPublishedPosts } from "@/lib/db";
 import { SectionHeading } from "@/components/ui";
 export const dynamic = "force-dynamic";
-export const metadata = { title: "Blog — Shahad, Desi Ghee Aur Panjeeri Rehnumai",
+export const metadata = { title: "Blog — Shahad, Desi Ghee Aur Shahi Panjiri Rehnumai",
   description: "PashaFood.pk blog: khalis shahad, desi ghee aur panjeeri ke istemal, pehchan aur rozana khane ki asaan rehnumai." };
 const fmt = (iso: string | null) => iso ? new Date(iso).toLocaleDateString("en-PK", { day: "numeric", month: "long", year: "numeric" }) : "";
 export default function Blog() {

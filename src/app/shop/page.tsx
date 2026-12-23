@@ -6,7 +6,7 @@ import ShopClient from "./client";
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Shop — Shahad, Desi Ghee, Panjiri, Shilajit",
-  description: "PashaFood.pk ki sab products: Pure Honey, Desi Ghee, Premium Honey Nuts, Panjeeri, White Makhan Butter, Shilajit. Free delivery + COD all Pakistan.",
+  description: "PashaFood.pk ki sab products: Small Bee Honey, Big Bee Honey, Pure Desi Ghee, Pure Shilajit, Fresh Butter, Nuts Honey, Alsi Balls, Shahi Panjiri. Free delivery + COD all Pakistan.",
 };
 
 export default async function Shop({ searchParams }: { searchParams: Promise<{ cat?: string }> }) {

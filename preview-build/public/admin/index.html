@@ -59,20 +59,24 @@ form.card{margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0
 
 <script>
 const KEY="pashafood_admin_v1", PW="pashafood_admin_pw";
-const seed=()=>({products:[
-{id:1,name:"Pure Honey",urduName:"خالص شہد",category:"Honey",image:"../images/pure-honey.jpg",variants:[{label:"500g",price:2000},{label:"1 kg",price:4000}],stock:100,active:true},
-{id:2,name:"Desi Ghee",urduName:"خالص دیسی گھی",category:"Desi Ghee",image:"../images/desi-ghee.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
-{id:3,name:"Premium Honey Nuts",urduName:"شہد میں خشک میوہ جات",category:"Honey",image:"../images/premium-honey-nuts.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
-{id:4,name:"Panjeeri",urduName:"پنجیری",category:"Panjeeri",image:"../images/panjeeri.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
-{id:5,name:"White Makhan Butter",urduName:"سفید مکھن",category:"Desi Ghee",image:"../images/white-makhan-butter.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
-{id:6,name:"Shilajit (Salajeet)",urduName:"شلاجیت",category:"Shilajit",image:"../images/shilajit.jpg",variants:[{label:"20g",price:2000}],stock:100,active:true}],
+const SEED_VER="retail-2026-12-23";
+const seed=()=>({seedVer:SEED_VER,products:[
+{id:1,name:"Small Bee Honey (Export Quality)",urduName:"چھوٹی مکھی کا شہد",category:"Honey",image:"../images/pure-honey.jpg",variants:[{label:"500g",price:2000},{label:"1 kg",price:4000}],stock:100,active:true},
+{id:2,name:"Big Bee Honey",urduName:"بڑی مکھی کا شہد",category:"Honey",image:"../images/big-bee-honey.jpg",variants:[{label:"500g",price:1300},{label:"1 kg",price:2600}],stock:100,active:true},
+{id:3,name:"Pure Desi Ghee (Made from Butter)",urduName:"خالص دیسی گھی",category:"Desi Ghee",image:"../images/desi-ghee.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
+{id:4,name:"Pure Shilajit",urduName:"شلاجیت",category:"Shilajit",image:"../images/shilajit.jpg",variants:[{label:"Piece",price:1000}],stock:100,active:true},
+{id:5,name:"Fresh Butter",urduName:"تازہ مکھن",category:"Desi Ghee",image:"../images/white-makhan-butter.jpg",variants:[{label:"500g",price:1000},{label:"1 kg",price:2000}],stock:100,active:true},
+{id:6,name:"Nuts Honey (Made with Small Bee Honey)",urduName:"شہد میں خشک میوہ جات",category:"Honey",image:"../images/premium-honey-nuts.jpg",variants:[{label:"500g",price:2100},{label:"1 kg",price:4200}],stock:100,active:true},
+{id:7,name:"Alsi Balls (Flaxseed Energy Balls)",urduName:"السی کے لڈو",category:"Panjiri",image:"../images/alsi-balls.jpg",variants:[{label:"500g",price:1250},{label:"1 kg",price:2500}],stock:100,active:true},
+{id:8,name:"Shahi Panjiri",urduName:"شاہی پنجیری",category:"Panjiri",image:"../images/panjeeri.jpg",variants:[{label:"500g",price:1650},{label:"1 kg",price:3300}],stock:100,active:true}],
 orders:[],people:[],promos:[],reviews:[],
 blog:[
 {id:1,slug:"khalis-shahad-ke-fayde",title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
 {id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
-{id:3,slug:"panjeeri-sardiyon-mein",title:"Panjeeri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
+{id:3,slug:"panjeeri-sardiyon-mein",title:"Shahi Panjiri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
 settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+if(db.seedVer!==SEED_VER){db.products=seed().products;db.seedVer=SEED_VER;localStorage.setItem(KEY,JSON.stringify(db))}
 if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
@@ -143,7 +147,7 @@ if(section==="orders"){
  <button class="btn danger sm" data-act="del" data-id="${o.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi order nahi. WhatsApp par aaya order yahan likh lein.</p>`);
  if(editing!==null)h+=formCard("Add Order",
   field("Customer name","customer","","text","required")+field("Phone","phone","","text","required")+
-  field("City","city")+field("Address","address")+field("Items (e.g. Pure Honey 500g x1)","items")+
+  field("City","city")+field("Address","address")+field("Items (e.g. Small Bee Honey 500g x1)","items")+
   field("Total (Rs)","total","","number","required")+sel("Status","status",["Pending","Confirmed","Dispatched","Delivered","Cancelled"],"Pending"));
 }
 if(section==="people"){

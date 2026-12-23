@@ -17,7 +17,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const related = getProducts().filter(p =>
     tags.includes(p.category.toLowerCase()) || tags.includes(p.slug.split("-")[0]) ||
     (tags.includes("shahad") && p.category === "Honey") || (tags.includes("ghee") && p.category === "Desi Ghee") ||
-    (tags.includes("panjeeri") && p.category === "Panjeeri")).slice(0, 3);
+    (tags.includes("panjeeri") && p.category === "Panjiri")).slice(0, 3);
   const relatedProducts = related.length ? related : getProducts().slice(0, 3);
   const more = getPublishedPosts().filter(x => x.slug !== slug).slice(0, 3);
   const shareUrl = `${SITE.url}/blog/${post.slug}`;
