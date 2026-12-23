@@ -58,15 +58,15 @@ export function Header() {
         </div>
       </div>
       <div className="bg-[#fffdf8]/95 backdrop-blur">
-        <div className="max-w-7xl mx-auto flex items-center gap-3 px-4 py-3">
-          <button className="lg:hidden p-2 -ml-2 text-[#14532d]" aria-label="Menu" onClick={() => setOpen(!open)}>
+        <div className="max-w-7xl mx-auto flex items-center gap-1.5 sm:gap-3 px-3 sm:px-4 py-2.5 sm:py-3">
+          <button className="lg:hidden p-2 -ml-1.5 sm:-ml-2 text-[#14532d] shrink-0" aria-label="Menu" onClick={() => setOpen(!open)}>
             {open ? <X /> : <Menu />}
           </button>
-          <Link href="/" className="flex items-center gap-2.5 mr-auto">
-            <span className="ah-logo-mark relative w-11 h-11 rounded-full overflow-hidden ring-2 ring-[#c9bd8f] shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="44px" className="object-contain" /></span>
+          <Link href="/" className="flex items-center gap-2 sm:gap-2.5 mr-auto min-w-0">
+            <span className="ah-logo-mark relative w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden ring-2 ring-[#c9bd8f] shrink-0"><Image src="/images/logo.jpg" alt="PashaFood logo" fill sizes="44px" className="object-contain" /></span>
             <span className="leading-tight">
-              <span className="block font-serif font-bold text-[#14532d] tracking-wide text-lg">PashaFood<span className="text-[#a87b12]">.pk</span></span>
-              <span className="block text-[10px] tracking-[.32em] text-[#8a6d1d] font-semibold">PURE · NATURAL · PREMIUM</span>
+              <span className="block font-serif font-bold text-[#14532d] tracking-wide text-[16px] min-[400px]:text-[17px] sm:text-lg whitespace-nowrap">PashaFood<span className="text-[#a87b12]">.pk</span></span>
+              <span className="hidden min-[480px]:block text-[10px] tracking-[.32em] text-[#8a6d1d] font-semibold whitespace-nowrap">PURE · NATURAL · PREMIUM</span>
             </span>
           </Link>
           <nav className="hidden lg:flex gap-7 text-[15px] font-medium text-[#1b4332]">
@@ -77,13 +77,13 @@ export function Header() {
           <a href={`tel:${SITE.phone}`} className="hidden xl:flex items-center gap-2 text-sm font-bold text-[#14532d] ml-4">
             <Phone size={17} className="text-[#a87b12]" /> {SITE.phone}
           </a>
-          <button onClick={toggleTheme} aria-label={dark ? "Light mode" : "Dark mode"} aria-pressed={dark} title={dark ? "Light mode" : "Dark mode"} className="ah-iconbtn p-2 text-[#1b4332] hover:text-[#a87b12]">{dark ? <Sun size={21} /> : <Moon size={21} />}</button>
-          <Link href="/wishlist" aria-label="Wishlist" className="ah-iconbtn relative p-2 text-[#1b4332] hover:text-[#a87b12]">
+          <button onClick={toggleTheme} aria-label={dark ? "Light mode" : "Dark mode"} aria-pressed={dark} title={dark ? "Light mode" : "Dark mode"} className="ah-iconbtn p-1.5 sm:p-2 text-[#1b4332] hover:text-[#a87b12] shrink-0">{dark ? <Sun size={21} /> : <Moon size={21} />}</button>
+          <Link href="/wishlist" aria-label="Wishlist" className="ah-iconbtn relative p-1.5 sm:p-2 text-[#1b4332] hover:text-[#a87b12] shrink-0">
             <Heart size={21} />
             {wishlist.length > 0 && (<span className="ah-badge absolute -top-0.5 -right-0.5 bg-[#b91c1c] text-white text-[11px] w-5 h-5 rounded-full grid place-items-center font-bold">{wishlist.length}</span>)}
           </Link>
-          <Link href="/search" aria-label="Search" className="ah-iconbtn p-2 text-[#1b4332] hover:text-[#a87b12]"><Search size={21} /></Link>
-          <Link href="/cart" aria-label="Cart" className="ah-iconbtn relative p-2 text-[#1b4332] hover:text-[#a87b12]">
+          <Link href="/search" aria-label="Search" className="ah-iconbtn p-1.5 sm:p-2 text-[#1b4332] hover:text-[#a87b12] shrink-0"><Search size={21} /></Link>
+          <Link href="/cart" aria-label="Cart" className="ah-iconbtn relative p-1.5 sm:p-2 text-[#1b4332] hover:text-[#a87b12] shrink-0">
             <ShoppingCart size={22} />
             {count > 0 && (
               <span key={count} className="ah-badge absolute -top-0.5 -right-0.5 bg-[#a87b12] text-white text-[11px] w-5 h-5 rounded-full grid place-items-center font-bold">{count}</span>
@@ -112,15 +112,15 @@ export function NewsletterBand() {
           <p className="text-[#52796f] mt-1 text-sm sm:text-base">Apna WhatsApp number bhejein — nayi price list aur wholesale rates seedha aap tak. Spam bilkul nahi.</p>
         </div>
         <form
-          className="flex gap-2"
+          className="flex gap-2 max-w-full"
           onSubmit={(e) => {
             e.preventDefault();
             window.open(waLink(`Assalam o Alaikum! Mujhe PashaFood ki price list aur offers chahiye. Mera number: ${phone || "(yehi number)"}`), "_blank");
           }}
         >
-          <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="Apna WhatsApp number likhein" aria-label="WhatsApp number"
-            className="flex-1 min-w-0 bg-white border border-[#c9bd8f] rounded-full px-5 py-3.5 text-[#14532d]" />
-          <button className="ah-btn bg-[#14532d] hover:bg-[#1b4332] text-white font-bold px-6 py-3.5 rounded-full flex items-center gap-2 shrink-0">
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} inputMode="tel" placeholder="WhatsApp number likhein" aria-label="WhatsApp number"
+            className="flex-1 min-w-0 bg-white border border-[#c9bd8f] rounded-full px-4 sm:px-5 py-3.5 text-[15px] text-[#14532d]" />
+          <button className="ah-btn bg-[#14532d] hover:bg-[#1b4332] text-white font-bold px-4 sm:px-6 py-3.5 rounded-full flex items-center gap-2 shrink-0">
             <Send size={17} /> Bhejein
           </button>
         </form>
@@ -197,8 +197,8 @@ export function TrustBar() {
   return (
     <div data-ambient className="ah-live reveal grid grid-cols-2 lg:grid-cols-4 bg-white border border-[#ddd6b8] rounded-2xl overflow-hidden">
       {items.map(([Icon, t, s], i) => (
-        <div key={t} className={`ah-trust-cell p-4 sm:p-5 flex gap-3 items-center ${i % 2 === 1 ? "border-l border-[#efe9d2]" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-[#efe9d2]" : ""} ${i > 0 ? "lg:border-l lg:border-[#efe9d2]" : ""}`}>
-          <span className="ah-trust-icon w-11 h-11 rounded-full bg-[#f3ecd7] grid place-items-center shrink-0"><Icon className="text-[#a87b12]" size={22} /></span>
+        <div key={t} className={`ah-trust-cell p-3.5 sm:p-5 flex max-sm:flex-col max-sm:items-start gap-2.5 sm:gap-3 sm:items-center ${i % 2 === 1 ? "border-l border-[#efe9d2]" : ""} ${i >= 2 ? "max-lg:border-t max-lg:border-[#efe9d2]" : ""} ${i > 0 ? "lg:border-l lg:border-[#efe9d2]" : ""}`}>
+          <span className="ah-trust-icon w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#f3ecd7] grid place-items-center shrink-0"><Icon className="text-[#a87b12]" size={22} /></span>
           <span><b className="block text-sm text-[#14532d]">{t}</b><span className="text-xs text-[#52796f]">{s}</span></span>
         </div>
       ))}
@@ -246,17 +246,17 @@ export function ProductCard({ p }: { p: any }) {
     <article data-tilt-card className="reveal ah-card ah-tilt relative bg-white rounded-2xl border border-[#ddd6b8] overflow-hidden shadow-sm flex flex-col">
       <Link href={`/product/${p.slug}`} className="pf-imgbox relative block aspect-[4/5] overflow-hidden">
         <Image src={p.image} alt={p.name} fill sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw" className="ah-card-img object-contain" />
-        <span className="ah-card-badge absolute top-3 left-3 bg-[#14532d] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
-        <span className="ah-card-badge absolute top-3 right-3 bg-[#a87b12] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
+        <span className="ah-card-badge absolute top-2 left-2 sm:top-3 sm:left-3 bg-[#14532d] text-[#ffe9bd] text-[11px] font-bold px-2.5 py-1 rounded-full">Free Delivery</span>
+        <span className="ah-card-badge max-sm:hidden absolute top-2 right-2 sm:top-3 sm:right-3 bg-[#a87b12] text-white text-[11px] font-bold px-2.5 py-1 rounded-full">{p.category}</span>
       </Link>
       <button onClick={() => toggleWishlist(p)} aria-label={wished ? `${p.name} wishlist se hatayein` : `${p.name} wishlist mein dalain`} aria-pressed={wished}
         className={`ah-iconbtn absolute top-11 right-3 z-10 w-9 h-9 rounded-full grid place-items-center shadow ${wished ? "bg-[#b91c1c] text-white" : "bg-white/95 text-[#b91c1c]"}`}>
         <Heart size={18} fill={wished ? "currentColor" : "none"} />
       </button>
-      <div className="p-4 flex flex-col flex-1">
+      <div className="p-3 sm:p-4 flex flex-col flex-1">
         <p className="text-[15px] text-[#8a6d1d] leading-snug text-right" dir="rtl" lang="ur">{p.urduName}</p>
         <Link href={`/product/${p.slug}`}>
-          <h3 className="font-serif font-bold text-[#14532d] text-lg leading-snug mt-0.5 hover:text-[#a87b12]">{p.name}</h3>
+          <h3 className="font-serif font-bold text-[#14532d] text-[16px] sm:text-lg leading-snug mt-0.5 hover:text-[#a87b12]">{p.name}</h3>
         </Link>
         <p className="text-[13px] text-[#52796f] mt-1 line-clamp-2">{p.shortDesc}</p>
         <div className="flex flex-wrap gap-1.5 mt-3" role="group" aria-label="Size">
@@ -267,7 +267,7 @@ export function ProductCard({ p }: { p: any }) {
             </button>
           ))}
         </div>
-        <p className="mt-3 text-xl font-extrabold text-[#14532d]">
+        <p className="mt-3 text-lg sm:text-xl font-extrabold text-[#14532d]">
           <span key={v.price} className="ah-price-pop">{rs(v.price)}</span> <span className="text-xs font-medium text-[#52796f]">/ {v.label} · COD</span>
         </p>
         {typeof p.stock === "number" && p.stock <= 10 && (<p className="text-xs font-bold mt-1 text-[#b45309]">{p.stock > 0 ? `Sirf ${p.stock} baaki hain` : "Stock khatam — WhatsApp par poochein"}</p>)}
@@ -455,7 +455,7 @@ export function WhatsAppFloat({ waNumber }: { waNumber?: string }) {
     ["Review dena hai", "Assalam o Alaikum! Main PashaFood.pk ko apna review dena chahta hun."],
   ];
   return (
-    <div className="ah-wa-wrap fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="ah-wa-wrap fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-40 flex flex-col items-end gap-3">
       {open && (
         <div role="dialog" aria-label="WhatsApp support" className="ah-wa-panel w-[min(320px,calc(100vw-2.5rem))] bg-white border border-[#ddd6b8] rounded-3xl shadow-2xl overflow-hidden">
           <div className="bg-[#14532d] text-white px-5 py-4 flex items-start gap-3">

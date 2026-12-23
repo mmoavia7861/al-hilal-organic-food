@@ -85,12 +85,12 @@ export default function BuyBox({ p }: { p: any }) {
       {/* Sticky mobile buy bar (portal: transformed ancestors would break fixed) */}
       {mounted && createPortal(
       <div className={`ah-sticky-bar lg:hidden fixed bottom-0 inset-x-0 z-40 bg-[#fffdf8]/95 backdrop-blur border-t border-[#ddd6b8] px-4 py-3 shadow-[0_-10px_30px_-14px_rgba(74,44,20,.45)] ${showBar ? "ah-show" : ""}`}>
-       <div className="ah-sticky-inner flex items-center gap-3">
+       <div className="ah-sticky-inner flex items-center gap-3 max-w-full">
         <div className="min-w-0">
           <p className="text-[13px] font-bold text-[#14532d] truncate">{p.name}</p>
           <p className="text-sm font-extrabold text-[#14532d]"><span key={v.price} className="ah-price-pop">{rs(v.price * qty)}</span> <span className="text-[11px] font-medium text-[#52796f]">/ {v.label} · COD</span></p>
         </div>
-        <button onClick={addToCart} className="ah-btn ah-pulse-glow ml-auto shrink-0 bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold rounded-full px-6 py-3 flex items-center gap-2">
+        <button onClick={addToCart} className="ah-btn ah-pulse-glow ml-auto shrink-0 bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold rounded-full px-4 sm:px-6 py-3 text-[15px] flex items-center gap-2">
           <ShoppingCart size={18} /> Add — {rs(v.price * qty)}
         </button>
        </div>

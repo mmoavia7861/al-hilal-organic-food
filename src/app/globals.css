@@ -316,3 +316,18 @@ html.dark .ah-hex::before{opacity:.18}
 html.dark .pf-imgbox{background:#ffffff!important}
 html.dark .pf-logobox{background:#2b1a10!important}
 .pf-imgbox img,.pf-logobox img{object-fit:contain!important}
+
+/* pf-mobile-fix 2026-12-23: no horizontal scroll on phones; sticky header keeps working with clip */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+@media (max-width:640px){
+  .ah-sticky-bar{padding-left:.75rem;padding-right:.75rem}
+  input,textarea,select{font-size:16px} /* iOS: no auto-zoom on focus */
+}
+
+/* pf-form-fix: form fields never push past card on mobile */
+input,textarea,select{max-width:100%;box-sizing:border-box}
+label{min-width:0}
+
+/* pf-grid-fix: grid children shrink on mobile */
+form>*{min-width:0}

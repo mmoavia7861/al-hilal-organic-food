@@ -1,0 +1,332 @@
+@import "tailwindcss";
+@theme { --font-serif: Georgia, "Times New Roman", serif; --font-sans: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif; }
+html{scroll-behavior:smooth}
+body{background:#fff9ef;color:#3d2812;font-family:var(--font-sans)}
+::selection{background:#f0d9a8}
+input,textarea,select{outline:none}
+input:focus,textarea:focus,select:focus{border-color:#a87b12!important;box-shadow:0 0 0 3px #f3e2bd}
+
+/* ============ PashaFood motion system (v3) ============
+   CSS-first: hero + micro-interactions run instantly with zero JS cost.
+   GSAP (idle-loaded) only enhances scroll reveals / parallax / counters.
+   Transform + opacity only => no CLS, no layout thrash. */
+:root{--ah-ease:cubic-bezier(.22,1,.36,1);--ah-spring:cubic-bezier(.34,1.56,.64,1)}
+
+/* Page-load fade (every route) */
+@keyframes ah-page-in{from{transform:translateY(10px)}to{transform:none}}
+main{animation:ah-page-in .38s var(--ah-ease) both}
+
+/* Announcement marquee */
+@keyframes ah-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ah-marquee{display:flex;width:max-content;animation:ah-marquee 28s linear infinite}
+.ah-marquee:hover{animation-play-state:paused}
+
+/* Header: shadow deepens on scroll, nav underline sweeps, logo mark tilts */
+.ah-header{transition:box-shadow .35s ease}
+.ah-header.ah-scrolled{box-shadow:0 10px 30px -12px rgba(74,44,20,.35)}
+.ah-navlink{position:relative}
+.ah-navlink::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:#e8b34b;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ah-ease)}
+.ah-navlink:hover::after{transform:scaleX(1);transform-origin:left}
+.ah-logo-mark{transition:transform .45s var(--ah-spring)}
+a:hover .ah-logo-mark{transform:rotate(-8deg) scale(1.06)}
+.ah-iconbtn{transition:transform .25s var(--ah-spring),color .2s}
+.ah-iconbtn:hover{transform:translateY(-2px) scale(1.08)}
+.ah-iconbtn:active{transform:scale(.92)}
+@keyframes ah-badge-pop{0%{transform:scale(.4)}55%{transform:scale(1.45)}100%{transform:scale(1)}}
+.ah-badge{animation:ah-badge-pop .45s var(--ah-spring) both}
+@keyframes ah-menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.ah-mobile-menu{animation:ah-menu-in .32s var(--ah-ease) both}
+.ah-mobile-menu a{transition:transform .25s var(--ah-ease),color .2s}
+.ah-mobile-menu a:hover{transform:translateX(6px)}
+
+/* Hero entrance choreography: badge -> heading -> urdu -> copy -> CTAs -> chips.
+   Only hidden when JS confirmed (html.js-anim set pre-paint); no-JS sees all. */
+@keyframes ah-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ah-rise-sm{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+html.js-anim .ah-hero-item{opacity:0;animation:ah-rise .7s var(--ah-ease) forwards;animation-delay:var(--d,0s)}
+html.js-anim .ah-hero-img{animation:ah-hero-img .8s var(--ah-ease) both}
+@keyframes ah-hero-img{from{clip-path:inset(0 0 22% 0 round 2rem)}to{clip-path:inset(0 0 0 0 round 2rem)}}
+html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both}
+@keyframes ah-hero-zoom{from{transform:scale(.97)}to{transform:scale(1)}}
+/* Floating chips: gentle bob, offset phases */
+@keyframes ah-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.ah-bob{animation:ah-bob 4.2s ease-in-out infinite}
+.ah-bob-2{animation:ah-bob 5s ease-in-out -2.2s infinite}
+/* Pulsing live dot on hero badge */
+@keyframes ah-pulse-dot{0%{box-shadow:0 0 0 0 rgba(185,122,30,.45)}70%{box-shadow:0 0 0 7px rgba(185,122,30,0)}100%{box-shadow:0 0 0 0 rgba(185,122,30,0)}}
+.ah-pulse-dot{animation:ah-pulse-dot 2s ease-out infinite}
+/* Honey-drip accent: tiny amber droplets drifting in hero / CTA bands */
+@keyframes ah-drip{0%{transform:translateY(-6px) scale(.7);opacity:0}25%{opacity:.55}75%{opacity:.4}100%{transform:translateY(46px) scale(1);opacity:0}}
+.ah-drip{position:absolute;width:7px;height:10px;border-radius:50% 50% 60% 60%/40% 40% 70% 70%;background:#d99a2b;pointer-events:none;animation:ah-drip 5.5s ease-in infinite}
+
+/* Scroll reveals: hidden pre-paint only with JS; GSAP ScrollTrigger animates in.
+   Fallback class (added if GSAP fails/times out) forces everything visible. */
+html.js-anim .reveal{opacity:0;transform:translateY(46px) scale(.965)}
+html.js-anim .reveal.ah-css-in{opacity:1;transform:none;transition:opacity .85s var(--ah-ease),transform .85s var(--ah-ease)}
+/* Fail-safe: once anything marks a reveal as "in", it can never stay blank,
+   even if a GSAP tween is interrupted (inline GSAP styles still win mid-tween). */
+html.js-anim .reveal.ah-in{opacity:1}
+html.anim-fallback .reveal{opacity:1!important;transform:none!important}
+html.js-anim .ah-mask{clip-path:inset(0 0 100% 0)}
+html.js-anim .ah-mask.ah-in{clip-path:inset(0 0 0% 0);transition:clip-path 1.05s var(--ah-ease)}
+html.anim-fallback .ah-mask{clip-path:none!important}
+
+/* Buttons: lift + shine sweep + press */
+.ah-btn{position:relative;overflow:hidden;transition:transform .28s var(--ah-spring),box-shadow .28s ease,background-color .2s}
+.ah-btn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -10px rgba(138,75,8,.55)}
+.ah-btn:active{transform:translateY(0) scale(.97)}
+.ah-btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:rgba(255,255,255,.35);transform:skewX(-22deg);transition:left .55s var(--ah-ease);pointer-events:none}
+.ah-btn:hover::after{left:125%}
+
+/* Cards: lift, amber shadow, image zoom, badge pop */
+.ah-card{transition:transform .45s var(--ah-ease),box-shadow .45s ease,border-color .3s}
+.ah-card:hover{transform:translateY(-6px);box-shadow:0 24px 40px -18px rgba(138,75,8,.45);border-color:#e3c88f}
+.ah-card .ah-card-img{transition:transform .7s var(--ah-ease)}
+.ah-card:hover .ah-card-img{transform:scale(1.015)}
+.ah-card .ah-card-badge{transition:transform .35s var(--ah-spring)}
+.ah-card:hover .ah-card-badge{transform:translateY(-2px) scale(1.05)}
+.ah-cat-arrow{transition:transform .35s var(--ah-spring),opacity .3s;opacity:0;transform:translateX(-6px)}
+.ah-card:hover .ah-cat-arrow{opacity:1;transform:none}
+
+/* Size pills + price change pop */
+.ah-pill{transition:transform .25s var(--ah-spring),background-color .2s,border-color .2s,color .2s}
+.ah-pill:hover{transform:translateY(-1px)}
+.ah-pill:active{transform:scale(.94)}
+@keyframes ah-price-pop{0%{opacity:0;transform:translateY(8px) scale(.96)}60%{transform:translateY(-1px) scale(1.03)}100%{opacity:1;transform:none}}
+.ah-price-pop{display:inline-block;animation:ah-price-pop .38s var(--ah-spring) both}
+@keyframes ah-added-pop{0%{transform:scale(1)}40%{transform:scale(1.04)}100%{transform:scale(1)}}
+.ah-added{animation:ah-added-pop .4s var(--ah-spring)}
+
+/* Trust bar cells + icon wiggle on hover */
+.ah-trust-cell{transition:background-color .3s}
+.ah-trust-cell:hover{background:#f7f3e2}
+.ah-trust-cell .ah-trust-icon{transition:transform .4s var(--ah-spring)}
+.ah-trust-cell:hover .ah-trust-icon{transform:scale(1.12) rotate(-6deg)}
+
+/* Section heading ornament: lines grow, star spins in (via .reveal parent) */
+.ah-ornament-line{transition:transform 1s var(--ah-ease) .25s;transform:scaleX(0)}
+.reveal.ah-in .ah-ornament-line,html.anim-fallback .ah-ornament-line{transform:scaleX(1)}
+.ah-ornament-star{display:inline-block;transition:transform 1s var(--ah-spring) .3s;transform:rotate(-120deg) scale(.4)}
+.reveal.ah-in .ah-ornament-star,html.anim-fallback .ah-ornament-star{transform:none}
+
+/* FAQ accordion: smooth open (grid-rows), chevron, hover slide */
+details.ah-faq>summary{list-style:none}
+details.ah-faq>summary::-webkit-details-marker{display:none}
+details.ah-faq .ah-chev{transition:transform .35s var(--ah-spring)}
+details.ah-faq[open] .ah-chev{transform:rotate(180deg)}
+details.ah-faq{transition:border-color .3s,box-shadow .3s}
+details.ah-faq:hover{border-color:#e3c88f}
+details.ah-faq[open]{box-shadow:0 14px 28px -18px rgba(138,75,8,.5)}
+.ah-faq-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ah-ease)}
+details.ah-faq[open] .ah-faq-body{grid-template-rows:1fr}
+.ah-faq-body>div{overflow:hidden;min-height:0}
+details.ah-faq[open] .ah-faq-body p{animation:ah-rise-sm .45s var(--ah-ease) both}
+
+/* Gallery: crossfade zoom on photo switch, thumb lift */
+@keyframes ah-gallery-in{from{opacity:.35;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.ah-gallery-img{animation:ah-gallery-in .55s var(--ah-ease) both}
+.ah-thumb{transition:transform .3s var(--ah-spring),opacity .25s,border-color .25s}
+.ah-thumb:hover{transform:translateY(-3px)}
+
+/* Qty stepper number pop */
+@keyframes ah-qty-pop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
+.ah-qty{display:inline-block;animation:ah-qty-pop .25s var(--ah-spring)}
+
+/* Sticky mobile buy bar */
+.ah-sticky-bar{transform:translateY(110%);transition:transform .5s var(--ah-ease)}
+.ah-sticky-bar.ah-show{transform:none}
+@media (max-width:1023px){html.has-sticky-bar .ah-wa-float{bottom:6.25rem}}
+.ah-wa-float{transition:transform .3s var(--ah-spring),bottom .5s var(--ah-ease)}
+.ah-wa-float:hover{transform:scale(1.1) rotate(6deg)}
+@keyframes ah-wa-ring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.45)}70%{box-shadow:0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.ah-wa-float{animation:ah-wa-ring 2.6s ease-out 3}
+
+/* Price table rows + hover */
+.ah-price-row{transition:background-color .25s}
+.ah-price-row:hover{background:#f7f3e2}
+.ah-price-row .ah-row-thumb{transition:transform .4s var(--ah-spring)}
+.ah-price-row:hover .ah-row-thumb{transform:scale(1.08) rotate(-2deg)}
+
+/* Footer links slide */
+.ah-foot-link{display:inline-block;transition:transform .25s var(--ah-ease),color .2s}
+.ah-foot-link:hover{transform:translateX(5px)}
+
+/* Parallax targets get a little headroom so edges never show */
+[data-parallax]{transform:scale(1.14)}
+
+/* Reduced motion: everything still, everything visible */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html.js-anim .reveal,html.js-anim .ah-hero-item{opacity:1!important}
+  html.js-anim .ah-mask{clip-path:none!important}
+  .ah-marquee,.ah-bob,.ah-bob-2,.ah-drip,.ah-wa-float{animation:none!important}
+  [data-parallax]{transform:none}
+}
+
+/* ============ v4: MORE movement (Moavia: "animations aur zyada karo") ============
+   Ambient loops are gated by IntersectionObserver (.ah-live) so offscreen
+   sections cost nothing. Transform/opacity only => CLS stays 0. */
+main{overflow-x:clip}
+
+/* Faster, richer marquee + spinning separators */
+.ah-marquee{animation-duration:16s}
+@keyframes ah-spin-slow{to{transform:rotate(360deg)}}
+.ah-marquee .ah-sep{display:inline-block;animation:ah-spin-slow 3.2s linear infinite}
+
+/* Honeycomb hexagon pattern drift (hero + page bands) */
+.ah-hex{position:relative;isolation:isolate}
+.ah-hex::before{content:"";position:absolute;inset:-90px;z-index:-1;pointer-events:none;opacity:.34;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cg fill='none' stroke='%23d9a53a' stroke-opacity='.34' stroke-width='1.4'%3E%3Cpath d='M28 2 54 17v30L28 62 2 47V17z'/%3E%3Cpath d='M28 52 54 67v30L28 112 2 97V67z'/%3E%3Cpath d='M0 27l2-1v30L0 57zM56 27l-2-1v30l2 1zM0 77l2-1v30L0 107zM56 77l-2-1v30l2 1z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:56px 100px;animation:ah-hex-drift 26s linear infinite alternate}
+@keyframes ah-hex-drift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-56px,-50px,0)}}
+
+/* Floating amber sparks / droplets (denser field) */
+@keyframes ah-float-up{0%{transform:translate3d(0,14px,0) scale(.7);opacity:0}18%{opacity:.75}55%{transform:translate3d(9px,-34px,0) scale(1);opacity:.55}82%{opacity:.3}100%{transform:translate3d(-6px,-78px,0) scale(.85);opacity:0}}
+.ah-spark{position:absolute;border-radius:999px;background:#e8b34b;pointer-events:none;animation:ah-float-up 6.5s ease-in-out infinite}
+.ah-spark.ah-spark-drop{border-radius:50% 50% 60% 60%/40% 40% 70% 70%;background:#d99a2b}
+[data-ambient]:not(.ah-live) .ah-spark,[data-ambient]:not(.ah-live) .ah-drip,
+[data-ambient]:not(.ah-live) .ah-bob,[data-ambient]:not(.ah-live) .ah-bob-2,
+[data-ambient]:not(.ah-live) .ah-trust-icon,[data-ambient]:not(.ah-live) .ah-hex::before{animation-play-state:paused}
+.ah-hex:not(.ah-live)::before{animation-play-state:paused}
+
+/* Heading word-by-word reveal */
+.ah-word{display:inline-block;will-change:transform;margin-right:.27em}
+html.js-anim .ah-word{opacity:0;animation:ah-word-in .75s var(--ah-ease) forwards;animation-delay:var(--d,0s)}
+@keyframes ah-word-in{from{opacity:0;transform:translateY(34px) rotate(3deg) scale(.96)}60%{opacity:1}to{opacity:1;transform:none}}
+
+/* Hero image: continuous Ken Burns + idle sway (mobile alive) + desktop tilt */
+@keyframes ah-kenburns{from{transform:scale(.99)}to{transform:scale(1)}}
+html.js-anim .ah-hero-img img{animation:ah-hero-zoom 1.1s var(--ah-ease) both,ah-kenburns 15s ease-in-out 1.15s infinite alternate}
+@keyframes ah-sway{0%,100%{transform:rotate(-.55deg) translateY(0)}50%{transform:rotate(.55deg) translateY(-6px)}}
+.ah-hero-sway{animation:ah-sway 7s ease-in-out infinite;transform-origin:50% 85%}
+[data-tilt]{transform-style:preserve-3d;will-change:transform}
+.ah-tilt-wrap{perspective:1100px}
+
+/* Rotating circular badge */
+.ah-rot-badge{position:absolute;z-index:5;width:104px;height:104px;pointer-events:none}
+.ah-rot-badge svg{width:100%;height:100%;animation:ah-spin-slow 17s linear infinite}
+.ah-rot-badge .ah-rot-core{position:absolute;inset:0;display:grid;place-items:center;font-size:22px;color:#a87b12}
+@media (max-width:640px){.ah-rot-badge{width:80px;height:80px}}
+
+/* Bigger floating chips */
+@keyframes ah-bob-big{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1.2deg)}}
+.ah-bob{animation:ah-bob-big 3.9s ease-in-out infinite}
+.ah-bob-2{animation:ah-bob-big 4.6s ease-in-out -2s infinite}
+
+/* Trust icons: continuous gentle loop, staggered */
+@keyframes ah-icon-loop{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-4px) rotate(-7deg)}60%{transform:translateY(0) rotate(5deg)}}
+.ah-trust-cell .ah-trust-icon{animation:ah-icon-loop 3.6s ease-in-out infinite}
+.ah-trust-cell:nth-child(2) .ah-trust-icon{animation-delay:.7s}
+.ah-trust-cell:nth-child(3) .ah-trust-icon{animation-delay:1.4s}
+.ah-trust-cell:nth-child(4) .ah-trust-icon{animation-delay:2.1s}
+
+/* Primary CTA pulse glow */
+@keyframes ah-cta-glow{0%,100%{box-shadow:0 0 0 0 rgba(185,122,30,.45),0 10px 22px -10px rgba(138,75,8,.55)}50%{box-shadow:0 0 0 9px rgba(185,122,30,0),0 14px 28px -10px rgba(138,75,8,.65)}}
+.ah-pulse-glow{animation:ah-cta-glow 2.4s ease-out infinite}
+
+/* WhatsApp float: periodic bounce + ring */
+@keyframes ah-wa-bounce{0%,55%,100%{transform:translateY(0)}62%{transform:translateY(-11px)}70%{transform:translateY(0)}78%{transform:translateY(-6px)}86%{transform:translateY(0)}}
+.ah-wa-float{animation:ah-wa-ring 2.6s ease-out 3,ah-wa-bounce 3.4s ease-in-out 1.2s infinite}
+
+/* Cards: 3D tilt (JS, desktop) + cursor shine + slow image pan (ambient) */
+.ah-tilt{position:relative;transform-style:preserve-3d}
+.ah-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,233,189,.5),rgba(255,233,189,0) 55%)}
+.ah-tilt:hover::after{opacity:1}
+@keyframes ah-img-pan{from{transform:scale(.985)}to{transform:scale(1)}}
+.ah-card .ah-card-img{animation:ah-img-pan 9s ease-in-out infinite alternate;animation-play-state:paused}
+.ah-card.ah-live .ah-card-img{animation-play-state:running}
+.ah-card:hover .ah-card-img{animation-duration:3.2s}
+
+/* Section headings: slide + underline draw */
+.ah-heading h2{position:relative;display:inline-block}
+.ah-heading h2::after{content:"";position:absolute;left:12%;right:12%;bottom:-7px;height:3px;border-radius:99px;background:#e8b34b;transform:scaleX(0);transform-origin:center;transition:transform .9s var(--ah-ease) .35s}
+.reveal.ah-in .ah-heading h2::after,.ah-heading.reveal.ah-in h2::after,html.anim-fallback .ah-heading h2::after{transform:scaleX(1)}
+.ah-heading .ah-eyebrow{display:inline-block;transition:letter-spacing 1.1s var(--ah-ease),opacity .8s;letter-spacing:.55em}
+.reveal.ah-in .ah-eyebrow,html.anim-fallback .ah-eyebrow{letter-spacing:.3em}
+
+/* Price table: rows cascade (reveal) + hover slide */
+.ah-price-row{transition:background-color .25s,transform .35s var(--ah-ease)}
+.ah-price-row:hover{transform:translateX(5px)}
+
+/* Sticky buy bar: bounce-in with overshoot */
+.ah-sticky-bar{transition:transform .65s cubic-bezier(.34,1.45,.64,1)}
+.ah-sticky-bar.ah-show .ah-sticky-inner{animation:ah-sticky-pop .6s var(--ah-spring) both}
+@keyframes ah-sticky-pop{0%{transform:translateY(14px) scale(.97)}60%{transform:translateY(-3px) scale(1.01)}100%{transform:none}}
+
+/* Gallery dots */
+.ah-dot{width:8px;height:8px;border-radius:99px;background:#e3c88f;transition:all .4s var(--ah-spring)}
+.ah-dot.ah-dot-on{width:26px;background:#a87b12}
+
+/* Logo: slow rotating dashed ring */
+.ah-logo-mark{position:relative}
+.ah-logo-mark::after{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px dashed rgba(185,122,30,.55);animation:ah-spin-slow 14s linear infinite}
+
+/* Hero trust chips float loop */
+@keyframes ah-chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ah-hero-chip{display:inline-flex;animation:ah-chip-float 3.8s ease-in-out infinite}
+.ah-hero-chip:nth-child(2){animation-delay:.9s}.ah-hero-chip:nth-child(3){animation-delay:1.8s}
+
+@media (prefers-reduced-motion:reduce){
+  .ah-hex::before,.ah-spark,.ah-rot-badge svg,.ah-hero-sway,.ah-pulse-glow,.ah-wa-float,
+  .ah-trust-cell .ah-trust-icon,.ah-card .ah-card-img,.ah-logo-mark::after,.ah-hero-chip,
+  .ah-marquee .ah-sep{animation:none!important}
+  html.js-anim .ah-word{opacity:1!important}
+  html.js-anim .ah-hero-img img{animation:none!important}
+  .ah-heading h2::after{transform:scaleX(1)}
+}
+
+/* ============ Dark / light theme (pf_theme, html.dark) ============
+   Brand stays deep green + gold; surfaces/text adapt via variables and
+   overrides of the light utility colours used across the site. */
+:root{--pf-bg:#fff9ef;--pf-surface:#ffffff;--pf-surface-2:#f7f3e2;--pf-cream:#f3ecd7;--pf-text:#3d2812;--pf-heading:#14532d;--pf-muted:#52796f;--pf-border:#ddd6b8;--pf-gold:#a87b12;--pf-green:#14532d}
+html.dark{--pf-bg:#0b1f14;--pf-surface:#12291b;--pf-surface-2:#173322;--pf-cream:#1a3a26;--pf-text:#f0e6cf;--pf-heading:#ffe9bd;--pf-muted:#a9c4ae;--pf-border:#2c4a36;--pf-gold:#e8b34b;--pf-green:#1b4332;color-scheme:dark}
+body{background:var(--pf-bg);color:var(--pf-text);transition:background-color .35s ease,color .35s ease}
+@keyframes ah-wa-panel-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+.ah-wa-panel{animation:ah-wa-panel-in .35s var(--ah-spring) both;transform-origin:bottom right}
+.ah-wa-wrap{transition:bottom .5s var(--ah-ease)}
+@media (max-width:1023px){html.has-sticky-bar .ah-wa-wrap{bottom:6.25rem}}
+@media (prefers-reduced-motion:reduce){.ah-wa-panel{animation:none!important}body{transition:none}}
+/* Dark overrides for light surfaces / text / borders used site-wide + admin */
+html.dark .bg-white{background-color:var(--pf-surface)!important}
+html.dark [class*="bg-[#fffdf8]"]{background-color:rgba(14,36,23,.96)!important}
+html.dark [class*="bg-[#f3ecd7]"],html.dark [class*="bg-[#ece5c8]"],html.dark [class*="bg-[#f7f3e2]"]{background-color:var(--pf-cream)!important}
+html.dark [class*="bg-amber-50"],html.dark [class*="bg-amber-100"]{background-color:#2a2110!important;color:#ffe9bd!important}
+html.dark [class*="bg-green-50"]{background-color:#123524!important;color:#bbf7d0!important}
+html.dark [class*="bg-red-50"]{background-color:#331414!important;color:#fecaca!important}
+html.dark [class*="text-[#14532d]"],html.dark [class*="text-[#1b4332]"],html.dark [class*="text-[#2d5a3d]"]{color:var(--pf-heading)!important}
+html.dark [class*="text-[#52796f]"]{color:var(--pf-muted)!important}
+html.dark [class*="text-[#8a6d1d]"]{color:#e8c97a!important}
+html.dark [class*="text-[#a87b12]"]{color:var(--pf-gold)!important}
+html.dark [class*="border-[#ddd6b8]"],html.dark [class*="border-[#c9bd8f]"],html.dark [class*="border-[#efe9d2]"],html.dark [class*="border-[#f0e2c8]"],html.dark [class*="border-amber-200"],html.dark [class*="border-green-200"],html.dark [class*="border-red-200"]{border-color:var(--pf-border)!important}
+html.dark .ah-header{box-shadow:0 1px 0 var(--pf-border)}
+html.dark .ah-header.ah-scrolled{box-shadow:0 10px 30px -12px rgba(0,0,0,.7)}
+html.dark input,html.dark textarea,html.dark select{background-color:var(--pf-surface-2);color:var(--pf-text)}
+html.dark input::placeholder,html.dark textarea::placeholder{color:var(--pf-muted)}
+html.dark .ah-trust-cell:hover,html.dark .ah-price-row:hover{background:var(--pf-surface-2)}
+html.dark details.ah-faq summary:hover{background:var(--pf-surface-2)}
+html.dark .ah-card:hover{box-shadow:0 24px 40px -18px rgba(0,0,0,.75);border-color:#3d5c46}
+html.dark ::selection{background:#7a5c10;color:#fff}
+html.dark .ah-hex::before{opacity:.18}
+
+.pf-imgbox{background:#ffffff!important}
+.pf-logobox{background:#2b1a10!important}
+html.dark .pf-imgbox{background:#ffffff!important}
+html.dark .pf-logobox{background:#2b1a10!important}
+.pf-imgbox img,.pf-logobox img{object-fit:contain!important}
+
+/* pf-mobile-fix 2026-12-23: no horizontal scroll on phones; sticky header keeps working with clip */
+html,body{overflow-x:clip;max-width:100%}
+img,video{max-width:100%}
+@media (max-width:640px){
+  .ah-sticky-bar{padding-left:.75rem;padding-right:.75rem}
+  input,textarea,select{font-size:16px} /* iOS: no auto-zoom on focus */
+}
+
+/* pf-form-fix: form fields never push past card on mobile */
+input,textarea,select{max-width:100%;box-sizing:border-box}
+label{min-width:0}
+
+/* pf-grid-fix: grid children shrink on mobile */
+form>*{min-width:0}

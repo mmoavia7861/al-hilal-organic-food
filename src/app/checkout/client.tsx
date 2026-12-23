@@ -26,13 +26,13 @@ export default function CheckoutClient({settings}:{settings:any}){const {items,t
  <p className="text-[#52796f] mt-2">No email needed. Just your name, number and address — pay when your parcel arrives.</p>
  {!settings.codEnabled&&<p className="mt-4 bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl px-4 py-3 font-semibold">
   Cash on Delivery is currently unavailable. To order, message us on WhatsApp: <a className="underline" target="_blank" href={`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent("Hello! I would like to place an order.")}`}>{settings.whatsappNumber}</a></p>}
- <form onSubmit={submit} className="bg-white border border-[#ddd6b8] rounded-3xl p-6 mt-6 grid gap-4">
-  <label className="grid gap-1 font-semibold text-[#14532d]">Full Name<input name="name" required className={inp} placeholder="e.g. Muhammad Ahmed"/></label>
-  <label className="grid gap-1 font-semibold text-[#14532d]">Mobile / WhatsApp Number<input name="phone" required pattern="[0-9+ -]{10,15}" className={inp} placeholder="03XX-XXXXXXX"/></label>
-  <label className="grid gap-1 font-semibold text-[#14532d]">Complete Address<textarea name="address" required rows={2} className={inp} placeholder="House, street, area, nearest landmark"/></label>
-  <label className="grid gap-1 font-semibold text-[#14532d]">City<input name="city" required className={inp} placeholder="e.g. Lahore"/></label>
-  <label className="grid gap-1 font-semibold text-[#14532d]">Note (optional)<input name="note" className={inp} placeholder="Anything special?"/></label>
-  <div className="border-t border-[#f0e2c8] pt-4">{items.map((i,idx)=><p key={idx} className="flex justify-between text-sm py-0.5"><span>{i.name} ({i.variantLabel}) × {i.qty}</span><span>{rs(i.price*i.qty)}</span></p>)}
+ <form onSubmit={submit} className="bg-white border border-[#ddd6b8] rounded-3xl p-4 sm:p-6 mt-6 grid grid-cols-[minmax(0,1fr)] gap-4">
+  <label className="grid gap-1 min-w-0 font-semibold text-[#14532d]">Full Name<input name="name" required className={inp} placeholder="e.g. Muhammad Ahmed"/></label>
+  <label className="grid gap-1 min-w-0 font-semibold text-[#14532d]">Mobile / WhatsApp Number<input name="phone" required pattern="[0-9+ -]{10,15}" className={inp} placeholder="03XX-XXXXXXX"/></label>
+  <label className="grid gap-1 min-w-0 font-semibold text-[#14532d]">Complete Address<textarea name="address" required rows={2} className={inp} placeholder="House, street, area, nearest landmark"/></label>
+  <label className="grid gap-1 min-w-0 font-semibold text-[#14532d]">City<input name="city" required className={inp} placeholder="e.g. Lahore"/></label>
+  <label className="grid gap-1 min-w-0 font-semibold text-[#14532d]">Note (optional)<input name="note" className={inp} placeholder="Anything special?"/></label>
+  <div className="border-t border-[#f0e2c8] pt-4">{items.map((i,idx)=><p key={idx} className="flex justify-between gap-3 text-sm py-0.5"><span className="min-w-0">{i.name} ({i.variantLabel}) × {i.qty}</span><span>{rs(i.price*i.qty)}</span></p>)}
   <p className="flex justify-between text-sm py-0.5"><span>Subtotal</span><span>{rs(total)}</span></p>
   <PromoField subtotal={total} onDiscount={(d,c)=>{setDiscount(d);setPromoCode(c);}}/>
   {discount>0&&<p className="flex justify-between text-sm py-0.5 mt-3 text-green-800"><span>Promo discount ({promoCode})</span><span>− {rs(discount)}</span></p>}
