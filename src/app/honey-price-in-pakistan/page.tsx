@@ -18,7 +18,7 @@ export default function PricePage() {
     ["Khalis shahad kaisay pehchanein?", "Asli shahad garha hota hai aur khushboo phoolon jaisi hoti hai, lekin ghar ke test purity sabit nahi karte. Sab se bara saboot bharosa hai — is liye hum pehle check, phir pay aur money-back guarantee dete hain."],
     ["Delivery charges kitne hain?", "Delivery bilkul free hai, poore Pakistan mein, koi minimum order nahi. Payment Cash on Delivery hai — paisay parcel milne par dein."],
     ["Shahad jam jaye to kya ye nakli hai?", "Nahi. Khalis shahad thanday mausam mein jam (crystallise) sakta hai, ye qudrati hai. Band jar garam pani mein rakhein, dobara patla ho jaye ga. Note: shahad 1 saal se kam umar bachon ko na dein."],
-    ["Order kaisay karein?", "Website par cart se order karein ya WhatsApp 0315-6029187 par message bhejein. Wholesale rates ke liye bhi isi number par rabta karein."],
+    ["Order kaisay karein?", "Website par cart se order karein ya WhatsApp 0317-4262273 par message bhejein. Wholesale rates ke liye bhi isi number par rabta karein."],
   ];
   const schema = {
     "@context": "https://schema.org", "@type": "FAQPage",

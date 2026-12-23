@@ -144,7 +144,7 @@ export function Footer() {
             <p className="mt-2 text-sm text-[#c9bd8f]">Pure, natural aur premium. Khalis shahad, desi ghee, panjeeri, makhan aur shilajit — Paradise City, Jhang se poore Pakistan tak.</p>
             <p className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
               <a href={SITE.instagram} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">Instagram</a>
-              <a href={SITE.tiktok} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">TikTok</a>
+              <a href={SITE.facebook} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">Facebook</a>
               <a href={waLink("Assalam o Alaikum! Mujhe order karna hai.")} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">WhatsApp</a>
             </p>
           </div>

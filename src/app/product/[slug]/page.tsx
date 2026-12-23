@@ -31,11 +31,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const faqs: [string, string][] = [
     [`${p.name} ki price kya hai?`, `${p.name}: ${priceLine}. Har size par free delivery aur Cash on Delivery shamil hai — koi hidden charges nahi.`],
     ["Delivery aur payment kaisay hogi?", "Delivery poore Pakistan mein bilkul free hai. Payment Cash on Delivery hai: pehle parcel check karein, phir paisay dein."],
-    ["Agar pasand na aaye to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0315-6029187 par rabta karein."],
+    ["Agar pasand na aaye to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0317-4262273 par rabta karein."],
     ...(p.category === "Honey"
       ? [["Shahad jam jaye (crystallise ho) to kya ye nakli hai?", "Nahi. Khalis shahad thanday mausam mein jam sakta hai, ye qudrati hai. Band jar ko garam (ubaltay nahi) pani mein rakhein, shahad dobara patla ho jaye ga. Note: shahad 1 saal se kam umar bachon ko na dein."] as [string, string]]
       : []),
-    ["Wholesale mein milega?", "Ji haan, wholesale + retail dono available hain. Wholesale rates ke liye WhatsApp 0315-6029187 par message karein."],
+    ["Wholesale mein milega?", "Ji haan, wholesale + retail dono available hain. Wholesale rates ke liye WhatsApp 0317-4262273 par message karein."],
   ];
   const schema = {
     "@context": "https://schema.org",
@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <p className="text-[#2d5a3d] mt-3 leading-relaxed">{p.description}</p>
           <p className="text-[#2d5a3d] mt-3 leading-relaxed">
             PashaFood.pk, Paradise City, Jhang se. Har jar par money-back guarantee, har order par free delivery aur Cash on Delivery.
-            Sawal ho to WhatsApp karein: <b>0315-6029187</b>.
+            Sawal ho to WhatsApp karein: <b>0317-4262273</b>.
           </p>
           <div className="mt-6">
             <FaqList faqs={[

@@ -70,8 +70,9 @@ blog:[
 {id:1,title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
 {id:2,title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
 {id:3,title:"Panjeeri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
-settings:{whatsapp:"0315-6029187",googleReviews:"",deliveryCharge:0,cod:true}});
+settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");

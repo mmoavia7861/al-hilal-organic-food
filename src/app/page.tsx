@@ -18,9 +18,9 @@ const CATEGORIES = [
 const FAQS: [string, string][] = [
   ["Kya delivery waqai free hai?", "Ji haan — poore Pakistan mein har order par delivery bilkul free hai, koi minimum order nahi. Jo price website par hai, wahi aap dein ge."],
   ["Payment kaisay hogi?", "Cash on Delivery (COD) — paisay tab dein jab parcel aap ke haath mein aa jaye. Pehle order check karein, phir pay karein."],
-  ["Agar purity par shak ho to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0315-6029187 par rabta karein, hum paisay wapas kar dein ge."],
+  ["Agar purity par shak ho to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0317-4262273 par rabta karein, hum paisay wapas kar dein ge."],
   ["Pure Honey ki price kya hai?", "PashaFood Pure Honey 500g Rs 2,000 aur 1 kg Rs 4,000 hai, free delivery ke saath."],
-  ["Wholesale order kaisay karein?", "Dukanon ke liye wholesale rates available hain. WhatsApp 0315-6029187 par message karein, hum rates bhej dein ge."],
+  ["Wholesale order kaisay karein?", "Dukanon ke liye wholesale rates available hain. WhatsApp 0317-4262273 par message karein, hum rates bhej dein ge."],
   ["Order track kaisay karun?", "Order ke baad aap ko order number milta hai. Website ke Track Order page par order number aur apna phone number likh kar status dekh sakte hain."],
 ];
 

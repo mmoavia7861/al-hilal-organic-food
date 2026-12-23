@@ -9,8 +9,8 @@ export default function SettingsClient({initial}:{initial:any}){const [msg,setMs
  const inp="w-full border border-[#c9bd8f] rounded-2xl px-4 py-3 bg-white";
  return <form onSubmit={submit} className="bg-white border border-[#ddd6b8] rounded-3xl p-6 grid gap-4 max-w-2xl">
  <label className="grid gap-1 font-semibold text-[#14532d]">WhatsApp Number (international, digits only)
-  <input name="whatsappNumber" defaultValue={initial.whatsappNumber} className={inp} placeholder="923156029187"/>
-  <span className="text-sm font-normal text-[#52796f]">Used by the WhatsApp support widget. Default: 923156029187.</span></label>
+  <input name="whatsappNumber" defaultValue={initial.whatsappNumber} className={inp} placeholder="923174262273"/>
+  <span className="text-sm font-normal text-[#52796f]">Used by the WhatsApp support widget. Default: 923174262273.</span></label>
  <label className="grid gap-1 font-semibold text-[#14532d]">Google Reviews Link
   <input name="googleReviewsUrl" type="url" placeholder="https://g.page/r/... or your Google profile link" defaultValue={initial.googleReviewsUrl} className={inp}/>
   <span className="text-sm font-normal text-[#52796f]">Until you add it, the Google Reviews button opens a Google search for PashaFood.pk Jhang.</span></label>

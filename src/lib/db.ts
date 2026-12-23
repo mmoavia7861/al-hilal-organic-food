@@ -121,8 +121,8 @@ export const deleteReview=(id:number)=>db.prepare("DELETE FROM Review WHERE id=?
 export type StoreSettings={whatsappNumber:string;googleReviewsUrl:string;deliveryCharge:number;codEnabled:boolean;freeDeliveryThreshold:number;announcement:string;deliveryNote:string};
 export function getStoreSettings():StoreSettings{
  const num=(k:string,d:number)=>{const v=Number(getSetting(k,String(d)));return Number.isFinite(v)&&v>=0?v:d;};
- const wa=getSetting("whatsappNumber","923156029187").replace(/[^0-9]/g,"");
- return {whatsappNumber:wa||"923156029187",googleReviewsUrl:getSetting("googleReviewsUrl",""),
+ const wa=getSetting("whatsappNumber","923174262273").replace(/[^0-9]/g,"");
+ return {whatsappNumber:wa||"923174262273",googleReviewsUrl:getSetting("googleReviewsUrl",""),
   deliveryCharge:num("deliveryCharge",0),codEnabled:getSetting("codEnabled","1")!=="0",
   freeDeliveryThreshold:num("freeDeliveryThreshold",0),
   announcement:getSetting("announcement","Free Delivery All Pakistan · Cash on Delivery"),
