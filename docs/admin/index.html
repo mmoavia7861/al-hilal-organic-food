@@ -9,7 +9,8 @@ body.dark{--cream:#0e1a12;--card:#16241a;--ink:#f0ead6;--mut:#a9b8ab;--line:#2a3
 a{color:var(--green2)}button{cursor:pointer;font:inherit}
 .btn{background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
 .btn.gold{background:var(--gold);color:#231a00}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.sm{padding:5px 10px;font-size:13px}.btn.danger{background:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}.btn.big{padding:14px 26px;font-size:17px;border-radius:12px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}.btn.danger{background:var(--bad)}
 input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
 label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
 .layout{display:flex;min-height:100vh}
@@ -53,7 +54,7 @@ form.card{margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0
 <div><button class="btn ghost sm" id="themeBtn">🌙 Night</button>
 <button class="btn ghost sm" id="lockBtn">Lock</button></div></div>
 <div class="note">ℹ️ <b>Preview admin:</b> data is browser mein save hota hai (localStorage). Asal hosting/domain lagne par ye panel server se connect hoga, phir changes seedha website par nazar aayenge.</div>
-<div id="view"></div>
+<div id="view"></div><div id="toast" hidden></div>
 </main></div>
 
 <script>
@@ -67,13 +68,14 @@ const seed=()=>({products:[
 {id:6,name:"Shilajit (Salajeet)",urduName:"شلاجیت",category:"Shilajit",image:"../images/shilajit.jpg",variants:[{label:"20g",price:2000}],stock:100,active:true}],
 orders:[],people:[],promos:[],reviews:[],
 blog:[
-{id:1,title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
-{id:2,title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
-{id:3,title:"Panjeeri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
+{id:1,slug:"khalis-shahad-ke-fayde",title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
+{id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
+{id:3,slug:"panjeeri-sardiyon-mein",title:"Panjeeri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
 settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
 if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");
 const uid=()=>Date.now()+Math.floor(Math.random()*999);
@@ -155,15 +157,21 @@ if(section==="people"){
   h+=formCard(p.id?"Edit Customer":"Add Customer",field("Name","name",p.name,"text","required")+field("Phone","phone",p.phone)+field("City","city",p.city)+field("Address","address",p.address));}
 }
 if(section==="blog"){
- h=`<button class="btn gold" data-act="new">+ Write Blog</button>`+db.blog.map(b=>`
- <div class="row"><img src="${esc(b.image)}" alt=""><div class="grow"><b>${esc(b.title)}</b>
- <div class="mut">${esc(b.status)}${b.publishAt?" · Schedule: "+esc(b.publishAt):""} · ${esc(b.tags)}</div></div>
- <button class="btn ghost sm" data-act="edit" data-id="${b.id}">Edit</button>
- <button class="btn danger sm" data-act="del" data-id="${b.id}">Delete</button></div>`).join("");
- if(editing!==null){const b=editing.id?db.blog.find(x=>x.id===editing.id):{title:"",excerpt:"",body:"",image:"../images/logo.jpg",tags:"",status:"Draft",publishAt:""};
-  h+=formCard(b.id?"Edit Blog":"Write Blog",field("Title","title",b.title,"text","required")+field("Tags","tags",b.tags)+
-   field("Image path","image",b.image)+sel("Status","status",["Draft","Published"],b.status)+
-   field("Schedule date (daily blog)","publishAt",b.publishAt,"date")+area("Excerpt","excerpt",b.excerpt)+area("Body","body",b.body));}
+ h=`<button class="btn gold big" data-act="new">＋ Add New Blog</button>
+ <p class="mut" style="margin:10px 0 0">Naya blog likhne ke liye upar wala button dabayein. Har blog ke saamne <b>Edit</b> aur <b>Delete (Remove)</b> button hai.</p>`
+ +(db.blog.length?db.blog.map(b=>`
+ <div class="row"><img src="${esc(b.image)}" alt=""><div class="grow"><b>${esc(b.title)}</b> <span class="pill">${esc(b.status)}</span>
+ <div class="mut">${b.publishAt?"Schedule: "+esc(b.publishAt)+" · ":""}${esc(b.tags)}${b.slug?" · /blog/"+esc(b.slug):""}</div></div>
+ <button class="btn ghost" data-act="edit" data-id="${b.id}">✏️ Edit</button>
+ <button class="btn danger" data-act="del" data-id="${b.id}">🗑 Delete</button></div>`).join("")
+ :`<p class="mut" style="margin-top:14px">Abhi koi blog nahi. "Add New Blog" dabaa kar pehla blog likhein.</p>`);
+ if(editing!==null){const b=editing.id?db.blog.find(x=>x.id===editing.id):{title:"",slug:"",excerpt:"",body:"",image:"../images/pure-honey.jpg",tags:"",status:"Draft",publishAt:""};
+  h+=formCard(b.id?"✏️ Edit Blog":"✍️ Add New Blog",field("Title (blog ka naam)","title",b.title,"text","required")+
+   field("Slug (URL, khaali chhorein to title se ban jayega)","slug",b.slug||"")+
+   field("Tags (comma separated)","tags",b.tags)+field("Image path","image",b.image)+
+   sel("Status","status",["Draft","Published"],b.status)+
+   field("Schedule date (daily blog — is date par publish hoga)","publishAt",b.publishAt,"date")+
+   area("Excerpt (short summary)","excerpt",b.excerpt)+area("Body (poora blog likhein)","body",b.body));}
 }
 if(section==="promos"){
  h=`<button class="btn gold" data-act="new">+ Create Promo Code</button>`+(db.promos.length?db.promos.map(p=>`
@@ -200,7 +208,7 @@ if(section==="settings"){
  <button class="btn danger sm" data-act="reset">Reset Panel Data</button></div>`;
 }
 v.innerHTML=h;
-const f=$("#editForm");if(f)f.onsubmit=e=>{e.preventDefault();submitForm(fd(f))};
+const f=$("#editForm");if(f){f.onsubmit=e=>{e.preventDefault();submitForm(fd(f))};if(editing!==null)f.scrollIntoView({behavior:"smooth",block:"start"})}
 v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>x.id==s.dataset.status);o.status=s.value;save();render()});
 }
 function submitForm(d){
@@ -210,7 +218,9 @@ function submitForm(d){
  if(section==="orders"){db.orders.unshift({id:uid(),...d,total:+d.total||0,date:new Date().toISOString().slice(0,10)});
   if(d.phone&&!db.people.some(p=>p.phone===d.phone))db.people.push({id:uid(),name:d.customer,phone:d.phone,city:d.city,address:d.address,blocked:false});}
  if(section==="people"){if(editing.id)Object.assign(db.people.find(x=>x.id===editing.id),d);else db.people.push({id:uid(),blocked:false,...d});}
- if(section==="blog"){if(editing.id)Object.assign(db.blog.find(x=>x.id===editing.id),d);else db.blog.unshift({id:uid(),...d});}
+ if(section==="blog"){d.slug=(d.slug||d.title).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(editing.id)Object.assign(db.blog.find(x=>x.id===editing.id),d);else db.blog.unshift({id:uid(),...d});
+  toast("Blog save ho gaya ✓");}
  if(section==="promos"){const p={code:d.code.trim().toUpperCase(),type:d.type,value:+d.value||0,minOrder:+d.minOrder||0,expiry:d.expiry,active:d.active==="Active"};
   if(editing.id)Object.assign(db.promos.find(x=>x.id===editing.id),p);else db.promos.push({id:uid(),...p});}
  if(section==="reviews")db.reviews.unshift({id:uid(),...d,rating:+d.rating,status:"Pending"});
@@ -222,7 +232,8 @@ $("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const
  if(act==="new")editing={};
  if(act==="edit")editing={id};
  if(act==="cancel")editing=null;
- if(act==="del"&&confirm("Delete kar dein?")){const i=list.findIndex(x=>x.id===id);list.splice(i,1)}
+ if(act==="del"){const it=list.find(x=>x.id===id);const nm=it?(it.title||it.name||it.code||""):"";
+  if(confirm((section==="blog"?"Ye blog delete (remove) kar dein?\n\n":"Delete kar dein?\n\n")+nm)){const i=list.findIndex(x=>x.id===id);list.splice(i,1);if(section==="blog")toast("Blog delete ho gaya ✓")}}
  if(act==="block"){const p=db.people.find(x=>x.id===id);p.blocked=!p.blocked}
  if(act==="approve")db.reviews.find(x=>x.id===id).status="Approved";
  if(act==="reject")db.reviews.find(x=>x.id===id).status="Rejected";

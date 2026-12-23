@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>PashaFood.pk — Admin Panel</title>
+<link rel="icon" href="../images/logo.jpg">
+<style>
+:root{--green:#14532d;--green2:#1b6b3a;--gold:#c9a227;--cream:#faf6ec;--card:#fff;--ink:#1f2a22;--mut:#6b7a6e;--line:#e5dcc4;--bad:#b3261e}
+body.dark{--cream:#0e1a12;--card:#16241a;--ink:#f0ead6;--mut:#a9b8ab;--line:#2a3d2f;--green:#0c3a20;--green2:#2e8b57}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--cream);color:var(--ink)}
+a{color:var(--green2)}button{cursor:pointer;font:inherit}
+.btn{background:var(--green);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:600}
+.btn.gold{background:var(--gold);color:#231a00}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}.btn.big{padding:14px 26px;font-size:17px;border-radius:12px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;padding:12px 22px;border-radius:99px;font-weight:700;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.25)}.btn.danger{background:var(--bad)}
+input,select,textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+.layout{display:flex;min-height:100vh}
+.side{width:230px;background:var(--green);color:#f5efdc;padding:18px 14px;flex-shrink:0}
+.side img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold)}
+.side h1{font-size:19px;margin:10px 0 2px}.side p{margin:0 0 18px;color:#d8cfae;font-size:13px}
+.nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#f5efdc;padding:10px 12px;border-radius:8px;margin:2px 0}
+.nav button.on,.nav button:hover{background:rgba(201,162,39,.25)}
+.main{flex:1;padding:20px;max-width:1100px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{background:#fff7dd;color:#5c4a00;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin:14px 0;font-size:14px}
+body.dark .note{background:#2a2410;color:#f0df9e}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card b{font-size:26px;display:block}
+.row{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;flex-wrap:wrap}
+.row img{width:56px;height:70px;object-fit:contain;background:#fff;border-radius:8px}
+.row .grow{flex:1;min-width:180px}.mut{color:var(--mut);font-size:13px}
+.pill{display:inline-block;background:rgba(201,162,39,.2);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+form.card{margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.gate{position:fixed;inset:0;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
+.gate .card{max-width:380px;width:100%;text-align:center}
+.gate img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
+@media(max-width:760px){.layout{flex-direction:column}.side{width:100%}.nav{display:flex;flex-wrap:wrap}.nav button{width:auto}.cols{grid-template-columns:1fr}}
+</style></head><body>
+<div id="gate" class="gate" hidden><div class="card">
+<img src="../images/logo.jpg" alt="PashaFood logo"><h2>PashaFood.pk Admin</h2>
+<p class="mut" id="gateText"></p>
+<label style="text-align:left">Password</label><input id="gatePw" type="password" autocomplete="current-password">
+<p id="gateErr" style="color:var(--bad)"></p>
+<button class="btn gold" id="gateBtn" style="width:100%"></button>
+<p class="mut">Password bhool jayein to browser settings se is site ka data clear karein — panel reset ho jayega (data bhi saaf ho jayega).</p>
+</div></div>
+
+<div class="layout" id="app" hidden>
+<aside class="side"><img src="../images/logo.jpg" alt="PashaFood logo">
+<h1>PashaFood.pk</h1><p>Admin Panel</p><nav class="nav" id="nav"></nav>
+<p style="margin-top:18px"><a href="../" style="color:#f0df9e">← Website dekhein</a></p></aside>
+<main class="main">
+<div class="top"><h2 id="title" style="margin:0"></h2>
+<div><button class="btn ghost sm" id="themeBtn">🌙 Night</button>
+<button class="btn ghost sm" id="lockBtn">Lock</button></div></div>
+<div class="note">ℹ️ <b>Preview admin:</b> data is browser mein save hota hai (localStorage). Asal hosting/domain lagne par ye panel server se connect hoga, phir changes seedha website par nazar aayenge.</div>
+<div id="view"></div><div id="toast" hidden></div>
+</main></div>
+
+<script>
+const KEY="pashafood_admin_v1", PW="pashafood_admin_pw";
+const seed=()=>({products:[
+{id:1,name:"Pure Honey",urduName:"خالص شہد",category:"Honey",image:"../images/pure-honey.jpg",variants:[{label:"500g",price:2000},{label:"1 kg",price:4000}],stock:100,active:true},
+{id:2,name:"Desi Ghee",urduName:"خالص دیسی گھی",category:"Desi Ghee",image:"../images/desi-ghee.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
+{id:3,name:"Premium Honey Nuts",urduName:"شہد میں خشک میوہ جات",category:"Honey",image:"../images/premium-honey-nuts.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
+{id:4,name:"Panjeeri",urduName:"پنجیری",category:"Panjeeri",image:"../images/panjeeri.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
+{id:5,name:"White Makhan Butter",urduName:"سفید مکھن",category:"Desi Ghee",image:"../images/white-makhan-butter.jpg",variants:[{label:"500g",price:1500},{label:"1 kg",price:3000}],stock:100,active:true},
+{id:6,name:"Shilajit (Salajeet)",urduName:"شلاجیت",category:"Shilajit",image:"../images/shilajit.jpg",variants:[{label:"20g",price:2000}],stock:100,active:true}],
+orders:[],people:[],promos:[],reviews:[],
+blog:[
+{id:1,slug:"khalis-shahad-ke-fayde",title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
+{id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
+{id:3,slug:"panjeeri-sardiyon-mein",title:"Panjeeri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
+settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
+const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
+let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
+const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");
+const uid=()=>Date.now()+Math.floor(Math.random()*999);
+let section="dashboard", editing=null;
+const SECTIONS=[["dashboard","📊 Dashboard"],["products","🛍️ Products"],["orders","🧾 Orders"],["people","👥 People"],["blog","✍️ Blog"],["promos","🏷️ Promo Codes"],["reviews","⭐ Reviews"],["settings","⚙️ Settings"]];
+$("#nav").innerHTML=SECTIONS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
+$("#nav").onclick=e=>{const b=e.target.closest("[data-s]");if(b){section=b.dataset.s;editing=null;render()}};
+// theme
+const setTheme=d=>{document.body.classList.toggle("dark",d);localStorage.setItem("pf_theme",d?"dark":"light");$("#themeBtn").textContent=d?"☀️ Day":"🌙 Night"};
+setTheme(localStorage.getItem("pf_theme")==="dark"||(!localStorage.getItem("pf_theme")&&matchMedia("(prefers-color-scheme: dark)").matches));
+$("#themeBtn").onclick=()=>setTheme(!document.body.classList.contains("dark"));
+$("#lockBtn").onclick=()=>{sessionStorage.removeItem("pf_unlocked");location.reload()};
+// password gate
+async function hash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return"f"+h}}
+function gate(){const has=!!localStorage.getItem(PW);
+$("#gateText").textContent=has?"Password likh kar panel kholein.":"Pehli dafa: apna admin password set karein (kam se kam 6 haroof).";
+$("#gateBtn").textContent=has?"Login":"Password Set Karein";$("#gate").hidden=false;$("#app").hidden=true;
+const go=async()=>{const pw=$("#gatePw").value;
+ if(!has){if(pw.length<6){$("#gateErr").textContent="Password kam se kam 6 haroof ka ho.";return}
+  localStorage.setItem(PW,await hash(pw));}
+ else if(await hash(pw)!==localStorage.getItem(PW)){$("#gateErr").textContent="Ghalat password.";return}
+ sessionStorage.setItem("pf_unlocked","1");$("#gate").hidden=true;$("#app").hidden=false;render()};
+$("#gateBtn").onclick=go;$("#gatePw").onkeydown=e=>{if(e.key==="Enter")go()}}
+if(sessionStorage.getItem("pf_unlocked")){$("#app").hidden=false}else gate();
+
+function field(label,name,val="",type="text",extra=""){return `<div><label>${label}</label><input name="${name}" type="${type}" value="${esc(val)}" ${extra}></div>`}
+function area(label,name,val=""){return `<div style="grid-column:1/-1"><label>${label}</label><textarea name="${name}" rows="4">${esc(val)}</textarea></div>`}
+function sel(label,name,opts,val){return `<div><label>${label}</label><select name="${name}">${opts.map(o=>`<option ${o===val?"selected":""}>${o}</option>`).join("")}</select></div>`}
+function formCard(title,inner){return `<form class="card" id="editForm"><h3 style="margin-top:0">${title}</h3><div class="cols">${inner}</div>
+<div style="margin-top:14px;display:flex;gap:8px"><button class="btn gold">Save</button><button type="button" class="btn ghost" data-act="cancel">Cancel</button></div></form>`}
+const fd=f=>Object.fromEntries(new FormData(f).entries());
+
+function render(){
+document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.s===section));
+$("#title").textContent=SECTIONS.find(s=>s[0]===section)[1].slice(2);
+const v=$("#view");let h="";
+if(section==="dashboard"){
+ const sales=db.orders.filter(o=>o.status!=="Cancelled").reduce((a,o)=>a+ +o.total,0);
+ const cards=[["Products",db.products.length],["Orders",db.orders.length],["Pending Orders",db.orders.filter(o=>o.status==="Pending").length],
+ ["Total Sales",rs(sales)],["Customers",db.people.length],["Blog Posts",db.blog.length],["Promo Codes",db.promos.length],
+ ["Pending Reviews",db.reviews.filter(r=>r.status==="Pending").length]];
+ h=`<div class="grid">${cards.map(([l,n])=>`<div class="card"><span class="mut">${l}</span><b>${n}</b></div>`).join("")}</div>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Quick start</h3><p class="mut">Products mein price/stock badlein, Orders mein WhatsApp order likhein, Blog mein roz ka blog schedule karein, Promo Codes mein discount code banayein. Sab kuch isi browser mein save hota hai.</p></div>`;
+}
+if(section==="products"){
+ h=`<button class="btn gold" data-act="new">+ Add Product</button>`+db.products.map(p=>`
+ <div class="row"><img src="${esc(p.image)}" alt=""><div class="grow"><b>${esc(p.name)}</b> <span class="mut">${esc(p.urduName)}</span>
+ <div class="mut">${p.variants.map(x=>x.label+" "+rs(x.price)).join(" · ")} · Stock ${p.stock} · ${p.active?"Active":"Hidden"}</div></div>
+ <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
+ <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join("");
+ if(editing!==null){const p=editing.id?db.products.find(x=>x.id===editing.id):{name:"",urduName:"",category:"",image:"../images/logo.jpg",variants:[{label:"500g",price:""}],stock:100,active:true};
+  h+=formCard(p.id?"Edit Product":"Add Product",
+   field("Name","name",p.name,"text","required")+field("Urdu Name","urduName",p.urduName)+
+   field("Category","category",p.category)+field("Image path","image",p.image)+
+   field("Size 1 label","l1",p.variants[0]?.label||"")+field("Size 1 price (Rs)","p1",p.variants[0]?.price||"","number")+
+   field("Size 2 label (optional)","l2",p.variants[1]?.label||"")+field("Size 2 price (Rs)","p2",p.variants[1]?.price||"","number")+
+   field("Stock","stock",p.stock,"number")+sel("Status","active",["Active","Hidden"],p.active?"Active":"Hidden"));}
+}
+if(section==="orders"){
+ h=`<button class="btn gold" data-act="new">+ Add Manual Order</button>`+(db.orders.length?db.orders.map(o=>`
+ <div class="row"><div class="grow"><b>${esc(o.customer)}</b> <span class="pill">${esc(o.status)}</span>
+ <div class="mut">${esc(o.phone)} · ${esc(o.city)} · ${esc(o.items)} · <b>${rs(o.total)}</b> · ${esc(o.date)}</div></div>
+ <select data-status="${o.id}" style="width:auto">${["Pending","Confirmed","Dispatched","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+ <a class="btn ghost sm" target="_blank" href="https://wa.me/${esc(String(o.phone).replace(/\D/g,"").replace(/^0/,"92"))}">WhatsApp</a>
+ <button class="btn danger sm" data-act="del" data-id="${o.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi order nahi. WhatsApp par aaya order yahan likh lein.</p>`);
+ if(editing!==null)h+=formCard("Add Order",
+  field("Customer name","customer","","text","required")+field("Phone","phone","","text","required")+
+  field("City","city")+field("Address","address")+field("Items (e.g. Pure Honey 500g x1)","items")+
+  field("Total (Rs)","total","","number","required")+sel("Status","status",["Pending","Confirmed","Dispatched","Delivered","Cancelled"],"Pending"));
+}
+if(section==="people"){
+ h=`<button class="btn gold" data-act="new">+ Add Customer</button>`+(db.people.length?db.people.map(p=>`
+ <div class="row"><div class="grow"><b>${esc(p.name)}</b> ${p.blocked?'<span class="pill">Blocked</span>':""}
+ <div class="mut">${esc(p.phone)} · ${esc(p.city)} · ${esc(p.address)}</div></div>
+ <button class="btn ghost sm" data-act="block" data-id="${p.id}">${p.blocked?"Unblock":"Block"}</button>
+ <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
+ <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi customer nahi.</p>`);
+ if(editing!==null){const p=editing.id?db.people.find(x=>x.id===editing.id):{name:"",phone:"",city:"",address:""};
+  h+=formCard(p.id?"Edit Customer":"Add Customer",field("Name","name",p.name,"text","required")+field("Phone","phone",p.phone)+field("City","city",p.city)+field("Address","address",p.address));}
+}
+if(section==="blog"){
+ h=`<button class="btn gold big" data-act="new">＋ Add New Blog</button>
+ <p class="mut" style="margin:10px 0 0">Naya blog likhne ke liye upar wala button dabayein. Har blog ke saamne <b>Edit</b> aur <b>Delete (Remove)</b> button hai.</p>`
+ +(db.blog.length?db.blog.map(b=>`
+ <div class="row"><img src="${esc(b.image)}" alt=""><div class="grow"><b>${esc(b.title)}</b> <span class="pill">${esc(b.status)}</span>
+ <div class="mut">${b.publishAt?"Schedule: "+esc(b.publishAt)+" · ":""}${esc(b.tags)}${b.slug?" · /blog/"+esc(b.slug):""}</div></div>
+ <button class="btn ghost" data-act="edit" data-id="${b.id}">✏️ Edit</button>
+ <button class="btn danger" data-act="del" data-id="${b.id}">🗑 Delete</button></div>`).join("")
+ :`<p class="mut" style="margin-top:14px">Abhi koi blog nahi. "Add New Blog" dabaa kar pehla blog likhein.</p>`);
+ if(editing!==null){const b=editing.id?db.blog.find(x=>x.id===editing.id):{title:"",slug:"",excerpt:"",body:"",image:"../images/pure-honey.jpg",tags:"",status:"Draft",publishAt:""};
+  h+=formCard(b.id?"✏️ Edit Blog":"✍️ Add New Blog",field("Title (blog ka naam)","title",b.title,"text","required")+
+   field("Slug (URL, khaali chhorein to title se ban jayega)","slug",b.slug||"")+
+   field("Tags (comma separated)","tags",b.tags)+field("Image path","image",b.image)+
+   sel("Status","status",["Draft","Published"],b.status)+
+   field("Schedule date (daily blog — is date par publish hoga)","publishAt",b.publishAt,"date")+
+   area("Excerpt (short summary)","excerpt",b.excerpt)+area("Body (poora blog likhein)","body",b.body));}
+}
+if(section==="promos"){
+ h=`<button class="btn gold" data-act="new">+ Create Promo Code</button>`+(db.promos.length?db.promos.map(p=>`
+ <div class="row"><div class="grow"><b>${esc(p.code)}</b> <span class="pill">${p.type==="percent"?p.value+"% off":rs(p.value)+" off"}</span>
+ <div class="mut">Min order ${rs(p.minOrder)}${p.expiry?" · Expiry "+esc(p.expiry):""} · ${p.active?"Active":"Off"}</div></div>
+ <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
+ <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi promo code nahi. Misal: WELCOME10, 10% off.</p>`);
+ if(editing!==null){const p=editing.id?db.promos.find(x=>x.id===editing.id):{code:"",type:"percent",value:"",minOrder:0,expiry:"",active:true};
+  h+=formCard(p.id?"Edit Promo Code":"Create Promo Code",field("Code","code",p.code,"text","required")+
+   sel("Type","type",["percent","fixed"],p.type)+field("Value (% ya Rs)","value",p.value,"number","required")+
+   field("Min order (Rs)","minOrder",p.minOrder,"number")+field("Expiry date","expiry",p.expiry,"date")+
+   sel("Status","active",["Active","Off"],p.active?"Active":"Off"));}
+}
+if(section==="reviews"){
+ h=`<button class="btn gold" data-act="new">+ Add Review</button>`+(db.reviews.length?db.reviews.map(r=>`
+ <div class="row"><div class="grow"><b>${esc(r.name)}</b> <span class="mut">${esc(r.city)} · ${esc(r.product)}</span> ${"★".repeat(r.rating)}
+ <span class="pill">${esc(r.status)}</span><div class="mut">${esc(r.text)}</div></div>
+ ${r.status!=="Approved"?`<button class="btn sm" data-act="approve" data-id="${r.id}">Approve</button>`:""}
+ ${r.status!=="Rejected"?`<button class="btn ghost sm" data-act="reject" data-id="${r.id}">Reject</button>`:""}
+ <button class="btn danger sm" data-act="del" data-id="${r.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi review nahi — koi fake review nahi lagaya gaya.</p>`);
+ if(editing!==null)h+=formCard("Add Review",field("Name","name","","text","required")+field("City","city")+
+  field("Product","product")+sel("Rating (stars)","rating",["5","4","3","2","1"],"5")+area("Review text","text"));
+}
+if(section==="settings"){
+ const s=db.settings;
+ h=`<form class="card" id="editForm"><h3 style="margin-top:0">Store Settings</h3><div class="cols">
+ ${field("WhatsApp number","whatsapp",s.whatsapp)}${field("Google Reviews link","googleReviews",s.googleReviews)}
+ ${field("Delivery charge (Rs, 0 = free)","deliveryCharge",s.deliveryCharge,"number")}
+ ${sel("Cash on Delivery","cod",["On","Off"],s.cod?"On":"Off")}</div>
+ <div style="margin-top:14px"><button class="btn gold">Save Settings</button></div></form>
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Data</h3>
+ <p class="mut">Panel ka data is browser mein hai. Backup ke liye export karein.</p>
+ <button class="btn ghost sm" data-act="export">Export Data (JSON)</button>
+ <button class="btn danger sm" data-act="reset">Reset Panel Data</button></div>`;
+}
+v.innerHTML=h;
+const f=$("#editForm");if(f){f.onsubmit=e=>{e.preventDefault();submitForm(fd(f))};if(editing!==null)f.scrollIntoView({behavior:"smooth",block:"start"})}
+v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>x.id==s.dataset.status);o.status=s.value;save();render()});
+}
+function submitForm(d){
+ if(section==="products"){const variants=[{label:d.l1,price:+d.p1||0}];if(d.l2)variants.push({label:d.l2,price:+d.p2||0});
+  const p={name:d.name,urduName:d.urduName,category:d.category,image:d.image,variants,stock:+d.stock||0,active:d.active==="Active"};
+  if(editing.id)Object.assign(db.products.find(x=>x.id===editing.id),p);else db.products.push({id:uid(),...p});}
+ if(section==="orders"){db.orders.unshift({id:uid(),...d,total:+d.total||0,date:new Date().toISOString().slice(0,10)});
+  if(d.phone&&!db.people.some(p=>p.phone===d.phone))db.people.push({id:uid(),name:d.customer,phone:d.phone,city:d.city,address:d.address,blocked:false});}
+ if(section==="people"){if(editing.id)Object.assign(db.people.find(x=>x.id===editing.id),d);else db.people.push({id:uid(),blocked:false,...d});}
+ if(section==="blog"){d.slug=(d.slug||d.title).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(editing.id)Object.assign(db.blog.find(x=>x.id===editing.id),d);else db.blog.unshift({id:uid(),...d});
+  toast("Blog save ho gaya ✓");}
+ if(section==="promos"){const p={code:d.code.trim().toUpperCase(),type:d.type,value:+d.value||0,minOrder:+d.minOrder||0,expiry:d.expiry,active:d.active==="Active"};
+  if(editing.id)Object.assign(db.promos.find(x=>x.id===editing.id),p);else db.promos.push({id:uid(),...p});}
+ if(section==="reviews")db.reviews.unshift({id:uid(),...d,rating:+d.rating,status:"Pending"});
+ if(section==="settings")db.settings={whatsapp:d.whatsapp,googleReviews:d.googleReviews,deliveryCharge:+d.deliveryCharge||0,cod:d.cod==="On"};
+ save();editing=null;render();
+}
+$("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=+b.dataset.id,act=b.dataset.act;
+ const list={products:db.products,orders:db.orders,people:db.people,blog:db.blog,promos:db.promos,reviews:db.reviews}[section];
+ if(act==="new")editing={};
+ if(act==="edit")editing={id};
+ if(act==="cancel")editing=null;
+ if(act==="del"){const it=list.find(x=>x.id===id);const nm=it?(it.title||it.name||it.code||""):"";
+  if(confirm((section==="blog"?"Ye blog delete (remove) kar dein?\n\n":"Delete kar dein?\n\n")+nm)){const i=list.findIndex(x=>x.id===id);list.splice(i,1);if(section==="blog")toast("Blog delete ho gaya ✓")}}
+ if(act==="block"){const p=db.people.find(x=>x.id===id);p.blocked=!p.blocked}
+ if(act==="approve")db.reviews.find(x=>x.id===id).status="Approved";
+ if(act==="reject")db.reviews.find(x=>x.id===id).status="Rejected";
+ if(act==="export"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="pashafood-admin-data.json";a.click()}
+ if(act==="reset"&&confirm("Saara panel data reset kar dein?")){db=seed()}
+ save();render()};
+if(sessionStorage.getItem("pf_unlocked"))render();
+</script></body></html>
