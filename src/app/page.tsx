@@ -12,7 +12,7 @@ const CATEGORIES = [
   { img: "/images/pure-honey.jpg", title: "Honey", urdu: "شہد", sub: "Small Bee + Big Bee + Nuts Honey", href: "/shop?cat=Honey" },
   { img: "/images/desi-ghee.jpg", title: "Desi Ghee", urdu: "دیسی گھی", sub: "Pure Desi Ghee + Fresh Butter", href: "/shop?cat=Desi%20Ghee" },
   { img: "/images/panjeeri.jpg", title: "Shahi Panjiri", urdu: "شاہی پنجیری", sub: "Shahi Panjiri + Alsi Balls", href: "/shop?cat=Panjiri" },
-  { img: "/images/shilajit.jpg", title: "Pure Shilajit", urdu: "شلاجیت", sub: "Rs 1,000 / Piece", href: "/shop?cat=Shilajit" },
+  { img: "/images/shilajit.jpg", title: "Pure Shilajit", urdu: "شلاجیت", sub: "10g · Rs 1,000", href: "/shop?cat=Shilajit" },
 ];
 
 const FAQS: [string, string][] = [
