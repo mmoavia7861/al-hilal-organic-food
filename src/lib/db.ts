@@ -94,6 +94,10 @@ export function createOrder(o:{customerName:string;phone:string;address:string;c
   for(const l of lines) ins.run(id,l.productName,l.variantLabel,l.unitPrice,l.qty);
   for(const [pid,qty] of stockUse) db.prepare("UPDATE Product SET stock=MAX(0,stock-?) WHERE id=?").run(qty,pid);
   if(promoCode) db.prepare("UPDATE PromoCode SET usedCount=usedCount+1 WHERE code=?").run(promoCode);
+  // Auto-add / refresh the customer in People.
+  const existing=getCustomers().find(c=>normalizePhone(c.phone)===normalizePhone(o.phone));
+  if(existing) db.prepare("UPDATE Customer SET name=?,city=?,address=? WHERE id=?").run(o.customerName,o.city,o.address,existing.id);
+  else db.prepare("INSERT INTO Customer(name,phone,city,address) VALUES(?,?,?,?)").run(o.customerName,o.phone,o.city,o.address);
   db.exec("COMMIT");
  }catch(e){ db.exec("ROLLBACK"); throw e; }
  return {id,total,subtotal,discount,deliveryCharge,promoCode,lines};
@@ -103,6 +107,8 @@ const withItems=(r:any):Order=>({...r,items:db.prepare("SELECT productName,varia
 export const getOrders=():Order[]=> (db.prepare('SELECT * FROM "Order" ORDER BY createdAt DESC').all() as any[]).map(withItems);
 export const trackOrder=(id:string,phone:string):Order|null=>{const r=db.prepare('SELECT * FROM "Order" WHERE id=? AND phone=?').get(id.trim().toUpperCase(),phone.trim()) as any; return r?withItems(r):null;};
 export const setOrderStatus=(id:string,status:string)=>db.prepare('UPDATE "Order" SET status=? WHERE id=?').run(status,id);
+export function deleteOrder(id:string){db.prepare("DELETE FROM OrderItem WHERE orderId=?").run(id);
+ db.prepare('DELETE FROM "Order" WHERE id=?').run(id);}
 export const getSetting=(k:string,d="")=>{const r=db.prepare("SELECT value FROM Setting WHERE key=?").get(k) as any; return r?r.value:d;};
 export const setSetting=(k:string,v:string)=>db.prepare("INSERT INTO Setting(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value").run(k,v);
 export const adminExists=()=> ((db.prepare("SELECT COUNT(*) c FROM Admin").get() as any).c>0);

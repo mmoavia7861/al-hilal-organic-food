@@ -34,7 +34,8 @@ form.card{margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0
 .gate{position:fixed;inset:0;background:var(--cream);display:flex;align-items:center;justify-content:center;padding:20px;z-index:9}
 .gate .card{max-width:380px;width:100%;text-align:center}
 .gate img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-@media(max-width:760px){.layout{flex-direction:column}.side{width:100%;padding:12px 14px 10px;position:sticky;top:0;z-index:5}.side img{width:38px;height:38px;float:left;margin-right:10px}.side h1{font-size:17px;margin:2px 0 0}.side p{margin:0 0 8px;font-size:12px}.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:4px;clear:both;-webkit-overflow-scrolling:touch}.nav button{width:auto;white-space:nowrap;padding:8px 11px;font-size:14px;flex-shrink:0}.side>p:last-child{display:none}.main{padding:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.row .grow{min-width:0}input,select,textarea{font-size:16px}.btn.sm{padding:8px 12px}}
+.odetail b{font-size:inherit;display:inline}.orow .grow{min-width:220px}
+@media(max-width:760px){.orow .grow{flex-basis:100%}.layout{flex-direction:column}.side{width:100%;padding:12px 14px 10px;position:sticky;top:0;z-index:5}.side img{width:38px;height:38px;float:left;margin-right:10px}.side h1{font-size:17px;margin:2px 0 0}.side p{margin:0 0 8px;font-size:12px}.nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:4px;padding-bottom:4px;clear:both;-webkit-overflow-scrolling:touch}.nav button{width:auto;white-space:nowrap;padding:8px 11px;font-size:14px;flex-shrink:0}.side>p:last-child{display:none}.main{padding:14px}.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.row .grow{min-width:0}input,select,textarea{font-size:16px}.btn.sm{padding:8px 12px}}
 </style></head><body>
 <div id="gate" class="gate" hidden><div class="card">
 <img src="../images/logo.jpg" alt="PashaFood logo"><h2>PashaFood.pk Admin</h2>
@@ -84,6 +85,10 @@ hero:{interval:4,slides:[
 {src:"../images/hero-shilajit.jpg",alt:"Pure Shilajit jars",name:"Pure Shilajit",price:1000,unit:"10g",href:"/product/shilajit"},
 {src:"../images/hero-honeycomb-bucket.jpg",alt:"Honeycombs fresh from the hive",name:"Big Bee Honey",price:1300,unit:"500g",href:"/product/big-bee-honey"}]}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+// Checkout may create the store first (orders/people only) — fill defaults.
+{const d0=seed();for(const k of Object.keys(d0))if(db[k]===undefined)db[k]=d0[k];
+ for(const k of["products","orders","people","blog","promos","reviews"])if(!Array.isArray(db[k]))db[k]=d0[k];
+ if(!db.settings)db.settings=d0.settings}
 if(db.seedVer!==SEED_VER){db.products=seed().products;db.seedVer=SEED_VER;localStorage.setItem(KEY,JSON.stringify(db))}
 if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
 if(!db.hero||!Array.isArray(db.hero.slides)){db.hero=seed().hero;localStorage.setItem(KEY,JSON.stringify(db))}
@@ -96,7 +101,24 @@ let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");
 const uid=()=>Date.now()+Math.floor(Math.random()*999);
-let section="dashboard", editing=null;
+let section="dashboard", editing=null, openOrder=null;
+function orderDetail(o){
+ const items=Array.isArray(o.itemsList)&&o.itemsList.length
+  ?o.itemsList.map(i=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${esc(i.name)} (${esc(i.variantLabel)}) × ${esc(i.qty)}</span><span>${rs(i.price*i.qty)}</span></div>`).join("")
+  :`<div>${esc(o.items)}</div>`;
+ const line=(l,v)=>`<div style="display:flex;justify-content:space-between;gap:12px"><span>${l}</span><span>${v}</span></div>`;
+ return `<div class="card odetail" style="margin:0 0 12px">
+ <h3 style="margin-top:0">Order ${esc(o.id)} <span class="pill">${esc(o.status)}</span></h3>
+ <p class="mut" style="margin:4px 0"><b>${esc(o.customer||o.customerName)}</b> · ${esc(o.phone)}<br>
+ ${esc(o.address)}, ${esc(o.city)}${o.note?"<br>Note: "+esc(o.note):""}<br>
+ ${esc(String(o.date||"").replace("T"," ").slice(0,19))}${o.source?" · "+esc(o.source):""}</p>
+ <div style="border-top:1px solid var(--line,#ddd);padding-top:8px">${items}
+ ${o.subtotal!==undefined?line("Subtotal",rs(o.subtotal)):""}
+ ${+o.discount>0?line("Promo discount"+(o.promoCode?" ("+esc(o.promoCode)+")":""),"− "+rs(o.discount)):""}
+ ${o.delivery!==undefined?line("Delivery",+o.delivery>0?rs(o.delivery):"FREE"):""}
+ ${line("Payment","<b>Cash on Delivery (COD)</b>")}
+ <div style="display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:1.05em;padding-top:6px"><span>Total to collect on delivery</span><span>${rs(o.total)}</span></div>
+ </div></div>`}
 const SECTIONS=[["dashboard","📊 Dashboard"],["products","🛍️ Products"],["orders","🧾 Orders"],["people","👥 People"],["blog","✍️ Blog"],["promos","🏷️ Promo Codes"],["reviews","⭐ Reviews"],["hero","🖼️ Hero Slider"],["settings","⚙️ Settings"]];
 $("#nav").innerHTML=SECTIONS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
 $("#nav").onclick=e=>{const b=e.target.closest("[data-s]");if(b){section=b.dataset.s;editing=null;render()}};
@@ -152,12 +174,16 @@ if(section==="products"){
    field("Stock","stock",p.stock,"number")+sel("Status","active",["Active","Hidden"],p.active?"Active":"Hidden"));}
 }
 if(section==="orders"){
- h=`<button class="btn gold" data-act="new">+ Add Manual Order</button>`+(db.orders.length?db.orders.map(o=>`
- <div class="row"><div class="grow"><b>${esc(o.customer)}</b> <span class="pill">${esc(o.status)}</span>
- <div class="mut">${esc(o.phone)} · ${esc(o.city)} · ${esc(o.items)} · <b>${rs(o.total)}</b> · ${esc(o.date)}</div></div>
- <select data-status="${o.id}" style="width:auto">${["Pending","Confirmed","Dispatched","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
- <a class="btn ghost sm" target="_blank" href="https://wa.me/${esc(String(o.phone).replace(/\D/g,"").replace(/^0/,"92"))}">WhatsApp</a>
- <button class="btn danger sm" data-act="del" data-id="${o.id}">Delete</button></div>`).join(""):`<p class="mut">No orders yet. Record orders received on WhatsApp here.</p>`);
+ h=`<button class="btn gold" data-act="new">+ Add Manual Order</button>
+ <p class="mut" style="margin:10px 0 0">Website checkout orders appear here automatically with full detail (same browser). Payment: <b>Cash on Delivery (COD)</b>.</p>`
+ +(db.orders.length?db.orders.map(o=>`
+ <div class="row orow"><div class="grow"><b>${esc(o.id)}</b> · <b>${esc(o.customer||o.customerName)}</b> <span class="pill">${esc(o.status)}</span> <span class="pill">COD</span>
+ <div class="mut">${esc(o.phone)} · ${esc(o.city)} · ${esc(o.items)} · <b>${rs(o.total)}</b> · ${esc(String(o.date||"").slice(0,16).replace("T"," "))}</div></div>
+ <button class="btn ghost sm" data-act="view" data-id="${esc(o.id)}">${String(openOrder)===String(o.id)?"Hide":"View"}</button>
+ <select data-status="${esc(o.id)}" style="width:auto">${["Pending","Confirmed","Dispatched","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
+ <a class="btn ghost sm" target="_blank" href="https://wa.me/${esc(String(o.phone).replace(/\D/g,"").replace(/^0/,"92"))}?text=${encodeURIComponent("Assalam o Alaikum "+(o.customer||o.customerName||"")+", aap ka PashaFood order "+o.id+" confirm hai. Total "+rs(o.total)+" COD.")}">WhatsApp</a>
+ <button class="btn danger sm" data-act="del" data-id="${esc(o.id)}">Delete</button></div>
+ ${String(openOrder)===String(o.id)?orderDetail(o):""}`).join(""):`<p class="mut">No orders yet. Website checkout orders will appear here automatically, or record a WhatsApp order with the button above.</p>`);
  if(editing!==null)h+=formCard("Add Order",
   field("Customer name","customer","","text","required")+field("Phone","phone","","text","required")+
   field("City","city")+field("Address","address")+field("Items (e.g. Small Bee Honey 500g x1)","items")+
@@ -166,7 +192,7 @@ if(section==="orders"){
 if(section==="people"){
  h=`<button class="btn gold" data-act="new">+ Add Customer</button>`+(db.people.length?db.people.map(p=>`
  <div class="row"><div class="grow"><b>${esc(p.name)}</b> ${p.blocked?'<span class="pill">Blocked</span>':""}
- <div class="mut">${esc(p.phone)} · ${esc(p.city)} · ${esc(p.address)}</div></div>
+ <div class="mut">${esc(p.phone)} · ${esc(p.city)} · ${esc(p.address)} · Orders: ${db.orders.filter(o=>String(o.phone).replace(/\D/g,"").replace(/^92/,"0")===String(p.phone).replace(/\D/g,"").replace(/^92/,"0")).length}</div></div>
  <button class="btn ghost sm" data-act="block" data-id="${p.id}">${p.blocked?"Unblock":"Block"}</button>
  <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
  <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">No customers yet.</p>`);
@@ -259,7 +285,7 @@ const hf=$("#heroFile");if(hf)hf.onchange=()=>{const f=hf.files[0];if(!f)return;
  db.hero.slides.push({src:c.toDataURL("image/jpeg",.8),alt:f.name.replace(/\.[^.]+$/,""),name:"",price:0,unit:"500g",href:"/shop"});
  try{save();toast("Hero picture added ✓")}catch(e){db.hero.slides.pop();alert("Browser storage is full — remove a picture first, or add by URL.")}
  render()};img.src=URL.createObjectURL(f)};
-v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>x.id==s.dataset.status);o.status=s.value;save();render()});
+v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>String(x.id)===String(s.dataset.status));if(o){o.status=s.value;save();toast("Order "+o.id+" → "+s.value+" ✓")}render()});
 v.querySelectorAll("[data-hero-field]").forEach(inp=>inp.onchange=()=>{const sl=db.hero.slides[+inp.dataset.id];if(!sl)return;
  const k=inp.dataset.heroField;sl[k]=k==="price"?(+inp.value||0):inp.value.trim();save();toast("Hero chip saved \u2713")});
 }
@@ -267,7 +293,7 @@ function submitForm(d){
  if(section==="products"){const variants=[{label:d.l1,price:+d.p1||0}];if(d.l2)variants.push({label:d.l2,price:+d.p2||0});
   const p={name:d.name,urduName:d.urduName,category:d.category,image:d.image,variants,stock:+d.stock||0,active:d.active==="Active"};
   if(editing.id)Object.assign(db.products.find(x=>x.id===editing.id),p);else db.products.push({id:uid(),...p});}
- if(section==="orders"){db.orders.unshift({id:uid(),...d,total:+d.total||0,date:new Date().toISOString().slice(0,10)});
+ if(section==="orders"){db.orders.unshift({id:"PF-"+Date.now().toString(36).toUpperCase().slice(-6),...d,customerName:d.customer,total:+d.total||0,payment:"Cash on Delivery (COD)",source:"Manual / WhatsApp",date:new Date().toISOString()});toast("Order saved ✓");
   if(d.phone&&!db.people.some(p=>p.phone===d.phone))db.people.push({id:uid(),name:d.customer,phone:d.phone,city:d.city,address:d.address,blocked:false});}
  if(section==="people"){if(editing.id)Object.assign(db.people.find(x=>x.id===editing.id),d);else db.people.push({id:uid(),blocked:false,...d});}
  if(section==="blog"){d.slug=(d.slug||d.title).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
@@ -279,13 +305,14 @@ function submitForm(d){
  if(section==="settings")db.settings={whatsapp:d.whatsapp,googleReviews:d.googleReviews,deliveryCharge:+d.deliveryCharge||0,cod:d.cod==="On"};
  save();editing=null;render();
 }
-$("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const id=+b.dataset.id,act=b.dataset.act;
+$("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const rawId=b.dataset.id,id=+rawId,act=b.dataset.act;
  const list={products:db.products,orders:db.orders,people:db.people,blog:db.blog,promos:db.promos,reviews:db.reviews}[section];
  if(act==="new")editing={};
  if(act==="edit")editing={id};
  if(act==="cancel")editing=null;
- if(act==="del"){const it=list.find(x=>x.id===id);const nm=it?(it.title||it.name||it.code||""):"";
-  if(confirm((section==="blog"?"Delete (remove) this blog?\n\n":"Delete this item?\n\n")+nm)){const i=list.findIndex(x=>x.id===id);list.splice(i,1);if(section==="blog")toast("Blog deleted ✓")}}
+ if(act==="view")openOrder=String(openOrder)===String(rawId)?null:rawId;
+ if(act==="del"){const it=list.find(x=>String(x.id)===String(rawId));const nm=it?(it.title||it.name||it.code||it.id||""):"";
+  if(confirm((section==="blog"?"Delete (remove) this blog?\n\n":section==="orders"?"Delete this order?\n\n":"Delete this item?\n\n")+nm)){const i=list.findIndex(x=>String(x.id)===String(rawId));if(i>=0)list.splice(i,1);if(section==="blog")toast("Blog deleted ✓");if(section==="orders")toast("Order deleted ✓")}}
  if(act==="block"){const p=db.people.find(x=>x.id===id);p.blocked=!p.blocked}
  if(act==="approve")db.reviews.find(x=>x.id===id).status="Approved";
  if(act==="reject")db.reviews.find(x=>x.id===id).status="Rejected";
