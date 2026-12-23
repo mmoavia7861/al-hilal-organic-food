@@ -4,6 +4,7 @@ import { getProducts, getApprovedReviews, getSetting, rs } from "@/lib/db";
 import { ProductCard, TrustBar, SectionHeading, FaqList } from "@/components/ui";
 import { SITE, waLink, GOOGLE_REVIEWS_FALLBACK } from "@/lib/site";
 import ReviewsSection from "@/components/reviews";
+import HeroSlider, { DEFAULT_HERO_SLIDES, DEFAULT_HERO_INTERVAL } from "@/components/hero-slider";
 import { ShieldCheck, PackageCheck, Store, Check } from "lucide-react";
 
 export const dynamic = "force-dynamic";
@@ -27,6 +28,8 @@ const FAQS: [string, string][] = [
 export default function Home() {
   const products = getProducts();
   const ghee = products.find((p) => p.slug === "desi-ghee");
+  let heroSlides = DEFAULT_HERO_SLIDES, heroInterval = DEFAULT_HERO_INTERVAL;
+  try { const h = JSON.parse(getSetting("heroSlider", "")); if (h?.slides?.length) heroSlides = h.slides; if (Number(h?.interval) > 0) heroInterval = Number(h.interval); } catch {}
   return (
     <div>
       {/* HERO — split layout like reference */}
@@ -79,9 +82,7 @@ export default function Home() {
                 <text fill="#ffe9bd" fontSize="12.5" fontWeight="700" letterSpacing="2.5"><textPath href="#ah-circ">PURE • NATURAL • PREMIUM • PASHAFOOD.PK •</textPath></text></svg>
               <span className="ah-rot-core">✦</span>
             </div>
-            <div className="ah-hero-img pf-imgbox relative aspect-[4/5] max-h-[620px] w-full rounded-[2rem] overflow-hidden shadow-xl border-4 border-white">
-              <Image src="/images/pure-honey.jpg" alt="PashaFood Small Bee Honey jar" fill priority sizes="(max-width:1024px) 100vw, 50vw" className="object-contain" />
-            </div>
+            <HeroSlider slides={heroSlides} interval={heroInterval} />
             <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
               <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Small Bee Honey (Export Quality)</p>
               <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">from 500g · Free Delivery</span></p>
