@@ -45,28 +45,28 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 pt-10 pb-12 lg:pt-16 lg:pb-16 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-flex items-center gap-2 bg-white border border-[#ddd6b8] rounded-full px-4 py-1.5 text-[13px] font-bold text-[#14532d]">
-              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#a87b12]" /> Lahore se — Wholesale + Retail
+              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#a87b12]" /> From Lahore — Wholesale + Retail
             </p>
-            <h1 aria-label="Khalis Shahad and Desi Ghee, Pure – Natural – Premium" className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#14532d] leading-[1.12] mt-5">
+            <h1 aria-label="Pure Honey and Desi Ghee, Pure – Natural – Premium" className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#14532d] leading-[1.12] mt-5">
               <span aria-hidden>
-                {["Khalis","Shahad","&","Desi","Ghee,"].map((w,i)=>(
+                {["Pure","Honey","&","Desi","Ghee,"].map((w,i)=>(
                   <span key={w+i} className="ah-word" style={{ "--d": `${0.1+i*0.11}s` } as any}>{w}{" "}</span>))}
                 <span className="text-[#a87b12]">{["Pure","–","Natural","–","Premium"].map((w,i)=>(
                   <span key={w+i} className="ah-word" style={{ "--d": `${0.68+i*0.11}s` } as any}>{w}{i<4?" ":""}</span>))}</span>
               </span>
             </h1>
-            <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-3" dir="rtl" lang="ur">خالص شہد اور خالص دیسی گھی</p>
+            <p style={{ "--d": ".3s" } as any} className="ah-hero-item text-2xl text-[#8a6d1d] mt-3">Pure Honey &amp; Pure Desi Ghee</p>
             <p style={{ "--d": ".42s" } as any} className="ah-hero-item text-lg text-[#2d5a3d] mt-3 leading-relaxed">
-              Khalis shahad, danedar desi ghee, shahi panjiri, alsi balls, fresh butter aur shilajit — seedha hamaray paas se aap ke ghar tak.
-              Free delivery aur Cash on Delivery poore Pakistan mein.
+              Pure honey, grainy desi ghee, shahi panjiri, alsi balls, fresh butter and shilajit — straight from us to your home.
+              Free delivery and Cash on Delivery across Pakistan.
             </p>
             <div style={{ "--d": "1.05s" } as any} className="ah-hero-item flex flex-wrap gap-3 mt-7">
-              <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold px-8 py-4 rounded-full shadow-md">Shop Karein</Link>
-              <Link href="/honey-price-in-pakistan" className="ah-btn bg-white border-2 border-[#14532d] text-[#14532d] font-bold px-8 py-4 rounded-full hover:bg-[#f7f3e2]">Price List Dekhein</Link>
+              <Link href="/shop" className="ah-btn ah-pulse-glow bg-[#a87b12] hover:bg-[#8a6508] text-white font-bold px-8 py-4 rounded-full shadow-md">Shop Now</Link>
+              <Link href="/honey-price-in-pakistan" className="ah-btn bg-white border-2 border-[#14532d] text-[#14532d] font-bold px-8 py-4 rounded-full hover:bg-[#f7f3e2]">View Price List</Link>
             </div>
             <div style={{ "--d": "1.2s" } as any} className="ah-hero-item flex flex-wrap gap-x-5 gap-y-2 mt-6 text-sm font-semibold text-[#1b4332]">
               <span className="ah-hero-chip items-center gap-1.5"><ShieldCheck size={17} className="text-[#a87b12]" /> Money-Back Guarantee</span>
-              <span className="ah-hero-chip items-center gap-1.5"><PackageCheck size={17} className="text-[#a87b12]" /> Pehle Check, Phir Pay</span>
+              <span className="ah-hero-chip items-center gap-1.5"><PackageCheck size={17} className="text-[#a87b12]" /> Check First, Then Pay</span>
               <span className="ah-hero-chip items-center gap-1.5"><Store size={17} className="text-[#a87b12]" /> Wholesale + Retail</span>
             </div>
           </div>
@@ -84,7 +84,7 @@ export default function Home() {
             </div>
             <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
               <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Small Bee Honey (Export Quality)</p>
-              <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">500g se shuru · Free Delivery</span></p>
+              <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">from 500g · Free Delivery</span></p>
             </div>
             <div className="ah-bob-2 absolute -top-4 right-4 sm:right-8 bg-[#14532d] text-[#ffe9bd] rounded-2xl shadow-lg px-4 py-2.5 text-sm font-bold">
               Cash on Delivery
