@@ -74,17 +74,26 @@ blog:[
 {id:1,slug:"khalis-shahad-ke-fayde",title:"Benefits of Pure Honey and Daily Use",excerpt:"How to use honey at breakfast, in warm water, and as a natural sweetener.",image:"../images/pure-honey.jpg",tags:"honey",status:"Published",publishAt:"",body:"Pure honey is a natural part of a daily diet. Note: do not give honey to babies under one year old."},
 {id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee in Daily Food — How Much and How",excerpt:"The taste of grainy desi ghee, with guidance on a sensible amount.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Real desi ghee is known by its aroma and grainy texture. Keep the amount sensible."},
 {id:3,slug:"panjeeri-sardiyon-mein",title:"Shahi Panjiri in Winter — For the Whole Family",excerpt:"Panjiri made with nuts, seeds, desi ghee and dates.",image:"../images/panjeeri.jpg",tags:"panjiri, winter",status:"Published",publishAt:"",body:"Panjiri is a winter favourite in every home. A few spoons a day are enough."}],
-settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
+settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true},
+hero:{interval:4,slides:[
+{src:"../images/pure-honey.jpg",alt:"PashaFood Small Bee Honey jar"},
+{src:"../images/hero-honey-jars.jpg",alt:"PashaFood honey jars, fresh stock"},
+{src:"../images/hero-honeycomb-red.jpg",alt:"Fresh honeycombs"},
+{src:"../images/hero-nuts-honey.jpg",alt:"Nuts Honey jar with almonds and walnuts"},
+{src:"../images/hero-desi-ghee.jpg",alt:"Pure Desi Ghee jar"},
+{src:"../images/hero-shilajit.jpg",alt:"Pure Shilajit jars"},
+{src:"../images/hero-honeycomb-bucket.jpg",alt:"Honeycombs fresh from the hive"}]}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
 if(db.seedVer!==SEED_VER){db.products=seed().products;db.seedVer=SEED_VER;localStorage.setItem(KEY,JSON.stringify(db))}
 if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
+if(!db.hero||!Array.isArray(db.hero.slides)){db.hero=seed().hero;localStorage.setItem(KEY,JSON.stringify(db))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"Rs "+Number(n||0).toLocaleString("en-PK");
 const uid=()=>Date.now()+Math.floor(Math.random()*999);
 let section="dashboard", editing=null;
-const SECTIONS=[["dashboard","📊 Dashboard"],["products","🛍️ Products"],["orders","🧾 Orders"],["people","👥 People"],["blog","✍️ Blog"],["promos","🏷️ Promo Codes"],["reviews","⭐ Reviews"],["settings","⚙️ Settings"]];
+const SECTIONS=[["dashboard","📊 Dashboard"],["products","🛍️ Products"],["orders","🧾 Orders"],["people","👥 People"],["blog","✍️ Blog"],["promos","🏷️ Promo Codes"],["reviews","⭐ Reviews"],["hero","🖼️ Hero Slider"],["settings","⚙️ Settings"]];
 $("#nav").innerHTML=SECTIONS.map(([k,l])=>`<button data-s="${k}">${l}</button>`).join("");
 $("#nav").onclick=e=>{const b=e.target.closest("[data-s]");if(b){section=b.dataset.s;editing=null;render()}};
 // theme
@@ -199,6 +208,27 @@ if(section==="reviews"){
  if(editing!==null)h+=formCard("Add Review",field("Name","name","","text","required")+field("City","city")+
   field("Product","product")+sel("Rating (stars)","rating",["5","4","3","2","1"],"5")+area("Review text","text"));
 }
+if(section==="hero"){
+ const hz=db.hero;
+ h=`<div class="card"><h3 style="margin-top:0">Hero Slider Pictures</h3>
+ <p class="mut">These pictures slide on the home page hero, one after another. Add, remove or reorder them here. In this preview they apply on this browser; on real hosting they will apply for every visitor.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">
+  <label class="btn gold" style="cursor:pointer">+ Add Picture (Upload)<input type="file" id="heroFile" accept="image/*" hidden></label>
+  <input id="heroUrl" placeholder="…or paste image URL" style="flex:1;min-width:180px">
+  <button class="btn ghost" data-act="hero-add-url">Add by URL</button></div>
+ <div style="display:flex;gap:8px;align-items:center;margin:10px 0">
+  <label style="margin:0">Slide every</label>
+  <input id="heroInterval" type="number" min="1" max="30" value="${hz.interval||4}" style="width:80px">
+  <span class="mut">seconds</span>
+  <button class="btn ghost sm" data-act="hero-interval">Save Time</button></div></div>`
+ +(hz.slides.length?hz.slides.map((sl,i)=>`
+ <div class="row"><img src="${esc(sl.src)}" alt="" style="width:64px;height:64px;object-fit:contain">
+ <div class="grow"><b>Picture ${i+1}</b><div class="mut">${esc(sl.alt||"")}</div></div>
+ <button class="btn ghost sm" data-act="hero-up" data-id="${i}" ${i===0?"disabled":""}>↑ Up</button>
+ <button class="btn ghost sm" data-act="hero-down" data-id="${i}" ${i===hz.slides.length-1?"disabled":""}>↓ Down</button>
+ <button class="btn danger sm" data-act="hero-del" data-id="${i}">Remove</button></div>`).join("")
+ :`<p class="mut">No hero pictures. Add at least one picture above.</p>`);
+}
 if(section==="settings"){
  const s=db.settings;
  h=`<form class="card" id="editForm"><h3 style="margin-top:0">Store Settings</h3><div class="cols">
@@ -213,6 +243,12 @@ if(section==="settings"){
 }
 v.innerHTML=h;
 const f=$("#editForm");if(f){f.onsubmit=e=>{e.preventDefault();submitForm(fd(f))};if(editing!==null)f.scrollIntoView({behavior:"smooth",block:"start"})}
+const hf=$("#heroFile");if(hf)hf.onchange=()=>{const f=hf.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const sc=Math.min(1,900/img.width);
+ c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+ db.hero.slides.push({src:c.toDataURL("image/jpeg",.8),alt:f.name.replace(/\.[^.]+$/,"")});
+ try{save();toast("Hero picture added ✓")}catch(e){db.hero.slides.pop();alert("Browser storage is full — remove a picture first, or add by URL.")}
+ render()};img.src=URL.createObjectURL(f)};
 v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>x.id==s.dataset.status);o.status=s.value;save();render()});
 }
 function submitForm(d){
@@ -241,6 +277,11 @@ $("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const
  if(act==="block"){const p=db.people.find(x=>x.id===id);p.blocked=!p.blocked}
  if(act==="approve")db.reviews.find(x=>x.id===id).status="Approved";
  if(act==="reject")db.reviews.find(x=>x.id===id).status="Rejected";
+ if(act==="hero-del"){if(confirm("Remove this hero picture?")){db.hero.slides.splice(id,1);toast("Hero picture removed ✓")}}
+ if(act==="hero-up"&&id>0){[db.hero.slides[id-1],db.hero.slides[id]]=[db.hero.slides[id],db.hero.slides[id-1]]}
+ if(act==="hero-down"&&id<db.hero.slides.length-1){[db.hero.slides[id+1],db.hero.slides[id]]=[db.hero.slides[id],db.hero.slides[id+1]]}
+ if(act==="hero-add-url"){const u=($("#heroUrl").value||"").trim();if(!u){alert("Paste an image URL first.");return}db.hero.slides.push({src:u,alt:"PashaFood"});toast("Hero picture added ✓")}
+ if(act==="hero-interval"){const n=Math.max(1,Math.min(30,+$("#heroInterval").value||4));db.hero.interval=n;toast("Slide time saved: "+n+" seconds ✓")}
  if(act==="export"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="pashafood-admin-data.json";a.click()}
  if(act==="reset"&&confirm("Reset all panel data?")){db=seed()}
  save();render()};
