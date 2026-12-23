@@ -73,15 +73,13 @@ export function saveLocalOrder(o: {
   return order;
 }
 
-export function findLocalOrder(id: string, phone: string): LocalOrder | null {
+export function findLocalOrder(id: string): LocalOrder | null {
   try {
     const db = loadDb();
     let wantId = String(id || "").trim().toUpperCase().replace(/\s+/g, "");
     if (wantId && !wantId.startsWith("PF-")) wantId = "PF-" + wantId.replace(/^PF/, "");
-    const wantPhone = normalizePhone(phone);
     const match = (o: any) =>
-      String(o.id).toUpperCase().replace(/\s+/g, "") === wantId &&
-      normalizePhone(o.phone) === wantPhone && wantPhone.length === 10;
+      String(o.id).toUpperCase().replace(/\s+/g, "") === wantId;
     // Admin store first (status may have been updated there), then backup.
     const inAdmin = db.orders.find(match);
     if (inAdmin) return inAdmin;

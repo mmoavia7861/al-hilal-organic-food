@@ -106,9 +106,15 @@ export function createOrder(o:{customerName:string;phone:string;address:string;c
 const withItems=(r:any):Order=>({...r,items:db.prepare("SELECT productName,variantLabel,unitPrice,qty FROM OrderItem WHERE orderId=?").all(r.id) as any[]});
 export const getOrders=():Order[]=> (db.prepare('SELECT * FROM "Order" ORDER BY createdAt DESC').all() as any[]).map(withItems);
 const normPhone=(p:string)=>{let d=String(p||"").replace(/[^0-9]/g,"");if(d.startsWith("0092"))d=d.slice(4);else if(d.startsWith("92")&&d.length===12)d=d.slice(2);return d.slice(-10);};
-export const trackOrder=(id:string,phone:string):Order|null=>{let want=String(id||"").trim().toUpperCase().replace(/\s+/g,"");if(want&&!want.startsWith("PF-"))want="PF-"+want.replace(/^PF/,"");
+// Public tracking by Tracking ID only (no phone). Return a masked view:
+// no phone/address/note, name reduced to first initial.
+export const trackOrder=(id:string):any|null=>{let want=String(id||"").trim().toUpperCase().replace(/\s+/g,"");if(want&&!want.startsWith("PF-"))want="PF-"+want.replace(/^PF/,"");
  const r=db.prepare('SELECT * FROM "Order" WHERE UPPER(id)=?').get(want) as any;
- return r&&normPhone(r.phone)===normPhone(phone)?withItems(r):null;};
+ if(!r)return null;const o=withItems(r);
+ const first=String(o.customerName||"").trim().split(/\s+/)[0]||"";
+ return {id:o.id,status:o.status,customerName:first?first[0].toUpperCase()+"•••":"",city:o.city,
+  createdAt:(o as any).createdAt,total:o.total,subtotal:(o as any).subtotal,discount:(o as any).discount,
+  promoCode:(o as any).promoCode,deliveryCharge:(o as any).deliveryCharge,items:o.items};};
 export const setOrderStatus=(id:string,status:string)=>db.prepare('UPDATE "Order" SET status=? WHERE id=?').run(status,id);
 export function deleteOrder(id:string){db.prepare("DELETE FROM OrderItem WHERE orderId=?").run(id);
  db.prepare('DELETE FROM "Order" WHERE id=?').run(id);}

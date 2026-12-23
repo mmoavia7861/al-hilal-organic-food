@@ -10,7 +10,7 @@ function TrackingIdBox({id}:{id:string}){const [copied,setCopied]=useState(false
   <p className="text-xs font-bold tracking-[.25em] text-[#e8b34b]">YOUR TRACKING ID</p>
   <p className="font-mono text-3xl sm:text-4xl font-bold tracking-wider mt-2 break-all">{id}</p>
   <button type="button" onClick={copy} className="ah-btn mt-4 inline-flex items-center gap-2 bg-[#e8b34b] hover:bg-[#d9a53a] text-[#10281c] font-bold px-5 py-2.5 rounded-full">{copied?<Check size={18}/>:<Copy size={18}/>} {copied?"Copied ✓":"Copy Tracking ID"}</button>
-  <p className="text-sm text-[#f3e3c3] mt-3">Please save this Tracking ID. Enter it with your phone number on the <b>Track Order</b> page to check your order status anytime.</p></div>;}
+  <p className="text-sm text-[#f3e3c3] mt-3">Please save this Tracking ID. Enter only this Tracking ID on the <b>Track Order</b> page — no phone number needed — to check your order status anytime.</p></div>;}
 export default function CheckoutClient({settings}:{settings:any}){const {items,total,clear}=useCart();
  const [busy,setBusy]=useState(false);const [err,setErr]=useState("");const [done,setDone]=useState<any>(null);
  const [discount,setDiscount]=useState(0);const [promoCode,setPromoCode]=useState("");
@@ -34,7 +34,7 @@ export default function CheckoutClient({settings}:{settings:any}){const {items,t
   return savedRef.current;}
  function waUrl(f:FormData,orderId?:string){const code=promoCode||typedPromo();
   const lines=["Assalam o Alaikum! I would like to place an order:",
-   ...(orderId?[`Tracking ID: ${orderId}`,`Track your order: ${typeof window!=="undefined"?window.location.origin+window.location.pathname.replace(/checkout\/?$/,"track-order/"):""}`]:[]),"" ,
+   ...(orderId?[`Tracking ID: ${orderId}`,`Track your order (Tracking ID only, no phone number needed): ${typeof window!=="undefined"?window.location.origin+window.location.pathname.replace(/checkout\/?$/,"track-order/"):""}`]:[]),"" ,
    ...items.map(i=>`${i.name} (${i.variantLabel}) x ${i.qty} = ${rs(i.price*i.qty)}`),"",
    `Subtotal: ${rs(total)}`];
   if(code&&discount>0)lines.push(`Promo ${code}: -${rs(discount)}`);

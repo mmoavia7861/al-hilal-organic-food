@@ -22,7 +22,7 @@ const FAQS: [string, string][] = [
   ["Agar purity par shak ho to?", "Hum money-back guarantee dete hain. Purity par shak ho to WhatsApp 0317-4262273 par rabta karein, hum paisay wapas kar dein ge."],
   ["Small Bee Honey ki price kya hai?", "PashaFood Small Bee Honey (Export Quality) 500g Rs 2,000 aur 1 kg Rs 4,000 hai. Big Bee Honey 500g Rs 1,300 / 1 kg Rs 2,600 hai, free delivery ke saath."],
   ["Wholesale order kaisay karein?", "Dukanon ke liye wholesale rates available hain. WhatsApp 0317-4262273 par message karein, hum rates bhej dein ge."],
-  ["Order track kaisay karun?", "Order ke baad aap ko order number milta hai. Website ke Track Order page par order number aur apna phone number likh kar status dekh sakte hain."],
+  ["Order track kaisay karun?", "Order ke baad aap ko Tracking ID milti hai. Website ke Track Order page par sirf Tracking ID likh kar status dekh sakte hain — phone number ki zaroorat nahi."],
 ];
 
 export default function Home() {
