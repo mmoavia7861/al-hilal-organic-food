@@ -105,7 +105,7 @@ export function createOrder(o:{customerName:string;phone:string;address:string;c
 
 const withItems=(r:any):Order=>({...r,items:db.prepare("SELECT productName,variantLabel,unitPrice,qty FROM OrderItem WHERE orderId=?").all(r.id) as any[]});
 export const getOrders=():Order[]=> (db.prepare('SELECT * FROM "Order" ORDER BY createdAt DESC').all() as any[]).map(withItems);
-const normPhone=(p:string)=>{let d=String(p||"").replace(/[^0-9]/g,"");if(d.startsWith("0092"))d="0"+d.slice(4);else if(d.startsWith("92")&&d.length===12)d="0"+d.slice(2);return d;};
+const normPhone=(p:string)=>{let d=String(p||"").replace(/[^0-9]/g,"");if(d.startsWith("0092"))d=d.slice(4);else if(d.startsWith("92")&&d.length===12)d=d.slice(2);return d.slice(-10);};
 export const trackOrder=(id:string,phone:string):Order|null=>{let want=String(id||"").trim().toUpperCase().replace(/\s+/g,"");if(want&&!want.startsWith("PF-"))want="PF-"+want.replace(/^PF/,"");
  const r=db.prepare('SELECT * FROM "Order" WHERE UPPER(id)=?').get(want) as any;
  return r&&normPhone(r.phone)===normPhone(phone)?withItems(r):null;};
