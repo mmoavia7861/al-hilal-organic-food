@@ -6,7 +6,7 @@ export default function BlogClient({initial}:{initial:any[]}){const router=useRo
  const [list,setList]=useState(initial);const [msg,setMsg]=useState("");
  async function save(p:any){const r=await fetch("/api/admin/blog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(p)});
   const d=await r.json().catch(()=>({}));setMsg(r.ok?`Saved: ${p.title} ✓ (${d.slug})`:(d.error||"Save failed"));if(r.ok)router.refresh();}
- async function del(p:any){if(!confirm(`Ye blog delete (remove) kar dein?\n\n"${p.title}"`))return;const r=await fetch("/api/admin/blog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deleteId:p.id})});
+ async function del(p:any){if(!confirm(`Delete (remove) this blog?\n\n"${p.title}"`))return;const r=await fetch("/api/admin/blog",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({deleteId:p.id})});
   if(r.ok)setList(list.filter(x=>x.id!==p.id));}
  const blank={id:0,slug:"",title:"",excerpt:"",body:"",image:"/images/pure-honey.jpg",tags:"",status:"Draft",publishAt:""};
  return <div>{msg&&<p className="mb-4 font-semibold text-green-800" role="status">{msg}</p>}

@@ -42,18 +42,18 @@ form.card{margin-top:14px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:0
 <label style="text-align:left">Password</label><input id="gatePw" type="password" autocomplete="current-password">
 <p id="gateErr" style="color:var(--bad)"></p>
 <button class="btn gold" id="gateBtn" style="width:100%"></button>
-<p class="mut">Password bhool jayein to browser settings se is site ka data clear karein — panel reset ho jayega (data bhi saaf ho jayega).</p>
+<p class="mut">Forgot your password? Clear this site's data in your browser settings to reset the panel (saved data will also be cleared).</p>
 </div></div>
 
 <div class="layout" id="app" hidden>
 <aside class="side"><img src="../images/logo.jpg" alt="PashaFood logo">
 <h1>PashaFood.pk</h1><p>Admin Panel</p><nav class="nav" id="nav"></nav>
-<p style="margin-top:18px"><a href="../" style="color:#f0df9e">← Website dekhein</a></p></aside>
+<p style="margin-top:18px"><a href="../" style="color:#f0df9e">← View Website</a></p></aside>
 <main class="main">
 <div class="top"><h2 id="title" style="margin:0"></h2>
 <div><button class="btn ghost sm" id="themeBtn">🌙 Night</button>
 <button class="btn ghost sm" id="lockBtn">Lock</button></div></div>
-<div class="note">ℹ️ <b>Preview admin:</b> data is browser mein save hota hai (localStorage). Asal hosting/domain lagne par ye panel server se connect hoga, phir changes seedha website par nazar aayenge.</div>
+<div class="note">ℹ️ <b>Preview admin:</b> data is saved in this browser (localStorage). Once real hosting/domain is connected, this panel will connect to the server and changes will appear directly on the website.</div>
 <div id="view"></div><div id="toast" hidden></div>
 </main></div>
 
@@ -71,9 +71,9 @@ const seed=()=>({seedVer:SEED_VER,products:[
 {id:8,name:"Shahi Panjiri",urduName:"شاہی پنجیری",category:"Panjiri",image:"../images/panjeeri.jpg",variants:[{label:"500g",price:1650},{label:"1 kg",price:3300}],stock:100,active:true}],
 orders:[],people:[],promos:[],reviews:[],
 blog:[
-{id:1,slug:"khalis-shahad-ke-fayde",title:"Khalis Shahad Ke Fayde Aur Rozana Istemaal",excerpt:"Shahad ko nashtay, garam pani aur mithaas mein kaisay istemal karein.",image:"../images/pure-honey.jpg",tags:"shahad, honey",status:"Published",publishAt:"",body:"Khalis shahad rozana khane ka natural hissa hai. Note: shahad 1 saal se kam umar bachon ko na dein."},
-{id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee Rozana Khane Mein — Kitna Aur Kaisay",excerpt:"Danedar desi ghee ka zaiqa, aur munasib miqdar ki rehnumai.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Desi ghee ki pehchan us ki khushboo aur danedar banawat hai. Miqdar munasib rakhein."},
-{id:3,slug:"panjeeri-sardiyon-mein",title:"Shahi Panjiri Sardiyon Mein — Ghar Bhar Ke Liye",excerpt:"Nuts, seeds, desi ghee aur dates se bani panjeeri.",image:"../images/panjeeri.jpg",tags:"panjeeri, sardiyan",status:"Published",publishAt:"",body:"Sardiyon mein panjeeri har ghar ki pasand hai. Rozana chand chammach kafi hote hain."}],
+{id:1,slug:"khalis-shahad-ke-fayde",title:"Benefits of Pure Honey and Daily Use",excerpt:"How to use honey at breakfast, in warm water, and as a natural sweetener.",image:"../images/pure-honey.jpg",tags:"honey",status:"Published",publishAt:"",body:"Pure honey is a natural part of a daily diet. Note: do not give honey to babies under one year old."},
+{id:2,slug:"desi-ghee-rozana-khane-mein",title:"Desi Ghee in Daily Food — How Much and How",excerpt:"The taste of grainy desi ghee, with guidance on a sensible amount.",image:"../images/desi-ghee.jpg",tags:"desi ghee",status:"Published",publishAt:"",body:"Real desi ghee is known by its aroma and grainy texture. Keep the amount sensible."},
+{id:3,slug:"panjeeri-sardiyon-mein",title:"Shahi Panjiri in Winter — For the Whole Family",excerpt:"Panjiri made with nuts, seeds, desi ghee and dates.",image:"../images/panjeeri.jpg",tags:"panjiri, winter",status:"Published",publishAt:"",body:"Panjiri is a winter favourite in every home. A few spoons a day are enough."}],
 settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
 if(db.seedVer!==SEED_VER){db.products=seed().products;db.seedVer=SEED_VER;localStorage.setItem(KEY,JSON.stringify(db))}
@@ -95,12 +95,12 @@ $("#lockBtn").onclick=()=>{sessionStorage.removeItem("pf_unlocked");location.rel
 // password gate
 async function hash(t){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;return"f"+h}}
 function gate(){const has=!!localStorage.getItem(PW);
-$("#gateText").textContent=has?"Password likh kar panel kholein.":"Pehli dafa: apna admin password set karein (kam se kam 6 haroof).";
-$("#gateBtn").textContent=has?"Login":"Password Set Karein";$("#gate").hidden=false;$("#app").hidden=true;
+$("#gateText").textContent=has?"Enter your password to open the panel.":"First time: set your admin password (at least 6 characters).";
+$("#gateBtn").textContent=has?"Login":"Set Password";$("#gate").hidden=false;$("#app").hidden=true;
 const go=async()=>{const pw=$("#gatePw").value;
- if(!has){if(pw.length<6){$("#gateErr").textContent="Password kam se kam 6 haroof ka ho.";return}
+ if(!has){if(pw.length<6){$("#gateErr").textContent="Password must be at least 6 characters.";return}
   localStorage.setItem(PW,await hash(pw));}
- else if(await hash(pw)!==localStorage.getItem(PW)){$("#gateErr").textContent="Ghalat password.";return}
+ else if(await hash(pw)!==localStorage.getItem(PW)){$("#gateErr").textContent="Incorrect password.";return}
  sessionStorage.setItem("pf_unlocked","1");$("#gate").hidden=true;$("#app").hidden=false;render()};
 $("#gateBtn").onclick=go;$("#gatePw").onkeydown=e=>{if(e.key==="Enter")go()}}
 if(sessionStorage.getItem("pf_unlocked")){$("#app").hidden=false}else gate();
@@ -122,7 +122,7 @@ if(section==="dashboard"){
  ["Total Sales",rs(sales)],["Customers",db.people.length],["Blog Posts",db.blog.length],["Promo Codes",db.promos.length],
  ["Pending Reviews",db.reviews.filter(r=>r.status==="Pending").length]];
  h=`<div class="grid">${cards.map(([l,n])=>`<div class="card"><span class="mut">${l}</span><b>${n}</b></div>`).join("")}</div>
- <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Quick start</h3><p class="mut">Products mein price/stock badlein, Orders mein WhatsApp order likhein, Blog mein roz ka blog schedule karein, Promo Codes mein discount code banayein. Sab kuch isi browser mein save hota hai.</p></div>`;
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Quick start</h3><p class="mut">Edit prices and stock in Products, record WhatsApp orders in Orders, schedule daily blogs in Blog, and create discount codes in Promo Codes. Everything is saved in this browser.</p></div>`;
 }
 if(section==="products"){
  h=`<button class="btn gold" data-act="new">+ Add Product</button>`+db.products.map(p=>`
@@ -144,7 +144,7 @@ if(section==="orders"){
  <div class="mut">${esc(o.phone)} · ${esc(o.city)} · ${esc(o.items)} · <b>${rs(o.total)}</b> · ${esc(o.date)}</div></div>
  <select data-status="${o.id}" style="width:auto">${["Pending","Confirmed","Dispatched","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select>
  <a class="btn ghost sm" target="_blank" href="https://wa.me/${esc(String(o.phone).replace(/\D/g,"").replace(/^0/,"92"))}">WhatsApp</a>
- <button class="btn danger sm" data-act="del" data-id="${o.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi order nahi. WhatsApp par aaya order yahan likh lein.</p>`);
+ <button class="btn danger sm" data-act="del" data-id="${o.id}">Delete</button></div>`).join(""):`<p class="mut">No orders yet. Record orders received on WhatsApp here.</p>`);
  if(editing!==null)h+=formCard("Add Order",
   field("Customer name","customer","","text","required")+field("Phone","phone","","text","required")+
   field("City","city")+field("Address","address")+field("Items (e.g. Small Bee Honey 500g x1)","items")+
@@ -156,36 +156,36 @@ if(section==="people"){
  <div class="mut">${esc(p.phone)} · ${esc(p.city)} · ${esc(p.address)}</div></div>
  <button class="btn ghost sm" data-act="block" data-id="${p.id}">${p.blocked?"Unblock":"Block"}</button>
  <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
- <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi customer nahi.</p>`);
+ <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">No customers yet.</p>`);
  if(editing!==null){const p=editing.id?db.people.find(x=>x.id===editing.id):{name:"",phone:"",city:"",address:""};
   h+=formCard(p.id?"Edit Customer":"Add Customer",field("Name","name",p.name,"text","required")+field("Phone","phone",p.phone)+field("City","city",p.city)+field("Address","address",p.address));}
 }
 if(section==="blog"){
  h=`<button class="btn gold big" data-act="new">＋ Add New Blog</button>
- <p class="mut" style="margin:10px 0 0">Naya blog likhne ke liye upar wala button dabayein. Har blog ke saamne <b>Edit</b> aur <b>Delete (Remove)</b> button hai.</p>`
+ <p class="mut" style="margin:10px 0 0">Use the button above to write a new blog. Every blog has an <b>Edit</b> and a <b>Delete (Remove)</b> button.</p>`
  +(db.blog.length?db.blog.map(b=>`
  <div class="row"><img src="${esc(b.image)}" alt=""><div class="grow"><b>${esc(b.title)}</b> <span class="pill">${esc(b.status)}</span>
  <div class="mut">${b.publishAt?"Schedule: "+esc(b.publishAt)+" · ":""}${esc(b.tags)}${b.slug?" · /blog/"+esc(b.slug):""}</div></div>
  <button class="btn ghost" data-act="edit" data-id="${b.id}">✏️ Edit</button>
  <button class="btn danger" data-act="del" data-id="${b.id}">🗑 Delete</button></div>`).join("")
- :`<p class="mut" style="margin-top:14px">Abhi koi blog nahi. "Add New Blog" dabaa kar pehla blog likhein.</p>`);
+ :`<p class="mut" style="margin-top:14px">No blogs yet. Click "Add New Blog" to write your first blog.</p>`);
  if(editing!==null){const b=editing.id?db.blog.find(x=>x.id===editing.id):{title:"",slug:"",excerpt:"",body:"",image:"../images/pure-honey.jpg",tags:"",status:"Draft",publishAt:""};
-  h+=formCard(b.id?"✏️ Edit Blog":"✍️ Add New Blog",field("Title (blog ka naam)","title",b.title,"text","required")+
-   field("Slug (URL, khaali chhorein to title se ban jayega)","slug",b.slug||"")+
+  h+=formCard(b.id?"✏️ Edit Blog":"✍️ Add New Blog",field("Title","title",b.title,"text","required")+
+   field("Slug (URL — leave blank to generate from the title)","slug",b.slug||"")+
    field("Tags (comma separated)","tags",b.tags)+field("Image path","image",b.image)+
    sel("Status","status",["Draft","Published"],b.status)+
-   field("Schedule date (daily blog — is date par publish hoga)","publishAt",b.publishAt,"date")+
-   area("Excerpt (short summary)","excerpt",b.excerpt)+area("Body (poora blog likhein)","body",b.body));}
+   field("Schedule date (daily blog — publishes on this date)","publishAt",b.publishAt,"date")+
+   area("Excerpt (short summary)","excerpt",b.excerpt)+area("Body (write the full blog)","body",b.body));}
 }
 if(section==="promos"){
  h=`<button class="btn gold" data-act="new">+ Create Promo Code</button>`+(db.promos.length?db.promos.map(p=>`
  <div class="row"><div class="grow"><b>${esc(p.code)}</b> <span class="pill">${p.type==="percent"?p.value+"% off":rs(p.value)+" off"}</span>
  <div class="mut">Min order ${rs(p.minOrder)}${p.expiry?" · Expiry "+esc(p.expiry):""} · ${p.active?"Active":"Off"}</div></div>
  <button class="btn ghost sm" data-act="edit" data-id="${p.id}">Edit</button>
- <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi promo code nahi. Misal: WELCOME10, 10% off.</p>`);
+ <button class="btn danger sm" data-act="del" data-id="${p.id}">Delete</button></div>`).join(""):`<p class="mut">No promo codes yet. Example: WELCOME10, 10% off.</p>`);
  if(editing!==null){const p=editing.id?db.promos.find(x=>x.id===editing.id):{code:"",type:"percent",value:"",minOrder:0,expiry:"",active:true};
   h+=formCard(p.id?"Edit Promo Code":"Create Promo Code",field("Code","code",p.code,"text","required")+
-   sel("Type","type",["percent","fixed"],p.type)+field("Value (% ya Rs)","value",p.value,"number","required")+
+   sel("Type","type",["percent","fixed"],p.type)+field("Value (% or Rs)","value",p.value,"number","required")+
    field("Min order (Rs)","minOrder",p.minOrder,"number")+field("Expiry date","expiry",p.expiry,"date")+
    sel("Status","active",["Active","Off"],p.active?"Active":"Off"));}
 }
@@ -195,7 +195,7 @@ if(section==="reviews"){
  <span class="pill">${esc(r.status)}</span><div class="mut">${esc(r.text)}</div></div>
  ${r.status!=="Approved"?`<button class="btn sm" data-act="approve" data-id="${r.id}">Approve</button>`:""}
  ${r.status!=="Rejected"?`<button class="btn ghost sm" data-act="reject" data-id="${r.id}">Reject</button>`:""}
- <button class="btn danger sm" data-act="del" data-id="${r.id}">Delete</button></div>`).join(""):`<p class="mut">Abhi koi review nahi — koi fake review nahi lagaya gaya.</p>`);
+ <button class="btn danger sm" data-act="del" data-id="${r.id}">Delete</button></div>`).join(""):`<p class="mut">No reviews yet — no fake reviews have been added.</p>`);
  if(editing!==null)h+=formCard("Add Review",field("Name","name","","text","required")+field("City","city")+
   field("Product","product")+sel("Rating (stars)","rating",["5","4","3","2","1"],"5")+area("Review text","text"));
 }
@@ -207,7 +207,7 @@ if(section==="settings"){
  ${sel("Cash on Delivery","cod",["On","Off"],s.cod?"On":"Off")}</div>
  <div style="margin-top:14px"><button class="btn gold">Save Settings</button></div></form>
  <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Data</h3>
- <p class="mut">Panel ka data is browser mein hai. Backup ke liye export karein.</p>
+ <p class="mut">Panel data is stored in this browser. Export it for backup.</p>
  <button class="btn ghost sm" data-act="export">Export Data (JSON)</button>
  <button class="btn danger sm" data-act="reset">Reset Panel Data</button></div>`;
 }
@@ -224,7 +224,7 @@ function submitForm(d){
  if(section==="people"){if(editing.id)Object.assign(db.people.find(x=>x.id===editing.id),d);else db.people.push({id:uid(),blocked:false,...d});}
  if(section==="blog"){d.slug=(d.slug||d.title).toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   if(editing.id)Object.assign(db.blog.find(x=>x.id===editing.id),d);else db.blog.unshift({id:uid(),...d});
-  toast("Blog save ho gaya ✓");}
+  toast("Blog saved ✓");}
  if(section==="promos"){const p={code:d.code.trim().toUpperCase(),type:d.type,value:+d.value||0,minOrder:+d.minOrder||0,expiry:d.expiry,active:d.active==="Active"};
   if(editing.id)Object.assign(db.promos.find(x=>x.id===editing.id),p);else db.promos.push({id:uid(),...p});}
  if(section==="reviews")db.reviews.unshift({id:uid(),...d,rating:+d.rating,status:"Pending"});
@@ -237,12 +237,12 @@ $("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const
  if(act==="edit")editing={id};
  if(act==="cancel")editing=null;
  if(act==="del"){const it=list.find(x=>x.id===id);const nm=it?(it.title||it.name||it.code||""):"";
-  if(confirm((section==="blog"?"Ye blog delete (remove) kar dein?\n\n":"Delete kar dein?\n\n")+nm)){const i=list.findIndex(x=>x.id===id);list.splice(i,1);if(section==="blog")toast("Blog delete ho gaya ✓")}}
+  if(confirm((section==="blog"?"Delete (remove) this blog?\n\n":"Delete this item?\n\n")+nm)){const i=list.findIndex(x=>x.id===id);list.splice(i,1);if(section==="blog")toast("Blog deleted ✓")}}
  if(act==="block"){const p=db.people.find(x=>x.id===id);p.blocked=!p.blocked}
  if(act==="approve")db.reviews.find(x=>x.id===id).status="Approved";
  if(act==="reject")db.reviews.find(x=>x.id===id).status="Rejected";
  if(act==="export"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="pashafood-admin-data.json";a.click()}
- if(act==="reset"&&confirm("Saara panel data reset kar dein?")){db=seed()}
+ if(act==="reset"&&confirm("Reset all panel data?")){db=seed()}
  save();render()};
 if(sessionStorage.getItem("pf_unlocked"))render();
 </script></body></html>
