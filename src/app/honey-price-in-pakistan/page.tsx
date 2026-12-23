@@ -14,7 +14,7 @@ export default function PricePage() {
   const products = getProducts();
   const faqs: [string, string][] = [
     ["Pakistan mein khalis shahad ki qeemat kya hai?", "PashaFood.pk par Small Bee Honey (Export Quality) 1 kg Rs 4,000 / 500g Rs 2,000 aur Big Bee Honey 1 kg Rs 2,600 / 500g Rs 1,300 hai, free delivery ke saath."],
-    ["Desi ghee ki qeemat kya hai?", "Hamara Pure Desi Ghee 1 kg Rs 3,000 aur 500g Rs 1,500 hai. Fresh Butter 500g Rs 1,000 / 1 kg Rs 2,000 hai."],
+    ["Desi ghee ki qeemat kya hai?", "Hamara Pure Desi Ghee 1 kg Rs 3,000 aur 500g Rs 1,500 hai. Fresh Butter 500g Rs 1,250 / 1 kg Rs 2,500 hai."],
     ["Khalis shahad kaisay pehchanein?", "Asli shahad garha hota hai aur khushboo phoolon jaisi hoti hai, lekin ghar ke test purity sabit nahi karte. Sab se bara saboot bharosa hai — is liye hum pehle check, phir pay aur money-back guarantee dete hain."],
     ["Delivery charges kitne hain?", "Delivery bilkul free hai, poore Pakistan mein, koi minimum order nahi. Payment Cash on Delivery hai — paisay parcel milne par dein."],
     ["Shahad jam jaye to kya ye nakli hai?", "Nahi. Khalis shahad thanday mausam mein jam (crystallise) sakta hai, ye qudrati hai. Band jar garam pani mein rakhein, dobara patla ho jaye ga. Note: shahad 1 saal se kam umar bachon ko na dein."],
