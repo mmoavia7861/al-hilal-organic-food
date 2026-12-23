@@ -1,5 +1,5 @@
-:HL["/al-hilal-organic-food/_next/static/chunks/2pf3gq82_ve_v.css","style"]
+:HL["/al-hilal-organic-food/_next/static/chunks/1cokdyxyd715-.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"panjeeri","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"UOvLgJZVHqM9zVHSTktBp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Z4I_fqbEy-LcfZ-yKOOu6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

@@ -1,6 +1,6 @@
 "use client"; import Link from "next/link"; import {usePathname,useRouter} from "next/navigation";
 export function AdminShell({title,children}:{title:string;children:React.ReactNode}){const path=usePathname();const router=useRouter();
- const links=[["Dashboard","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["People","/admin/people"],["Blog","/admin/blog"],["Promo Codes","/admin/promo"],["Reviews","/admin/reviews"],["Settings","/admin/settings"]];
+ const links=[["Dashboard","/admin"],["Products","/admin/products"],["Orders","/admin/orders"],["People","/admin/people"],["Blog","/admin/blog"],["Promo Codes","/admin/promo"],["Reviews","/admin/reviews"],["Hero Slider","/admin/hero"],["Settings","/admin/settings"]];
  return <div className="max-w-7xl mx-auto px-4 pt-8 pb-4"><div className="flex flex-wrap items-center gap-3">
  <h1 className="font-serif text-3xl font-bold text-[#14532d] mr-auto">{title}</h1>
  {links.map(([t,h])=><Link key={h} href={h} className={`px-4 py-2 rounded-full font-semibold text-sm ${path===h?"bg-[#14532d] text-white":"bg-white border border-[#c9bd8f] text-[#1b4332]"}`}>{t}</Link>)}
