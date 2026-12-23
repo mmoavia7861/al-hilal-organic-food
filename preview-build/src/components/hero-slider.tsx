@@ -1,23 +1,38 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Link from "next/link";
 
-export type HeroSlide = { src: string; alt: string };
+export type HeroSlide = { src: string; alt: string; name?: string; price?: number; unit?: string; href?: string };
 
 export const DEFAULT_HERO_SLIDES: HeroSlide[] = [
-  { src: "/images/pure-honey.jpg", alt: "PashaFood Small Bee Honey jar" },
-  { src: "/images/hero-honey-jars.jpg", alt: "PashaFood honey jars, fresh stock" },
-  { src: "/images/hero-honeycomb-red.jpg", alt: "Fresh honeycombs" },
-  { src: "/images/hero-nuts-honey.jpg", alt: "Nuts Honey jar with almonds and walnuts" },
-  { src: "/images/hero-desi-ghee.jpg", alt: "Pure Desi Ghee jar" },
-  { src: "/images/hero-shilajit.jpg", alt: "Pure Shilajit jars" },
-  { src: "/images/hero-honeycomb-bucket.jpg", alt: "Honeycombs fresh from the hive" },
+  { src: "/images/pure-honey.jpg", alt: "PashaFood Small Bee Honey jar", name: "Small Bee Honey (Export Quality)", price: 2000, unit: "500g", href: "/product/small-bee-honey" },
+  { src: "/images/hero-honey-jars.jpg", alt: "PashaFood honey jars, fresh stock", name: "Small Bee Honey (Export Quality)", price: 2000, unit: "500g", href: "/product/small-bee-honey" },
+  { src: "/images/hero-honeycomb-red.jpg", alt: "Fresh honeycombs", name: "Small Bee Honey (Export Quality)", price: 2000, unit: "500g", href: "/product/small-bee-honey" },
+  { src: "/images/hero-nuts-honey.jpg", alt: "Nuts Honey jar with almonds and walnuts", name: "Nuts Honey", price: 2100, unit: "500g", href: "/product/nuts-honey" },
+  { src: "/images/hero-desi-ghee.jpg", alt: "Pure Desi Ghee jar", name: "Pure Desi Ghee", price: 1500, unit: "500g", href: "/product/desi-ghee" },
+  { src: "/images/hero-shilajit.jpg", alt: "Pure Shilajit jars", name: "Pure Shilajit", price: 1000, unit: "10g", href: "/product/shilajit" },
+  { src: "/images/hero-honeycomb-bucket.jpg", alt: "Honeycombs fresh from the hive", name: "Big Bee Honey", price: 1300, unit: "500g", href: "/product/big-bee-honey" },
 ];
 export const DEFAULT_HERO_INTERVAL = 4; // seconds
 
 function normalize(src: string) {
   // Preview admin stores ../images/... ; hero lives at site root.
   return src.replace(/^\.\.\//, "/").replace(/^images\//, "/images/");
+}
+// Fill chip fields (name/price/unit/link) from defaults for slides saved
+// before the price chip existed; admin-edited values always win.
+export function withChipDefaults(s: any): HeroSlide {
+  const src = normalize(String(s?.src || ""));
+  const d = DEFAULT_HERO_SLIDES.find((x) => x.src === src);
+  return {
+    src,
+    alt: String(s?.alt || d?.alt || "PashaFood"),
+    name: String(s?.name || d?.name || s?.alt || "PashaFood"),
+    price: Number(s?.price) > 0 ? Number(s.price) : (d?.price || 0),
+    unit: String(s?.unit || d?.unit || ""),
+    href: String(s?.href || d?.href || "/shop"),
+  };
 }
 
 /** Hero image slider: auto-slides every `interval` seconds (default 4),
@@ -34,7 +49,7 @@ export default function HeroSlider({
   useLocalOverride?: boolean;
 }) {
   const [slides, setSlides] = useState<HeroSlide[]>(
-    initialSlides?.length ? initialSlides : DEFAULT_HERO_SLIDES
+    (initialSlides?.length ? initialSlides : DEFAULT_HERO_SLIDES).map(withChipDefaults)
   );
   const [intervalSec, setIntervalSec] = useState(
     Number(initialInterval) > 0 ? Number(initialInterval) : DEFAULT_HERO_INTERVAL
@@ -50,7 +65,7 @@ export default function HeroSlider({
       const db = JSON.parse(localStorage.getItem("pashafood_admin_v1") || "null");
       const hero = db?.hero;
       if (hero?.slides?.length) {
-        setSlides(hero.slides.map((s: any) => ({ src: normalize(String(s.src || "")), alt: String(s.alt || "PashaFood") })).filter((s: HeroSlide) => s.src));
+        setSlides(hero.slides.map(withChipDefaults).filter((s: HeroSlide) => s.src));
         if (Number(hero.interval) > 0) setIntervalSec(Number(hero.interval));
       }
     } catch {}
@@ -70,8 +85,10 @@ export default function HeroSlider({
 
   if (!slides.length) return null;
   const cur = Math.min(idx, slides.length - 1);
+  const chip = slides[cur];
 
   return (
+   <div className="relative">
     <div
       className="ah-hero-img pf-imgbox relative aspect-[4/5] max-h-[620px] w-full rounded-[2rem] overflow-hidden shadow-xl border-4 border-white select-none"
       data-hero-slider
@@ -119,5 +136,14 @@ export default function HeroSlider({
         </>
       )}
     </div>
+    <Link key={cur} href={chip.href || "/shop"} data-hero-chip
+      aria-label={`${chip.name || "PashaFood"}${chip.price ? `, Rs ${chip.price.toLocaleString("en-PK")} from ${chip.unit}` : ""}, free delivery`}
+      className="ah-bob ah-chip-swap absolute -bottom-5 left-4 sm:left-8 z-20 block max-w-[calc(100%-2rem)] bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5 hover:border-[#a87b12] transition-colors">
+      <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">{chip.name || "PashaFood"}</p>
+      <p className="font-extrabold text-[#14532d] text-lg leading-tight">
+        {chip.price ? <>Rs {chip.price.toLocaleString("en-PK")} <span className="text-xs font-medium text-[#52796f]">from {chip.unit} · Free Delivery</span></> : <span className="text-sm">Free Delivery</span>}
+      </p>
+    </Link>
+   </div>
   );
 }

@@ -80,10 +80,6 @@ export default function Home() {
               <span className="ah-rot-core">✦</span>
             </div>
             <HeroSlider useLocalOverride />
-            <div className="ah-bob absolute -bottom-5 left-4 sm:left-8 bg-white rounded-2xl shadow-lg border border-[#ddd6b8] px-5 py-3.5">
-              <p className="text-xs font-bold tracking-wide text-[#52796f] uppercase">Small Bee Honey (Export Quality)</p>
-              <p className="font-extrabold text-[#14532d] text-lg leading-tight"><span data-count="2000" data-prefix="Rs ">{rs(2000)}</span> <span className="text-xs font-medium text-[#52796f]">from 500g · Free Delivery</span></p>
-            </div>
             <div className="ah-bob-2 absolute -top-4 right-4 sm:right-8 bg-[#14532d] text-[#ffe9bd] rounded-2xl shadow-lg px-4 py-2.5 text-sm font-bold">
               Cash on Delivery
             </div>
