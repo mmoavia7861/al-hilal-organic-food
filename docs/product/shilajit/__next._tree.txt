@@ -1,5 +1,5 @@
-:HL["/al-hilal-organic-food/_next/static/chunks/2cel3ck2y-7gh.css","style"]
+:HL["/al-hilal-organic-food/_next/static/chunks/1a-xf8jem9bs2.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"shilajit","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"product","h":96,"c":"$Q2"}]]
-0:{"b":"9StTbusJiq5RW8CYkQmBw","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"mbKRK9hksUO1Af_NzJCV6","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

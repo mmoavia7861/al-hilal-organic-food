@@ -7,7 +7,7 @@ export default function CartClient({settings}:{settings:any}){const {items,setQt
  const delivery=(settings.deliveryCharge>0&&!(settings.freeDeliveryThreshold>0&&total>=settings.freeDeliveryThreshold))?settings.deliveryCharge:0;
  const grand=Math.max(0,total-discount+delivery);
  const waMsg="Assalam o Alaikum! Mujhe order karna hai:\n"+items.map(i=>`${i.name} (${i.variantLabel}) x ${i.qty} = ${rs(i.price*i.qty)}`).join("\n")
-  +(discount>0?`\nPromo ${promoCode}: -${rs(discount)}`:"")+`\nDelivery: ${delivery>0?rs(delivery):"FREE"}\nTotal: ${rs(grand)} (COD)`;
+  +(discount>0?`\nPromo ${promoCode}: -${rs(discount)}`:promoCode?`\nPromo code: ${promoCode} (please verify)`:"")+`\nDelivery: ${delivery>0?rs(delivery):"FREE"}\nTotal: ${rs(grand)} (COD)`;
  const wa=`https://wa.me/${settings.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
  return <div className="max-w-4xl mx-auto px-4 pt-10"><h1 className="font-serif text-4xl font-bold text-[#14532d]">Aap ki Cart</h1>
  <div className="grid gap-3 mt-6">{items.map((i,idx)=><div key={idx} className="bg-white border border-[#ddd6b8] rounded-3xl p-4 flex gap-4 items-center">

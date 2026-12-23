@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 import { useCart } from "./cart";
 import { rs } from "./ui";
@@ -62,7 +63,7 @@ export default function BuyBox({ p }: { p: any }) {
         className="ah-btn mt-3 w-full bg-[#1faa55] hover:bg-[#178a44] text-white font-bold rounded-full py-3.5 flex justify-center items-center gap-2">
         <MessageCircle size={20} /> WhatsApp par Order Karein
       </a>
-      {msg && <p className="mt-3 text-green-800 font-semibold text-sm">{msg} <a className="underline" href="/cart">Cart dekhein</a></p>}
+      {msg && <p className="mt-3 text-green-800 font-semibold text-sm">{msg} <Link className="underline" href="/cart">Cart dekhein</Link></p>}
 
       <div className="reveal grid grid-cols-3 gap-2 mt-6 text-center">
         {[

@@ -14,6 +14,14 @@ export default function PromoField({ subtotal, onDiscount }: { subtotal: number;
 
   async function validate(c: string, sub: number, quiet = false) {
     if (!c.trim()) return;
+    if (window.location.hostname.endsWith("github.io")) {
+      // Static preview: no server to validate; code goes with the WhatsApp order.
+      const code2 = c.trim().toUpperCase();
+      localStorage.setItem("pf_promo", JSON.stringify({ code: code2 }));
+      cb.current(0, code2);
+      if (!quiet) setMsg(`Promo code ${code2} added — it will be verified when you send your WhatsApp order.`);
+      return;
+    }
     setBusy(true);
     try {
       const r = await fetch("/api/promo/validate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code: c, subtotal: sub }) });
