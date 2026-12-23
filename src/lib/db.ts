@@ -66,15 +66,15 @@ export function saveProduct(p:any){
 
 export const deleteProduct=(id:number)=>db.prepare("DELETE FROM Product WHERE id=?").run(id);
 export function createOrder(o:{customerName:string;phone:string;address:string;city:string;note?:string;promoCode?:string;items:{slug:string;variantLabel:string;qty:number}[]}){
- if(isPhoneBlocked(o.phone)) throw new Error("Is number se order nahi ho sakta. Baraye meharbani WhatsApp par rabta karein.");
+ if(isPhoneBlocked(o.phone)) throw new Error("Orders cannot be placed from this number. Please contact us on WhatsApp.");
  const settings=getStoreSettings();
- if(!settings.codEnabled) throw new Error("Cash on Delivery filhal band hai. WhatsApp par rabta kar ke order karein.");
+ if(!settings.codEnabled) throw new Error("Cash on Delivery is currently unavailable. Please order via WhatsApp.");
  let subtotal=0; const lines:any[]=[]; const stockUse=new Map<number,number>();
  for(const it of o.items){ const p=getProduct(it.slug); if(!p||!p.active) throw new Error("Product not available: "+it.slug);
   const v=p.variants.find(v=>v.label===it.variantLabel); if(!v) throw new Error("Size not available");
   const qty=Math.max(1,Math.min(50,it.qty|0));
   const used=(stockUse.get(p.id)||0)+qty;
-  if(used>p.stock) throw new Error(p.name+" ka stock kam hai (sirf "+p.stock+" baaki). WhatsApp par rabta karein.");
+  if(used>p.stock) throw new Error(p.name+" is low in stock (only "+p.stock+" left). Please contact us on WhatsApp.");
   stockUse.set(p.id,used);
   subtotal+=v.price*qty; lines.push({productName:p.name,variantLabel:v.label,unitPrice:v.price,qty}); }
  let discount=0; let promoCode:string|null=null;
@@ -222,12 +222,12 @@ export function savePromoCode(p:any){
 export const deletePromoCode=(id:number)=>db.prepare("DELETE FROM PromoCode WHERE id=?").run(id);
 export function validatePromo(codeRaw:string,subtotal:number):{ok:true;code:string;discount:number;type:string;value:number}|{ok:false;error:string}{
  const code=String(codeRaw||"").trim().toUpperCase();
- if(!code)return{ok:false,error:"Promo code likhein."};
+ if(!code)return{ok:false,error:"Please enter a promo code."};
  const r=db.prepare("SELECT * FROM PromoCode WHERE code=?").get(code) as any;
- if(!r||!r.active)return{ok:false,error:"Ye promo code durust nahi hai."};
- if(r.expiry&&new Date(r.expiry).getTime()<Date.now())return{ok:false,error:"Ye promo code expire ho chuka hai."};
- if(r.minOrder>0&&subtotal<r.minOrder)return{ok:false,error:"Is code ke liye kam se kam order "+rs(r.minOrder)+" hona chahiye."};
- if(r.usageLimit>0&&r.usedCount>=r.usageLimit)return{ok:false,error:"Ye promo code apni had tak istemal ho chuka hai."};
+ if(!r||!r.active)return{ok:false,error:"This promo code is not valid."};
+ if(r.expiry&&new Date(r.expiry).getTime()<Date.now())return{ok:false,error:"This promo code has expired."};
+ if(r.minOrder>0&&subtotal<r.minOrder)return{ok:false,error:"This code needs a minimum order of "+rs(r.minOrder)+"."};
+ if(r.usageLimit>0&&r.usedCount>=r.usageLimit)return{ok:false,error:"This promo code has reached its usage limit."};
  const discount=r.type==="percent"?Math.floor(subtotal*r.value/100):Math.min(r.value,subtotal);
  return{ok:true,code,discount:Math.min(discount,subtotal),type:r.type,value:r.value};
 }
