@@ -1,7 +1,16 @@
 "use client"; import {useEffect,useRef,useState} from "react"; import Link from "next/link";
 import {useCart} from "@/components/cart"; import {rs} from "@/components/ui"; import PromoField from "@/components/promo";
-import {MessageCircle,Banknote,CheckCircle2} from "lucide-react";
+import {MessageCircle,Banknote,CheckCircle2,Copy,Check,PackageSearch} from "lucide-react";
 import {saveLocalOrder} from "@/lib/local-order";
+
+function TrackingIdBox({id}:{id:string}){const [copied,setCopied]=useState(false);
+ async function copy(){try{await navigator.clipboard.writeText(id);}catch{const t=document.createElement("textarea");t.value=id;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();}
+  setCopied(true);setTimeout(()=>setCopied(false),2500);}
+ return <div className="mx-auto mt-6 max-w-md bg-[#10281c] text-white rounded-3xl px-5 py-5 shadow-lg">
+  <p className="text-xs font-bold tracking-[.25em] text-[#e8b34b]">YOUR TRACKING ID</p>
+  <p className="font-mono text-3xl sm:text-4xl font-bold tracking-wider mt-2 break-all">{id}</p>
+  <button type="button" onClick={copy} className="ah-btn mt-4 inline-flex items-center gap-2 bg-[#e8b34b] hover:bg-[#d9a53a] text-[#10281c] font-bold px-5 py-2.5 rounded-full">{copied?<Check size={18}/>:<Copy size={18}/>} {copied?"Copied ✓":"Copy Tracking ID"}</button>
+  <p className="text-sm text-[#f3e3c3] mt-3">Please save this Tracking ID. Enter it with your phone number on the <b>Track Order</b> page to check your order status anytime.</p></div>;}
 export default function CheckoutClient({settings}:{settings:any}){const {items,total,clear}=useCart();
  const [busy,setBusy]=useState(false);const [err,setErr]=useState("");const [done,setDone]=useState<any>(null);
  const [discount,setDiscount]=useState(0);const [promoCode,setPromoCode]=useState("");
@@ -25,7 +34,7 @@ export default function CheckoutClient({settings}:{settings:any}){const {items,t
   return savedRef.current;}
  function waUrl(f:FormData,orderId?:string){const code=promoCode||typedPromo();
   const lines=["Assalam o Alaikum! I would like to place an order:",
-   ...(orderId?[`Order No: ${orderId}`]:[]),"" ,
+   ...(orderId?[`Tracking ID: ${orderId}`,`Track your order: ${typeof window!=="undefined"?window.location.origin+window.location.pathname.replace(/checkout\/?$/,"track-order/"):""}`]:[]),"" ,
    ...items.map(i=>`${i.name} (${i.variantLabel}) x ${i.qty} = ${rs(i.price*i.qty)}`),"",
    `Subtotal: ${rs(total)}`];
   if(code&&discount>0)lines.push(`Promo ${code}: -${rs(discount)}`);
@@ -61,19 +70,19 @@ export default function CheckoutClient({settings}:{settings:any}){const {items,t
   }catch{setBusy(false);const o=recordOrder(f);setWaFallback(waUrl(f,o.id));setErr("Online ordering is not available right now — please send your order on WhatsApp instead.");}}
  if(done?.wa)return <div className="max-w-2xl mx-auto px-4 pt-16 pb-28 text-center"><p className="text-5xl">💬</p>
   <h1 className="font-serif text-4xl font-bold text-[#14532d] mt-4">Almost done — send your order on WhatsApp</h1>
-  <p className="text-[#2d5a3d] mt-3">Your order <b>{done.id}</b> has opened in WhatsApp with all details filled in. Just press <b>Send</b> there to confirm your order.</p>
+  <p className="text-[#2d5a3d] mt-3">Your order has opened in WhatsApp with all details filled in. Just press <b>Send</b> there to confirm your order.</p><TrackingIdBox id={done.id}/>
   <p className="inline-block mt-4 bg-green-50 border border-green-300 text-green-900 font-bold rounded-2xl px-5 py-3">💵 Cash on Delivery — pay {rs(done.total)} in cash when your parcel arrives. No advance payment.</p>
-  <p className="text-sm text-[#52796f] mt-3">If WhatsApp did not open, tap the button below. We will confirm your order by call/WhatsApp. Keep your order number <b>{done.id}</b> to track it.</p>
+  <p className="text-sm text-[#52796f] mt-3">If WhatsApp did not open, tap the button below. We will confirm your order by call/WhatsApp. Keep your Tracking ID safe to track your order.</p>
   <a href={done.url} target="_blank" className="ah-btn inline-flex items-center gap-2 mt-6 bg-[#1faa55] hover:bg-[#178a44] text-white font-bold px-7 py-3.5 rounded-full"><MessageCircle/> Open WhatsApp &amp; Send Order</a>
-  <div className="flex flex-wrap justify-center gap-x-6"><Link href="/track-order" className="inline-block mt-5 font-bold text-[#14532d] underline">Track Your Order</Link>
+  <div className="flex flex-wrap justify-center gap-x-6"><Link href={`/track-order?id=${encodeURIComponent(done.id)}`} className="inline-flex items-center gap-1.5 mt-5 font-bold text-[#14532d] underline"><PackageSearch size={18}/> Track Your Order</Link>
   <Link href="/shop" className="inline-block mt-5 font-bold text-[#14532d] underline">Continue Shopping</Link></div></div>;
  if(done)return <div className="max-w-2xl mx-auto px-4 pt-16 pb-28 text-center"><p className="text-5xl">✅</p>
   <h1 className="font-serif text-4xl font-bold text-[#14532d] mt-4">Order received!</h1>
-  <p className="text-[#2d5a3d] mt-3">Your order number is <b className="text-[#14532d]">{done.id}</b>.</p>
+  <TrackingIdBox id={done.id}/>
   <p className="inline-block mt-4 bg-green-50 border border-green-300 text-green-900 font-bold rounded-2xl px-5 py-3">💵 Cash on Delivery — pay {rs(done.total)} in cash when your parcel arrives. No advance payment.</p>
   {done.discount>0&&<p className="text-sm text-green-800 mt-1">You saved {rs(done.discount)} with promo {done.promoCode} ✓</p>}
-  <p className="text-sm text-[#52796f] mt-2">We will confirm your order soon by call/WhatsApp. Please keep your order number safe.</p>
-  <Link href="/track-order" className="ah-btn inline-block mt-6 bg-[#a87b12] text-white font-bold px-7 py-3.5 rounded-full">Track Your Order</Link></div>;
+  <p className="text-sm text-[#52796f] mt-2">We will confirm your order soon by call/WhatsApp. Please keep your Tracking ID safe.</p>
+  <Link href={`/track-order?id=${encodeURIComponent(done.id)}`} className="ah-btn inline-flex items-center gap-2 mt-6 bg-[#a87b12] text-white font-bold px-7 py-3.5 rounded-full"><PackageSearch size={19}/> Track Your Order</Link></div>;
  if(items.length===0)return <div className="max-w-3xl mx-auto px-4 pt-16 text-center"><h1 className="font-serif text-3xl font-bold text-[#14532d]">Your cart is empty</h1><Link href="/shop" className="ah-btn inline-block mt-6 bg-[#a87b12] text-white font-bold px-7 py-3.5 rounded-full">Shop Now</Link></div>;
  const inp="w-full border border-[#c9bd8f] rounded-2xl px-4 py-3 bg-white";
  return <div className="max-w-3xl mx-auto px-4 pt-10 pb-28"><h1 className="font-serif text-4xl font-bold text-[#14532d]">Checkout — Cash on Delivery</h1>

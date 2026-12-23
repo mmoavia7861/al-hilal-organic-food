@@ -105,7 +105,10 @@ export function createOrder(o:{customerName:string;phone:string;address:string;c
 
 const withItems=(r:any):Order=>({...r,items:db.prepare("SELECT productName,variantLabel,unitPrice,qty FROM OrderItem WHERE orderId=?").all(r.id) as any[]});
 export const getOrders=():Order[]=> (db.prepare('SELECT * FROM "Order" ORDER BY createdAt DESC').all() as any[]).map(withItems);
-export const trackOrder=(id:string,phone:string):Order|null=>{const r=db.prepare('SELECT * FROM "Order" WHERE id=? AND phone=?').get(id.trim().toUpperCase(),phone.trim()) as any; return r?withItems(r):null;};
+const normPhone=(p:string)=>{let d=String(p||"").replace(/[^0-9]/g,"");if(d.startsWith("0092"))d="0"+d.slice(4);else if(d.startsWith("92")&&d.length===12)d="0"+d.slice(2);return d;};
+export const trackOrder=(id:string,phone:string):Order|null=>{let want=String(id||"").trim().toUpperCase().replace(/\s+/g,"");if(want&&!want.startsWith("PF-"))want="PF-"+want.replace(/^PF/,"");
+ const r=db.prepare('SELECT * FROM "Order" WHERE UPPER(id)=?').get(want) as any;
+ return r&&normPhone(r.phone)===normPhone(phone)?withItems(r):null;};
 export const setOrderStatus=(id:string,status:string)=>db.prepare('UPDATE "Order" SET status=? WHERE id=?').run(status,id);
 export function deleteOrder(id:string){db.prepare("DELETE FROM OrderItem WHERE orderId=?").run(id);
  db.prepare('DELETE FROM "Order" WHERE id=?').run(id);}

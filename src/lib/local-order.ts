@@ -64,7 +64,8 @@ export function saveLocalOrder(o: {
 export function findLocalOrder(id: string, phone: string): LocalOrder | null {
   try {
     const db = loadDb();
-    const wantId = String(id || "").trim().toUpperCase();
+    let wantId = String(id || "").trim().toUpperCase().replace(/\s+/g, "");
+    if (wantId && !wantId.startsWith("PF-")) wantId = "PF-" + wantId.replace(/^PF/, "");
     const wantPhone = normalizePhone(phone);
     return db.orders.find((o: any) =>
       String(o.id).toUpperCase() === wantId &&

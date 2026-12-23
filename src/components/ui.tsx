@@ -19,6 +19,7 @@ const NAV = [
   ["Blog", "/blog"],
   ["About Us", "/about"],
   ["Contact", "/contact"],
+  ["Track Order", "/track-order"],
 ] as const;
 
 export function Header() {
@@ -69,7 +70,7 @@ export function Header() {
               <span className="hidden min-[480px]:block text-[10px] tracking-[.32em] text-[#8a6d1d] font-semibold whitespace-nowrap">PURE · NATURAL · PREMIUM</span>
             </span>
           </Link>
-          <nav className="hidden lg:flex gap-7 text-[15px] font-medium text-[#1b4332]">
+          <nav className="hidden lg:flex gap-5 xl:gap-7 text-[15px] font-medium text-[#1b4332]">
             {NAV.map(([t, h]) => (
               <Link key={h} href={h} className="ah-navlink hover:text-[#a87b12] py-1 transition-colors">{t}</Link>
             ))}
@@ -92,7 +93,7 @@ export function Header() {
         </div>
         {open && (
           <nav className="ah-mobile-menu lg:hidden border-t border-[#ddd6b8] px-4 py-2 grid bg-[#fffdf8]">
-            {[...NAV, ["Wishlist", "/wishlist"] as const, ["Track Order", "/track-order"] as const].map(([t, h]) => (
+            {[...NAV, ["Wishlist", "/wishlist"] as const].map(([t, h]) => (
               <Link key={h} href={h} onClick={() => setOpen(false)} className="py-2.5 font-medium text-[#1b4332] border-b border-[#efe9d2] last:border-0">{t}</Link>
             ))}
           </nav>
