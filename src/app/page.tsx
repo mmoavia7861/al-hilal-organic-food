@@ -45,7 +45,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 pt-10 pb-12 lg:pt-16 lg:pb-16 grid lg:grid-cols-2 gap-10 items-center">
           <div>
             <p style={{ "--d": ".05s" } as any} className="ah-hero-item inline-flex items-center gap-2 bg-white border border-[#ddd6b8] rounded-full px-4 py-1.5 text-[13px] font-bold text-[#14532d]">
-              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#a87b12]" /> Paradise City, Jhang se — Wholesale + Retail
+              <span className="ah-pulse-dot w-2 h-2 rounded-full bg-[#a87b12]" /> Lahore se — Wholesale + Retail
             </p>
             <h1 aria-label="Khalis Shahad and Desi Ghee, Pure – Natural – Premium" className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-[#14532d] leading-[1.12] mt-5">
               <span aria-hidden>
@@ -174,7 +174,7 @@ export default function Home() {
               {[
                 "Pure – Natural – Premium, har jar par",
                 "Money-back guarantee — purity par shak ho to paisay wapas",
-                "Paradise City, Jhang se seedha aap ke ghar, free delivery",
+                "Lahore se seedha aap ke ghar, free delivery",
               ].map((t) => (
                 <li key={t} className="flex gap-2.5"><Check className="text-[#e8b34b] shrink-0 mt-0.5" size={20} /> {t}</li>
               ))}

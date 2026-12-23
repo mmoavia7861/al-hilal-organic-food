@@ -13,7 +13,7 @@ export default function SettingsClient({initial}:{initial:any}){const [msg,setMs
   <span className="text-sm font-normal text-[#52796f]">Used by the WhatsApp support widget. Default: 923174262273.</span></label>
  <label className="grid gap-1 font-semibold text-[#14532d]">Google Reviews Link
   <input name="googleReviewsUrl" type="url" placeholder="https://g.page/r/... or your Google profile link" defaultValue={initial.googleReviewsUrl} className={inp}/>
-  <span className="text-sm font-normal text-[#52796f]">Until you add it, the Google Reviews button opens a Google search for PashaFood.pk Jhang.</span></label>
+  <span className="text-sm font-normal text-[#52796f]">Until you add it, the Google Reviews button opens a Google search for PashaFood.pk Lahore.</span></label>
  <div className="grid sm:grid-cols-2 gap-4">
   <label className="grid gap-1 font-semibold text-[#14532d]">Delivery Charge (Rs)
    <input name="deliveryCharge" type="number" min={0} defaultValue={initial.deliveryCharge} className={inp}/>

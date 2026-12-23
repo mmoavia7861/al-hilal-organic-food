@@ -83,7 +83,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#14532d]">{p.name} — Tafseel</h2>
           <p className="text-[#2d5a3d] mt-3 leading-relaxed">{p.description}</p>
           <p className="text-[#2d5a3d] mt-3 leading-relaxed">
-            PashaFood.pk, Paradise City, Jhang se. Har jar par money-back guarantee, har order par free delivery aur Cash on Delivery.
+            PashaFood.pk, Lahore se. Har jar par money-back guarantee, har order par free delivery aur Cash on Delivery.
             Sawal ho to WhatsApp karein: <b>0317-4262273</b>.
           </p>
           <div className="mt-6">

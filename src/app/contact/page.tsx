@@ -1,5 +1,5 @@
 import {SITE,waLink} from "@/lib/site"; import {Phone,MapPin,MessageCircle,Camera,ThumbsUp} from "lucide-react";
-export const metadata={title:"Contact — Rabta Karein",description:"PashaFood.pk, Paradise City Jhang. Phone/WhatsApp 0317-4262273."};
+export const metadata={title:"Contact — Rabta Karein",description:"PashaFood.pk, Lahore. Phone/WhatsApp 0317-4262273."};
 export default function Contact(){const cards=[
  [MapPin,"Address",SITE.address,null],[Phone,"Phone / WhatsApp",SITE.phone,`tel:${SITE.phone}`],
  [MessageCircle,"WhatsApp Order","Message bhejein, order confirm karein",waLink("Assalam o Alaikum! Mujhe order karna hai.")],

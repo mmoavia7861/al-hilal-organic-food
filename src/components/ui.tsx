@@ -141,7 +141,7 @@ export function Footer() {
               <span className="font-serif text-lg font-bold text-white leading-tight">PashaFood.pk<br /><span className="text-[10px] tracking-[.3em] text-[#e8b34b]">PURE · NATURAL · PREMIUM</span></span>
             </div>
             <p className="mt-3 text-sm">{SITE.tagline}</p>
-            <p className="mt-2 text-sm text-[#c9bd8f]">Pure, natural aur premium. Khalis shahad, desi ghee, panjeeri, makhan aur shilajit — Paradise City, Jhang se poore Pakistan tak.</p>
+            <p className="mt-2 text-sm text-[#c9bd8f]">Pure, natural aur premium. Khalis shahad, desi ghee, panjeeri, makhan aur shilajit — Lahore se poore Pakistan tak.</p>
             <p className="mt-4 flex flex-wrap gap-2 text-sm font-semibold">
               <a href={SITE.instagram} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">Instagram</a>
               <a href={SITE.facebook} target="_blank" className="ah-btn border border-white/25 rounded-full px-3.5 py-1.5 hover:bg-white/10">Facebook</a>
@@ -180,7 +180,7 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-white/10 py-4 px-4 text-center text-xs text-[#c9bd8f]">
-          © {new Date().getFullYear()} PashaFood.pk · Paradise City, Jhang, Punjab, Pakistan · {SITE.phone}
+          © {new Date().getFullYear()} PashaFood.pk · Lahore · {SITE.phone}
         </div>
       </footer>
     </>
