@@ -14,4 +14,4 @@
 ## Pages
 - /shop — all products
 - /honey-price-in-pakistan — honey price list Pakistan
-- /about, /contact, /policies, /track-order
+- /about, /contact, /policies, /al-hilal-organic-food/track-order
