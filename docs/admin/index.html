@@ -76,17 +76,21 @@ blog:[
 {id:3,slug:"panjeeri-sardiyon-mein",title:"Shahi Panjiri in Winter — For the Whole Family",excerpt:"Panjiri made with nuts, seeds, desi ghee and dates.",image:"../images/panjeeri.jpg",tags:"panjiri, winter",status:"Published",publishAt:"",body:"Panjiri is a winter favourite in every home. A few spoons a day are enough."}],
 settings:{whatsapp:"0317-4262273",googleReviews:"",deliveryCharge:0,cod:true},
 hero:{interval:4,slides:[
-{src:"../images/pure-honey.jpg",alt:"PashaFood Small Bee Honey jar"},
-{src:"../images/hero-honey-jars.jpg",alt:"PashaFood honey jars, fresh stock"},
-{src:"../images/hero-honeycomb-red.jpg",alt:"Fresh honeycombs"},
-{src:"../images/hero-nuts-honey.jpg",alt:"Nuts Honey jar with almonds and walnuts"},
-{src:"../images/hero-desi-ghee.jpg",alt:"Pure Desi Ghee jar"},
-{src:"../images/hero-shilajit.jpg",alt:"Pure Shilajit jars"},
-{src:"../images/hero-honeycomb-bucket.jpg",alt:"Honeycombs fresh from the hive"}]}});
+{src:"../images/pure-honey.jpg",alt:"PashaFood Small Bee Honey jar",name:"Small Bee Honey (Export Quality)",price:2000,unit:"500g",href:"/product/small-bee-honey"},
+{src:"../images/hero-honey-jars.jpg",alt:"PashaFood honey jars, fresh stock",name:"Small Bee Honey (Export Quality)",price:2000,unit:"500g",href:"/product/small-bee-honey"},
+{src:"../images/hero-honeycomb-red.jpg",alt:"Fresh honeycombs",name:"Small Bee Honey (Export Quality)",price:2000,unit:"500g",href:"/product/small-bee-honey"},
+{src:"../images/hero-nuts-honey.jpg",alt:"Nuts Honey jar with almonds and walnuts",name:"Nuts Honey",price:2100,unit:"500g",href:"/product/nuts-honey"},
+{src:"../images/hero-desi-ghee.jpg",alt:"Pure Desi Ghee jar",name:"Pure Desi Ghee",price:1500,unit:"500g",href:"/product/desi-ghee"},
+{src:"../images/hero-shilajit.jpg",alt:"Pure Shilajit jars",name:"Pure Shilajit",price:1000,unit:"10g",href:"/product/shilajit"},
+{src:"../images/hero-honeycomb-bucket.jpg",alt:"Honeycombs fresh from the hive",name:"Big Bee Honey",price:1300,unit:"500g",href:"/product/big-bee-honey"}]}});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
 if(db.seedVer!==SEED_VER){db.products=seed().products;db.seedVer=SEED_VER;localStorage.setItem(KEY,JSON.stringify(db))}
 if(db.settings&&[atob("MDMxNS02MDI5MTg3"),atob("OTIzMTU2MDI5MTg3")].includes(String(db.settings.whatsapp||"").replace(/[^0-9-]/g,""))){db.settings.whatsapp="0317-4262273";localStorage.setItem(KEY,JSON.stringify(db))}
 if(!db.hero||!Array.isArray(db.hero.slides)){db.hero=seed().hero;localStorage.setItem(KEY,JSON.stringify(db))}
+{const defs={};seed().hero.slides.forEach(x=>defs[x.src.split("/").pop()]=x);let ch=false;
+ db.hero.slides.forEach(sl=>{const d=defs[String(sl.src||"").split("/").pop()];if(!d)return;
+  ["name","price","unit","href"].forEach(k=>{if(sl[k]===undefined||sl[k]===""||sl[k]===0){sl[k]=d[k];ch=true}})});
+ if(ch)localStorage.setItem(KEY,JSON.stringify(db))}
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 let toastTimer;function toast(m){const t=document.querySelector("#toast");if(!t)return;t.textContent=m;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3000)}
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -211,7 +215,7 @@ if(section==="reviews"){
 if(section==="hero"){
  const hz=db.hero;
  h=`<div class="card"><h3 style="margin-top:0">Hero Slider Pictures</h3>
- <p class="mut">These pictures slide on the home page hero, one after another. Add, remove or reorder them here. In this preview they apply on this browser; on real hosting they will apply for every visitor.</p>
+ <p class="mut">These pictures slide on the home page hero, one after another. The price chip under the picture changes with each slide — edit each slide\u2019s product name, starting price, size and product link, then it saves automatically. Add, remove or reorder them here. In this preview they apply on this browser; on real hosting they will apply for every visitor.</p>
  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">
   <label class="btn gold" style="cursor:pointer">+ Add Picture (Upload)<input type="file" id="heroFile" accept="image/*" hidden></label>
   <input id="heroUrl" placeholder="…or paste image URL" style="flex:1;min-width:180px">
@@ -223,7 +227,13 @@ if(section==="hero"){
   <button class="btn ghost sm" data-act="hero-interval">Save Time</button></div></div>`
  +(hz.slides.length?hz.slides.map((sl,i)=>`
  <div class="row"><img src="${esc(sl.src)}" alt="" style="width:64px;height:64px;object-fit:contain">
- <div class="grow"><b>Picture ${i+1}</b><div class="mut">${esc(sl.alt||"")}</div></div>
+ <div class="grow"><b>Picture ${i+1}</b><div class="mut">${esc(sl.alt||"")}</div>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px">
+ <label style="margin:0;font-size:12px">Product name (chip)<input data-hero-field="name" data-id="${i}" value="${esc(sl.name||"")}" placeholder="e.g. Small Bee Honey"></label>
+ <label style="margin:0;font-size:12px">Starting price (Rs)<input data-hero-field="price" data-id="${i}" type="number" min="0" value="${sl.price||""}" placeholder="e.g. 2000"></label>
+ <label style="margin:0;font-size:12px">Size<input data-hero-field="unit" data-id="${i}" value="${esc(sl.unit||"")}" placeholder="e.g. 500g"></label>
+ <label style="margin:0;font-size:12px">Product link<input data-hero-field="href" data-id="${i}" value="${esc(sl.href||"")}" placeholder="/product/small-bee-honey"></label>
+ </div></div>
  <button class="btn ghost sm" data-act="hero-up" data-id="${i}" ${i===0?"disabled":""}>↑ Up</button>
  <button class="btn ghost sm" data-act="hero-down" data-id="${i}" ${i===hz.slides.length-1?"disabled":""}>↓ Down</button>
  <button class="btn danger sm" data-act="hero-del" data-id="${i}">Remove</button></div>`).join("")
@@ -246,10 +256,12 @@ const f=$("#editForm");if(f){f.onsubmit=e=>{e.preventDefault();submitForm(fd(f))
 const hf=$("#heroFile");if(hf)hf.onchange=()=>{const f=hf.files[0];if(!f)return;
  const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const sc=Math.min(1,900/img.width);
  c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
- db.hero.slides.push({src:c.toDataURL("image/jpeg",.8),alt:f.name.replace(/\.[^.]+$/,"")});
+ db.hero.slides.push({src:c.toDataURL("image/jpeg",.8),alt:f.name.replace(/\.[^.]+$/,""),name:"",price:0,unit:"500g",href:"/shop"});
  try{save();toast("Hero picture added ✓")}catch(e){db.hero.slides.pop();alert("Browser storage is full — remove a picture first, or add by URL.")}
  render()};img.src=URL.createObjectURL(f)};
 v.querySelectorAll("[data-status]").forEach(s=>s.onchange=()=>{const o=db.orders.find(x=>x.id==s.dataset.status);o.status=s.value;save();render()});
+v.querySelectorAll("[data-hero-field]").forEach(inp=>inp.onchange=()=>{const sl=db.hero.slides[+inp.dataset.id];if(!sl)return;
+ const k=inp.dataset.heroField;sl[k]=k==="price"?(+inp.value||0):inp.value.trim();save();toast("Hero chip saved \u2713")});
 }
 function submitForm(d){
  if(section==="products"){const variants=[{label:d.l1,price:+d.p1||0}];if(d.l2)variants.push({label:d.l2,price:+d.p2||0});
@@ -280,7 +292,7 @@ $("#view").onclick=e=>{const b=e.target.closest("[data-act]");if(!b)return;const
  if(act==="hero-del"){if(confirm("Remove this hero picture?")){db.hero.slides.splice(id,1);toast("Hero picture removed ✓")}}
  if(act==="hero-up"&&id>0){[db.hero.slides[id-1],db.hero.slides[id]]=[db.hero.slides[id],db.hero.slides[id-1]]}
  if(act==="hero-down"&&id<db.hero.slides.length-1){[db.hero.slides[id+1],db.hero.slides[id]]=[db.hero.slides[id],db.hero.slides[id+1]]}
- if(act==="hero-add-url"){const u=($("#heroUrl").value||"").trim();if(!u){alert("Paste an image URL first.");return}db.hero.slides.push({src:u,alt:"PashaFood"});toast("Hero picture added ✓")}
+ if(act==="hero-add-url"){const u=($("#heroUrl").value||"").trim();if(!u){alert("Paste an image URL first.");return}db.hero.slides.push({src:u,alt:"PashaFood",name:"",price:0,unit:"500g",href:"/shop"});toast("Hero picture added ✓")}
  if(act==="hero-interval"){const n=Math.max(1,Math.min(30,+$("#heroInterval").value||4));db.hero.interval=n;toast("Slide time saved: "+n+" seconds ✓")}
  if(act==="export"){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:"application/json"}));a.download="pashafood-admin-data.json";a.click()}
  if(act==="reset"&&confirm("Reset all panel data?")){db=seed()}
